@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the TextEditingController class from the tui library, for the Dart programming language.">
+  <title>TextEditingController class - tui library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li><a href="../tui/">flutter_tui.dart</a></li>
+    <li class="self-crumb">TextEditingController class</li>
+  </ol>
+  <div class="self-name">TextEditingController</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="tui&#47;tui-library-sidebar.html"
+    data-below-sidebar="tui&#47;TextEditingController-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">TextEditingController</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>The text in a TextField, with undo, and where the cursor and
+selection are. Positions are <a href="../tui/Pos-class.html">Pos</a>es (line and column).</p>
+<p>For syntax highlighting, extend it and override <a href="../tui/TextEditingController/buildLineSpan.html">buildLineSpan</a>:</p>
+<pre class="language-dart"><code class="language-dart">class DartController extends TextEditingController {
+  @override
+  TextSpan buildLineSpan(BuildContext context, int line, String text, TextStyle style) =&gt;
+      TextSpan(children: highlight(text), style: style);
+}
+</code></pre>
+<p>Several parts of an app can share one <a href="../tui/TextEditingController/document.html">document</a> (say a form that
+writes into the text): make the controller with
+<a href="../tui/TextEditingController/TextEditingController.fromDocument.html">TextEditingController.fromDocument</a> and call <a href="../tui/TextEditingController/notifyChanged.html">notifyChanged</a> after
+editing the document directly.</p>
+</section>
+
+
+    <section>
+      <dl class="dl-horizontal">
+        
+  <dt>Inheritance</dt>
+  <dd>
+    <ul class="gt-separated dark clazz-relationships">
+      <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
+        <li><a href="../tui/ChangeNotifier-class.html">ChangeNotifier</a></li>
+      <li>TextEditingController</li>
+    </ul>
+  </dd>
+
+        
+        
+
+
+        
+        
+
+
+      </dl>
+    </section>
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="TextEditingController.new" class="callable">
+          <span class="name"><a href="../tui/TextEditingController/TextEditingController.html">TextEditingController</a></span><span class="signature">({<span class="parameter" id="param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span> = <span class="default-value">&#39;&#39;</span></span>})</span>
+        </dt>
+        <dd>
+          Creates a controller holding <code>text</code>, with the cursor at the end.
+        </dd>
+        <dt id="TextEditingController.fromDocument" class="callable">
+          <span class="name"><a href="../tui/TextEditingController/TextEditingController.fromDocument.html">TextEditingController.fromDocument</a></span><span class="signature">(<span class="parameter" id="fromDocument-param-document"><span class="type-annotation"><a href="../tui/Document-class.html">Document</a></span> <span class="parameter-name">document</span></span>)</span>
+        </dt>
+        <dd>
+          Creates a controller over an existing <code>document</code>, with the cursor at
+the start.
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="canRedo" class="property">
+  <span class="name"><a href="../tui/TextEditingController/canRedo.html">canRedo</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether there is something to redo.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="canUndo" class="property">
+  <span class="name"><a href="../tui/TextEditingController/canUndo.html">canUndo</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether there is something to undo.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="cursor" class="property">
+  <span class="name"><a href="../tui/TextEditingController/cursor.html">cursor</a></span>
+  <span class="signature">&#8594; <a href="../tui/Pos-class.html">Pos</a></span>
+  
+
+</dt>
+<dd>
+  Where the cursor is.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="document" class="property">
+  <span class="name"><a href="../tui/TextEditingController/document.html">document</a></span>
+  <span class="signature">&#8594; <a href="../tui/Document-class.html">Document</a></span>
+  
+
+</dt>
+<dd>
+  The text, with undo and redo.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="hasListeners" class="property inherited">
+  <span class="name"><a href="../tui/ChangeNotifier/hasListeners.html">hasListeners</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  Whether anything is listening.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="hasSelection" class="property">
+  <span class="name"><a href="../tui/TextEditingController/hasSelection.html">hasSelection</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether some text is selected.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="isModified" class="property">
+  <span class="name"><a href="../tui/TextEditingController/isModified.html">isModified</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether the text changed since <a href="../tui/TextEditingController/markSaved.html">markSaved</a> (or since loading).
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="selectedText" class="property">
+  <span class="name"><a href="../tui/TextEditingController/selectedText.html">selectedText</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  The selected text.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="selection" class="property">
+  <span class="name"><a href="../tui/TextEditingController/selection.html">selection</a></span>
+  <span class="signature">&#8596; <a href="../tui/Selection-class.html">Selection</a></span>
+  
+
+</dt>
+<dd>
+  The selection; <a href="../tui/Selection/cursor.html">Selection.cursor</a> is where the cursor is.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="selectionRange" class="property">
+  <span class="name"><a href="../tui/TextEditingController/selectionRange.html">selectionRange</a></span>
+  <span class="signature">&#8594; (<span class="field"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span>, </span><span class="field"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span></span>)</span>
+  
+
+</dt>
+<dd>
+  The start and end of the selection, in text order.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="text" class="property">
+  <span class="name"><a href="../tui/TextEditingController/text.html">text</a></span>
+  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  All the text.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="addListener" class="callable inherited">
+  <span class="name"><a href="../tui/ChangeNotifier/addListener.html">addListener</a></span><span class="signature">(<wbr><span class="parameter" id="addListener-param-listener"><span class="type-annotation"><a href="../tui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Calls <code>listener</code> after every change.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="buildLineSpan" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/buildLineSpan.html">buildLineSpan</a></span><span class="signature">(<wbr><span class="parameter" id="buildLineSpan-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="buildLineSpan-param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">line</span>, </span><span class="parameter" id="buildLineSpan-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="buildLineSpan-param-style"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">style</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/TextSpan-class.html">TextSpan</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  How line <code>line</code> (whose text is <code>text</code>) is drawn. Override it for
+syntax highlighting; the spans' text must add up to <code>text</code>.
+  
+
+</dd>
+
+        <dt id="charAfter" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/charAfter.html">charAfter</a></span><span class="signature">(<wbr><span class="parameter" id="charAfter-param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/Pos-class.html">Pos</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The place one character after <code>at</code>.
+  
+
+</dd>
+
+        <dt id="charBefore" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/charBefore.html">charBefore</a></span><span class="signature">(<wbr><span class="parameter" id="charBefore-param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/Pos-class.html">Pos</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The place one character before <code>at</code> (the end of the line above at
+the start of a line).
+  
+
+</dd>
+
+        <dt id="clear" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/clear.html">clear</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Empties the text.
+  
+
+</dd>
+
+        <dt id="deleteBackward" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/deleteBackward.html">deleteBackward</a></span><span class="signature">(<wbr>{<span class="parameter" id="deleteBackward-param-word"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">word</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Deletes the selection, or what is before the cursor (a word with
+<code>word</code>).
+  
+
+</dd>
+
+        <dt id="deleteForward" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/deleteForward.html">deleteForward</a></span><span class="signature">(<wbr>{<span class="parameter" id="deleteForward-param-word"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">word</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Deletes the selection, or what is after the cursor (a word with
+<code>word</code>).
+  
+
+</dd>
+
+        <dt id="dispose" class="callable inherited">
+  <span class="name"><a href="../tui/ChangeNotifier/dispose.html">dispose</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Drops every listener. The object must not be used afterwards.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="edit" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/edit.html">edit</a></span><span class="signature">(<wbr><span class="parameter" id="edit-param-start"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">start</span>, </span><span class="parameter" id="edit-param-end"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">end</span>, </span><span class="parameter" id="edit-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">value</span>, {</span><span class="parameter" id="edit-param-mergeKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">mergeKey</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Replaces <code>start</code>–<code>end</code> with <code>value</code> as one undo step, and puts the
+cursor after it.
+  
+
+</dd>
+
+        <dt id="find" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/find.html">find</a></span><span class="signature">(<wbr><span class="parameter" id="find-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span>, {</span><span class="parameter" id="find-param-matchCase"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">matchCase</span> = <span class="default-value">false</span>, </span><span class="parameter" id="find-param-forward"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">forward</span> = <span class="default-value">true</span>, </span><span class="parameter" id="find-param-wrap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">wrap</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Finds <code>query</code> after the selection (before it when not <code>forward</code>),
+going round the end when <code>wrap</code>; selects it and gives back whether
+it was found.
+  
+
+</dd>
+
+        <dt id="group" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/group.html">group</a></span><span class="signature">(<wbr><span class="parameter" id="group-param-change"><span class="type-annotation">void</span> <span class="parameter-name">change</span>()</span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Makes several edits (with <a href="../tui/Document/edit.html">Document.edit</a>) undo as one step. Set the
+selection afterwards if it should change.
+  
+
+</dd>
+
+        <dt id="indentLines" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/indentLines.html">indentLines</a></span><span class="signature">(<wbr>{<span class="parameter" id="indentLines-param-indent"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">indent</span> = <span class="default-value">&#39;  &#39;</span>, </span><span class="parameter" id="indentLines-param-outdent"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">outdent</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Indents the lines of the selection by <code>indent</code>, or takes one
+<code>indent</code> off each with <code>outdent</code>. The whole lines end up selected.
+  
+
+</dd>
+
+        <dt id="insert" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/insert.html">insert</a></span><span class="signature">(<wbr><span class="parameter" id="insert-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Types <code>value</code> at the cursor (replacing any selection).
+  
+
+</dd>
+
+        <dt id="markSaved" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/markSaved.html">markSaved</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Notes that the text was saved.
+  
+
+</dd>
+
+        <dt id="moveCursor" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/moveCursor.html">moveCursor</a></span><span class="signature">(<wbr><span class="parameter" id="moveCursor-param-to"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">to</span>, {</span><span class="parameter" id="moveCursor-param-extend"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">extend</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Moves the cursor to <code>to</code>, selecting from the old place with <code>extend</code>.
+  
+
+</dd>
+
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="notifyChanged" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/notifyChanged.html">notifyChanged</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Tells listeners the <a href="../tui/TextEditingController/document.html">document</a> was changed from outside.
+  
+
+</dd>
+
+        <dt id="notifyListeners" class="callable inherited">
+  <span class="name"><a href="../tui/ChangeNotifier/notifyListeners.html">notifyListeners</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Calls every listener.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="redo" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/redo.html">redo</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Redoes the last undone change; gives back whether there was one.
+  
+
+</dd>
+
+        <dt id="refreshSuggestions" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/refreshSuggestions.html">refreshSuggestions</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Asks for suggestions again at the same place, for suggestions that
+arrive later (like a language server's). Does nothing once the cursor
+has moved on.
+  
+
+</dd>
+
+        <dt id="removeListener" class="callable inherited">
+  <span class="name"><a href="../tui/ChangeNotifier/removeListener.html">removeListener</a></span><span class="signature">(<wbr><span class="parameter" id="removeListener-param-listener"><span class="type-annotation"><a href="../tui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">listener</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Stops calling <code>listener</code>.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="replaceAll" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/replaceAll.html">replaceAll</a></span><span class="signature">(<wbr><span class="parameter" id="replaceAll-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span>, </span><span class="parameter" id="replaceAll-param-replacement"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">replacement</span>, {</span><span class="parameter" id="replaceAll-param-matchCase"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">matchCase</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Replaces every <code>query</code> with <code>replacement</code> as one undo step; gives back
+how many were replaced.
+  
+
+</dd>
+
+        <dt id="replaceNext" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/replaceNext.html">replaceNext</a></span><span class="signature">(<wbr><span class="parameter" id="replaceNext-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span>, </span><span class="parameter" id="replaceNext-param-replacement"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">replacement</span>, {</span><span class="parameter" id="replaceNext-param-matchCase"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">matchCase</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Replaces the selection with <code>replacement</code> if it is <code>query</code>, then
+finds the next one. Gives back whether there was anything to do.
+  
+
+</dd>
+
+        <dt id="replaceSelection" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/replaceSelection.html">replaceSelection</a></span><span class="signature">(<wbr><span class="parameter" id="replaceSelection-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">value</span>, {</span><span class="parameter" id="replaceSelection-param-mergeKey"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">mergeKey</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Replaces the selection with <code>value</code> and puts the cursor after it.
+  
+
+</dd>
+
+        <dt id="revealLine" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/revealLine.html">revealLine</a></span><span class="signature">(<wbr><span class="parameter" id="revealLine-param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">line</span>, {</span><span class="parameter" id="revealLine-param-centre"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">centre</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Asks the field showing this text to scroll <code>line</code> into view (into
+the middle with <code>centre</code>).
+  
+
+</dd>
+
+        <dt id="scrollBy" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/scrollBy.html">scrollBy</a></span><span class="signature">(<wbr><span class="parameter" id="scrollBy-param-rows"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">rows</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Asks the field to scroll by <code>rows</code> without moving the cursor.
+  
+
+</dd>
+
+        <dt id="search" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/search.html">search</a></span><span class="signature">(<wbr><span class="parameter" id="search-param-query"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">query</span>, {</span><span class="parameter" id="search-param-matchCase"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">matchCase</span> = <span class="default-value">false</span>, </span><span class="parameter" id="search-param-forward"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">forward</span> = <span class="default-value">true</span>, </span><span class="parameter" id="search-param-wrap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">wrap</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; (<span class="field"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span>, </span><span class="field"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span></span>)?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Where <code>query</code> is next, without selecting it.
+  
+
+</dd>
+
+        <dt id="select" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/select.html">select</a></span><span class="signature">(<wbr><span class="parameter" id="select-param-anchor"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">anchor</span>, </span><span class="parameter" id="select-param-cursor"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">cursor</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Selects from <code>anchor</code> to <code>cursor</code>.
+  
+
+</dd>
+
+        <dt id="selectAll" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/selectAll.html">selectAll</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Selects all the text.
+  
+
+</dd>
+
+        <dt id="selectLineAt" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/selectLineAt.html">selectLineAt</a></span><span class="signature">(<wbr><span class="parameter" id="selectLineAt-param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">line</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Selects line <code>line</code>, with its line break.
+  
+
+</dd>
+
+        <dt id="selectWordAt" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/selectWordAt.html">selectWordAt</a></span><span class="signature">(<wbr><span class="parameter" id="selectWordAt-param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Selects the word under <code>at</code>.
+  
+
+</dd>
+
+        <dt id="showSuggestions" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/showSuggestions.html">showSuggestions</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Opens the field's suggestion list (like Ctrl+Space does). Gives back
+whether there was anything to suggest.
+  
+
+</dd>
+
+        <dt id="toggleLineComment" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/toggleLineComment.html">toggleLineComment</a></span><span class="signature">(<wbr><span class="parameter" id="toggleLineComment-param-mark"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">mark</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Comments the selected lines out with <code>mark</code> (like <code>//</code>), or back in
+when they all are already.
+  
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="undo" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/undo.html">undo</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Undoes the last change; gives back whether there was one.
+  
+
+</dd>
+
+        <dt id="wordAfter" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/wordAfter.html">wordAfter</a></span><span class="signature">(<wbr><span class="parameter" id="wordAfter-param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/Pos-class.html">Pos</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The end of the word after <code>at</code> (Ctrl+Right).
+  
+
+</dd>
+
+        <dt id="wordAround" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/wordAround.html">wordAround</a></span><span class="signature">(<wbr><span class="parameter" id="wordAround-param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)
+    <span class="returntype parameter">&#8594; (<span class="field"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span>, </span><span class="field"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span></span>)</span>
+  </span>
+  
+
+</dt>
+<dd>
+  The word (or run of other characters) around <code>at</code>.
+  
+
+</dd>
+
+        <dt id="wordBefore" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/wordBefore.html">wordBefore</a></span><span class="signature">(<wbr><span class="parameter" id="wordBefore-param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/Pos-class.html">Pos</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The start of the word before <code>at</code> (Ctrl+Left).
+  
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+  <section class="summary offset-anchor" id="static-methods">
+    <h2>Static Methods</h2>
+    <dl class="callables">
+        <dt id="isWordChar" class="callable">
+  <span class="name"><a href="../tui/TextEditingController/isWordChar.html">isWordChar</a></span><span class="signature">(<wbr><span class="parameter" id="isWordChar-param-char"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">char</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Whether <code>char</code> belongs to a word (letters, digits and <code>_</code>).
+  
+
+</dd>
+
+    </dl>
+  </section>
+    
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li><a href="../tui/">tui</a></li>
+    <li class="self-crumb">TextEditingController class</li>
+</ol>
+
+    <h5>tui library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    flutter_tui
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

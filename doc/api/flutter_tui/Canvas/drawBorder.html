@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the drawBorder method from the Canvas class, for the Dart programming language.">
+  <title>drawBorder method - Canvas class - flutter_tui library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../../static-assets/styles.css?v1">
+  <link rel="icon" href="../../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../../index.html">flutter_tui</a></li>
+    <li><a href="../../flutter_tui/">flutter_tui.dart</a></li>
+    <li><a href="../../flutter_tui/Canvas-class.html">Canvas</a></li>
+    <li class="self-crumb">drawBorder method</li>
+  </ol>
+  <div class="self-name">drawBorder</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="flutter_tui&#47;Canvas-class-sidebar.html"
+    data-below-sidebar="">
+    <div>
+<h1><span class="kind-method">drawBorder</span> method 
+</h1></div>
+
+    <section class="multi-line-signature">
+      
+<span class="returntype">void</span>
+<span class="name ">drawBorder</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="drawBorder-param-local"><span class="type-annotation"><a href="../../flutter_tui/Rect-class.html">Rect</a></span> <span class="parameter-name">local</span>, </span></li>
+<li><span class="parameter" id="drawBorder-param-border"><span class="type-annotation"><a href="../../flutter_tui/Border-class.html">Border</a></span> <span class="parameter-name">border</span>, </span></li>
+<li><span class="parameter" id="drawBorder-param-style"><span class="type-annotation"><a href="../../flutter_tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">style</span>, {</span></li>
+<li><span class="parameter" id="drawBorder-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span></li>
+<li><span class="parameter" id="drawBorder-param-titleStyle"><span class="type-annotation"><a href="../../flutter_tui/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">titleStyle</span>, </span></li>
+</ol>})
+
+      
+
+    </section>
+    
+<section class="desc markdown">
+  <p>Draws <code>border</code> around the inside edge of <code>rect</code>, with an optional
+<code>title</code> in the top line.</p>
+</section>
+
+
+    
+<section class="summary source-code" id="source">
+  <h2><span>Implementation</span></h2>
+  <pre class="language-dart"><code class="language-dart">void drawBorder(
+  Rect local,
+  Border border,
+  TextStyle style, {
+  String? title,
+  TextStyle? titleStyle,
+}) {
+  final chars = border.style.chars;
+  if (chars == null || local.isEmpty) return;
+  final rect = local.shift(_origin);
+  final right = rect.right - 1;
+  final bottom = rect.bottom - 1;
+  for (var x = rect.left; x &lt;= right; x++) {
+    if (border.top) _put(x, rect.top, chars.horizontal, 1, style);
+    if (border.bottom) _put(x, bottom, chars.horizontal, 1, style);
+  }
+  for (var y = rect.top; y &lt;= bottom; y++) {
+    if (border.left) _put(rect.left, y, chars.vertical, 1, style);
+    if (border.right) _put(right, y, chars.vertical, 1, style);
+  }
+  if (border.top &amp;&amp; border.left) {
+    _put(rect.left, rect.top, chars.topLeft, 1, style);
+  }
+  if (border.top &amp;&amp; border.right) {
+    _put(right, rect.top, chars.topRight, 1, style);
+  }
+  if (border.bottom &amp;&amp; border.left) {
+    _put(rect.left, bottom, chars.bottomLeft, 1, style);
+  }
+  if (border.bottom &amp;&amp; border.right) {
+    _put(right, bottom, chars.bottomRight, 1, style);
+  }
+  if (title != null &amp;&amp; title.isNotEmpty &amp;&amp; border.top &amp;&amp; rect.width &gt; 4) {
+    final room = rect.width - 4;
+    clipRect(
+      Rect.fromLTWH(local.left + 1, local.top, local.width - 2, 1),
+      () {
+        drawText(
+          Offset(local.left + 2, local.top),
+          &#39; ${fitText(title, room - 2)} &#39;,
+          style.merge(titleStyle),
+        );
+      },
+    );
+  }
+}</code></pre>
+</section>
+
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../../index.html">flutter_tui</a></li>
+    <li><a href="../../flutter_tui/">flutter_tui</a></li>
+    <li><a href="../../flutter_tui/Canvas-class.html">Canvas</a></li>
+    <li class="self-crumb">drawBorder method</li>
+</ol>
+
+    <h5>Canvas class</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div><!--/.sidebar-offcanvas-->
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+</div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    flutter_tui
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../../static-assets/highlight.pack.js?v1"></script>
+<script src="../../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

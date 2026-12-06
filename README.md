@@ -1,7 +1,5 @@
 # flutter_tui
 
-
-
 ## Getting started
 
 ```powershell

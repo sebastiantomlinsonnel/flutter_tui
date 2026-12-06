@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="testing library API docs, for the Dart programming language.">
+  <title>testing library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li class="self-crumb">testing.dart</li>
+  </ol>
+  <div class="self-name">testing</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar=""
+    data-below-sidebar="testing&#47;testing-library-sidebar.html">
+  
+    <div>
+      
+
+      <h1>
+        <span class="kind-library">testing</span>
+        library 
+ 
+
+      </h1>
+    </div>
+
+    
+<section class="desc markdown">
+  <p>Testing tui apps without a terminal, like <code>flutter_test</code>.</p>
+<pre class="language-dart"><code class="language-dart">import 'package:flutter_tui/testing.dart';
+import 'package:flutter_tui/tui.dart';
+
+void main() {
+  testWidgets('counts', (tester) async {
+    await tester.pumpWidget(const CounterApp());
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    expect(find.text('1'), findsOneWidget);
+  });
+}
+</code></pre>
+</section>
+
+
+    <section class="summary offset-anchor" id="classes">
+      <h2>Classes</h2>
+      <dl>
+          <dt id="CommonFinders">
+  <span class="name "><a href="../testing/CommonFinders-class.html">CommonFinders</a></span> 
+
+</dt>
+<dd>
+  Ways to find widgets: <code>find.text('OK')</code>, <code>find.byType(TextField)</code>.
+</dd>
+
+          <dt id="CustomMatcher">
+  <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/CustomMatcher-class.html">CustomMatcher</a></span> 
+
+</dt>
+<dd>
+  A base class for <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a> instances that match based on some feature of the
+value under test.
+</dd>
+
+          <dt id="Description">
+  <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Description-class.html">Description</a></span> 
+
+</dt>
+<dd>
+  Matchers build up their error messages by appending to Description objects.
+</dd>
+
+          <dt id="Finder">
+  <span class="name "><a href="../testing/Finder-class.html">Finder</a></span> 
+
+</dt>
+<dd>
+  Finds widgets in the tree, for <a href="../testing/WidgetTester-class.html">WidgetTester</a> and the <code>finds…</code>
+matchers.
+</dd>
+
+          <dt id="isInstanceOf">
+  <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/matcher/isInstanceOf-class.html">isInstanceOf</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  <strong>DEPRECATED</strong> Use <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isA.html">isA</a> instead.
+</dd>
+
+          <dt id="Matcher">
+  <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span> 
+
+</dt>
+<dd>
+  The base class for all matchers.
+</dd>
+
+          <dt id="OnPlatform">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/OnPlatform-class.html">OnPlatform</a></span> 
+
+</dt>
+<dd>
+  An annotation for platform-specific customizations for a test suite.
+</dd>
+
+          <dt id="Retry">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/Retry-class.html">Retry</a></span> 
+
+</dt>
+<dd>
+  An annotation for marking a test suite to be retried.
+</dd>
+
+          <dt id="Skip">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/Skip-class.html">Skip</a></span> 
+
+</dt>
+<dd>
+  An annotation for marking a test suite as skipped.
+</dd>
+
+          <dt id="StreamMatcher">
+  <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span> 
+
+</dt>
+<dd>
+  A matcher that matches events from <a href="https://api.flutter.dev/flutter/dart-async/Stream-class.html">Stream</a>s or <a href="https://pub.dev/documentation/async/2.13.1/async/StreamQueue-class.html">StreamQueue</a>s.
+</dd>
+
+          <dt id="StringDescription">
+  <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/StringDescription-class.html">StringDescription</a></span> 
+
+</dt>
+<dd>
+  The default implementation of <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Description-class.html">Description</a>. This should rarely need
+substitution, although conceivably it is a place where other languages
+could be supported.
+</dd>
+
+          <dt id="Tags">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/Tags-class.html">Tags</a></span> 
+
+</dt>
+<dd>
+  An annotation for applying a set of user-defined tags to a test suite.
+</dd>
+
+          <dt id="TestLocation">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/backend/TestLocation-class.html">TestLocation</a></span> 
+
+</dt>
+<dd>
+  The location of a test or group.
+</dd>
+
+          <dt id="TestOn">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/TestOn-class.html">TestOn</a></span> 
+
+</dt>
+<dd>
+  An annotation indicating which platforms a test suite supports.
+</dd>
+
+          <dt id="Throws">
+  <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/expect/Throws-class.html">Throws</a></span> 
+
+</dt>
+<dd>
+  Use the <a href="https://pub.dev/documentation/matcher/0.12.20/expect/throwsA.html">throwsA</a> function instead.
+</dd>
+
+          <dt id="Timeout">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/Timeout-class.html">Timeout</a></span> 
+
+</dt>
+<dd>
+  A class representing a modification to the default timeout for a test.
+</dd>
+
+          <dt id="TypeMatcher">
+  <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a> subclass that supports validating the <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a> of the target
+object.
+</dd>
+
+          <dt id="WidgetTester">
+  <span class="name "><a href="../testing/WidgetTester-class.html">WidgetTester</a></span> 
+
+</dt>
+<dd>
+  Drives widgets in a test: shows them, sends keys and clicks, and reads
+what is on the (pretend) screen.
+</dd>
+
+      </dl>
+    </section>
+
+
+
+
+
+    <section class="summary offset-anchor" id="constants">
+      <h2>Constants</h2>
+      <dl class="properties">
+          <dt id="anything" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/anything-constant.html">anything</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches any value.
+  
+
+</dd>
+
+          <dt id="find" class="constant">
+    <span class="name "><a href="../testing/find-constant.html">find</a></span>
+  <span class="signature">&#8594; const <a href="../testing/CommonFinders-class.html">CommonFinders</a></span>
+  
+
+</dt>
+<dd>
+  Finds widgets. Use inside <a href="../testing/testWidgets.html">testWidgets</a>.
+  
+
+</dd>
+
+          <dt id="findsNothing" class="constant">
+    <span class="name "><a href="../testing/findsNothing-constant.html">findsNothing</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="../testing/Finder-class.html">Finder</a> that finds nothing.
+  
+
+</dd>
+
+          <dt id="findsOneWidget" class="constant">
+    <span class="name "><a href="../testing/findsOneWidget-constant.html">findsOneWidget</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="../testing/Finder-class.html">Finder</a> that finds exactly one widget.
+  
+
+</dd>
+
+          <dt id="findsWidgets" class="constant">
+    <span class="name "><a href="../testing/findsWidgets-constant.html">findsWidgets</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="../testing/Finder-class.html">Finder</a> that finds at least one widget.
+  
+
+</dd>
+
+          <dt id="isArgumentError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isArgumentError-constant.html">isArgumentError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/ArgumentError-class.html">ArgumentError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/ArgumentError-class.html">ArgumentError</a>.
+  
+
+</dd>
+
+          <dt id="isCastError" class="constant">
+    <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/matcher/isCastError-constant.html">isCastError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/TypeError-class.html">TypeError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/TypeError-class.html">TypeError</a>.
+  
+
+</dd>
+
+          <dt id="isConcurrentModificationError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isConcurrentModificationError-constant.html">isConcurrentModificationError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/ConcurrentModificationError-class.html">ConcurrentModificationError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/ConcurrentModificationError-class.html">ConcurrentModificationError</a>.
+  
+
+</dd>
+
+          <dt id="isCyclicInitializationError" class="constant">
+    <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/matcher/isCyclicInitializationError-constant.html">isCyclicInitializationError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Error-class.html">Error</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/Error-class.html">Error</a>.
+  
+
+</dd>
+
+          <dt id="isEmpty" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isEmpty-constant.html">isEmpty</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches the isEmpty property.
+  
+
+</dd>
+
+          <dt id="isException" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isException-constant.html">isException</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Exception-class.html">Exception</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/Exception-class.html">Exception</a>.
+  
+
+</dd>
+
+          <dt id="isFalse" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isFalse-constant.html">isFalse</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches anything except the Boolean value true.
+  
+
+</dd>
+
+          <dt id="isFormatException" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isFormatException-constant.html">isFormatException</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/FormatException-class.html">FormatException</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/FormatException-class.html">FormatException</a>.
+  
+
+</dd>
+
+          <dt id="isList" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isList-constant.html">isList</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a>.
+  
+
+</dd>
+
+          <dt id="isMap" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isMap-constant.html">isMap</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a>.
+  
+
+</dd>
+
+          <dt id="isNaN" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNaN-constant.html">isNaN</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches the numeric value NaN.
+  
+
+</dd>
+
+          <dt id="isNegative" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNegative-constant.html">isNegative</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher which matches if the match argument is negative.
+  
+
+</dd>
+
+          <dt id="isNonNegative" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNonNegative-constant.html">isNonNegative</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher which matches if the match argument is zero or positive.
+  
+
+</dd>
+
+          <dt id="isNonPositive" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNonPositive-constant.html">isNonPositive</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher which matches if the match argument is zero or negative.
+  
+
+</dd>
+
+          <dt id="isNonZero" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNonZero-constant.html">isNonZero</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher which matches if the match argument is non-zero.
+  
+
+</dd>
+
+          <dt id="isNoSuchMethodError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNoSuchMethodError-constant.html">isNoSuchMethodError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/NoSuchMethodError-class.html">NoSuchMethodError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/NoSuchMethodError-class.html">NoSuchMethodError</a>.
+  
+
+</dd>
+
+          <dt id="isNotEmpty" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNotEmpty-constant.html">isNotEmpty</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches the isNotEmpty property.
+  
+
+</dd>
+
+          <dt id="isNotNaN" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNotNaN-constant.html">isNotNaN</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches any non-NaN value.
+  
+
+</dd>
+
+          <dt id="isNotNull" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNotNull-constant.html">isNotNull</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches any non-null value.
+  
+
+</dd>
+
+          <dt id="isNull" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNull-constant.html">isNull</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches any null value.
+  
+
+</dd>
+
+          <dt id="isNullThrownError" class="constant">
+    <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNullThrownError-constant.html">isNullThrownError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/TypeError-class.html">TypeError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/TypeError-class.html">TypeError</a>.
+  
+
+</dd>
+
+          <dt id="isPositive" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isPositive-constant.html">isPositive</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher which matches if the match argument is positive.
+  
+
+</dd>
+
+          <dt id="isRangeError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isRangeError-constant.html">isRangeError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/RangeError-class.html">RangeError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/RangeError-class.html">RangeError</a>.
+  
+
+</dd>
+
+          <dt id="isStateError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isStateError-constant.html">isStateError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/StateError-class.html">StateError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/StateError-class.html">StateError</a>.
+  
+
+</dd>
+
+          <dt id="isTrue" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isTrue-constant.html">isTrue</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches the Boolean value true.
+  
+
+</dd>
+
+          <dt id="isUnimplementedError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isUnimplementedError-constant.html">isUnimplementedError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/UnimplementedError-class.html">UnimplementedError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/UnimplementedError-class.html">UnimplementedError</a>.
+  
+
+</dd>
+
+          <dt id="isUnsupportedError" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isUnsupportedError-constant.html">isUnsupportedError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/UnsupportedError-class.html">UnsupportedError</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  A matcher for <a href="https://api.flutter.dev/flutter/dart-core/UnsupportedError-class.html">UnsupportedError</a>.
+  
+
+</dd>
+
+          <dt id="isZero" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isZero-constant.html">isZero</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher which matches if the match argument is zero.
+  
+
+</dd>
+
+          <dt id="returnsNormally" class="constant">
+    <span class="name "><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/returnsNormally-constant.html">returnsNormally</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher that matches a function call against no exception.
+  
+
+</dd>
+
+          <dt id="throws" class="constant">
+    <span class="name deprecated"><a class="deprecated" href="../testing/throws-constant.html">throws</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  This function is deprecated.
+  
+
+</dd>
+
+          <dt id="throwsArgumentError" class="constant">
+    <span class="name "><a href="../testing/throwsArgumentError-constant.html">throwsArgumentError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw ArgumentError.
+  
+
+</dd>
+
+          <dt id="throwsConcurrentModificationError" class="constant">
+    <span class="name "><a href="../testing/throwsConcurrentModificationError-constant.html">throwsConcurrentModificationError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw ConcurrentModificationError.
+  
+
+</dd>
+
+          <dt id="throwsCyclicInitializationError" class="constant">
+    <span class="name deprecated"><a class="deprecated" href="../testing/throwsCyclicInitializationError-constant.html">throwsCyclicInitializationError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw CyclicInitializationError.
+  
+
+</dd>
+
+          <dt id="throwsException" class="constant">
+    <span class="name "><a href="../testing/throwsException-constant.html">throwsException</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw Exception.
+  
+
+</dd>
+
+          <dt id="throwsFormatException" class="constant">
+    <span class="name "><a href="../testing/throwsFormatException-constant.html">throwsFormatException</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw FormatException.
+  
+
+</dd>
+
+          <dt id="throwsNoSuchMethodError" class="constant">
+    <span class="name "><a href="../testing/throwsNoSuchMethodError-constant.html">throwsNoSuchMethodError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw NoSuchMethodError.
+  
+
+</dd>
+
+          <dt id="throwsNullThrownError" class="constant">
+    <span class="name deprecated"><a class="deprecated" href="../testing/throwsNullThrownError-constant.html">throwsNullThrownError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw NullThrownError.
+  
+
+</dd>
+
+          <dt id="throwsRangeError" class="constant">
+    <span class="name "><a href="../testing/throwsRangeError-constant.html">throwsRangeError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw RangeError.
+  
+
+</dd>
+
+          <dt id="throwsStateError" class="constant">
+    <span class="name "><a href="../testing/throwsStateError-constant.html">throwsStateError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw StateError.
+  
+
+</dd>
+
+          <dt id="throwsUnimplementedError" class="constant">
+    <span class="name "><a href="../testing/throwsUnimplementedError-constant.html">throwsUnimplementedError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw Exception.
+  
+
+</dd>
+
+          <dt id="throwsUnsupportedError" class="constant">
+    <span class="name "><a href="../testing/throwsUnsupportedError-constant.html">throwsUnsupportedError</a></span>
+  <span class="signature">&#8594; const <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  A matcher for functions that throw UnsupportedError.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="properties">
+      <h2>Properties</h2>
+      <dl class="properties">
+          <dt id="completes" class="property">
+  <span class="name"><a href="../testing/completes.html">completes</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a> that completes successfully with any value.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+          <dt id="doesNotComplete" class="property">
+  <span class="name"><a href="../testing/doesNotComplete.html">doesNotComplete</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a> that does not complete.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+          <dt id="emitsDone" class="property">
+  <span class="name"><a href="../testing/emitsDone.html">emitsDone</a></span>
+  <span class="signature">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that asserts that the stream emits a "done" event.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+          <dt id="neverCalled" class="property">
+  <span class="name"><a href="../testing/neverCalled.html">neverCalled</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Null-class.html">Null</a> Function<span class="signature">([<span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span>, </span><span class="parameter" id="param-"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span></span>])</span></span>
+  
+
+</dt>
+<dd>
+  Returns a function that causes the test to fail if it's called.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="functions">
+      <h2>Functions</h2>
+      <dl class="callables">
+          <dt id="addStateInfo" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/addStateInfo.html">addStateInfo</a></span><span class="signature">(<wbr><span class="parameter" id="addStateInfo-param-matchState"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a></span> <span class="parameter-name">matchState</span>, </span><span class="parameter" id="addStateInfo-param-values"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a></span> <span class="parameter-name">values</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Useful utility for nesting match states.
+  
+
+</dd>
+
+          <dt id="addTearDown" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/addTearDown.html">addTearDown</a></span><span class="signature">(<wbr><span class="parameter" id="addTearDown-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/FutureOr-class.html">FutureOr</a></span> <span class="parameter-name">callback</span>()</span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Registers a function to be run after the current test.
+  
+
+</dd>
+
+          <dt id="allOf" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/allOf.html">allOf</a></span><span class="signature">(<wbr><span class="parameter" id="allOf-param-arg0"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg0</span>, [</span><span class="parameter" id="allOf-param-arg1"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg1</span>, </span><span class="parameter" id="allOf-param-arg2"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg2</span>, </span><span class="parameter" id="allOf-param-arg3"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg3</span>, </span><span class="parameter" id="allOf-param-arg4"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg4</span>, </span><span class="parameter" id="allOf-param-arg5"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg5</span>, </span><span class="parameter" id="allOf-param-arg6"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg6</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  This returns a matcher that matches if all of the matchers passed as
+arguments (up to 7) match.
+  
+
+</dd>
+
+          <dt id="anyElement" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/anyElement.html">anyElement</a></span><span class="signature">(<wbr><span class="parameter" id="anyElement-param-valueOrMatcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">valueOrMatcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s in which at least one
+element matches the given <code>valueOrMatcher</code>.
+  
+
+</dd>
+
+          <dt id="anyOf" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/anyOf.html">anyOf</a></span><span class="signature">(<wbr><span class="parameter" id="anyOf-param-arg0"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg0</span>, [</span><span class="parameter" id="anyOf-param-arg1"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg1</span>, </span><span class="parameter" id="anyOf-param-arg2"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg2</span>, </span><span class="parameter" id="anyOf-param-arg3"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg3</span>, </span><span class="parameter" id="anyOf-param-arg4"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg4</span>, </span><span class="parameter" id="anyOf-param-arg5"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg5</span>, </span><span class="parameter" id="anyOf-param-arg6"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">arg6</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches if any of the given matchers evaluate to true.
+  
+
+</dd>
+
+          <dt id="closeTo" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/closeTo.html">closeTo</a></span><span class="signature">(<wbr><span class="parameter" id="closeTo-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">value</span>, </span><span class="parameter" id="closeTo-param-delta"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">delta</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is within <code>delta</code>
+of some <code>value</code>.
+  
+
+</dd>
+
+          <dt id="collapseWhitespace" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/collapseWhitespace.html">collapseWhitespace</a></span><span class="signature">(<wbr><span class="parameter" id="collapseWhitespace-param-string"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">string</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Utility function to collapse whitespace runs to single spaces
+and strip leading/trailing whitespace.
+  
+
+</dd>
+
+          <dt id="completion" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/completion.html">completion</a></span><span class="signature">(<wbr><span class="parameter" id="completion-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span>, [</span><span class="parameter" id="completion-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">description</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a> that completes successfully with a value that matches
+<code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="contains" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/contains.html">contains</a></span><span class="signature">(<wbr><span class="parameter" id="contains-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the match argument contains the expected
+value.
+  
+
+</dd>
+
+          <dt id="containsAll" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/containsAll.html">containsAll</a></span><span class="signature">(<wbr><span class="parameter" id="containsAll-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s which contain an element matching every value in
+<code>expected</code> in any order, and may contain additional values.
+  
+
+</dd>
+
+          <dt id="containsAllInOrder" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/containsAllInOrder.html">containsAllInOrder</a></span><span class="signature">(<wbr><span class="parameter" id="containsAllInOrder-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s which contain an element matching every value in
+<code>expected</code> in the same order, but may contain additional values interleaved
+throughout.
+  
+
+</dd>
+
+          <dt id="containsOnce" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/containsOnce.html">containsOnce</a></span><span class="signature">(<wbr><span class="parameter" id="containsOnce-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s where exactly one element matches the expected
+value, and all other elements don't match.
+  
+
+</dd>
+
+          <dt id="containsPair" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/containsPair.html">containsPair</a></span><span class="signature">(<wbr><span class="parameter" id="containsPair-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="containsPair-param-valueOrMatcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">valueOrMatcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches maps containing the key-value pair
+with <code>key</code> =&gt; <code>valueOrMatcher</code>.
+  
+
+</dd>
+
+          <dt id="containsValue" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/containsValue.html">containsValue</a></span><span class="signature">(<wbr><span class="parameter" id="containsValue-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches maps containing the given <code>value</code>.
+  
+
+</dd>
+
+          <dt id="emits" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/emits.html">emits</a></span><span class="signature">(<wbr><span class="parameter" id="emits-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> for <code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="emitsAnyOf" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/emitsAnyOf.html">emitsAnyOf</a></span><span class="signature">(<wbr><span class="parameter" id="emitsAnyOf-param-matchers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">matchers</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches the stream if at least one of
+<code>matchers</code> matches.
+  
+
+</dd>
+
+          <dt id="emitsError" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/emitsError.html">emitsError</a></span><span class="signature">(<wbr><span class="parameter" id="emitsError-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches a single error event that matches
+<code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="emitsInAnyOrder" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/emitsInAnyOrder.html">emitsInAnyOrder</a></span><span class="signature">(<wbr><span class="parameter" id="emitsInAnyOrder-param-matchers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">matchers</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches the stream if each matcher in
+<code>matchers</code> matches, in any order.
+  
+
+</dd>
+
+          <dt id="emitsInOrder" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/emitsInOrder.html">emitsInOrder</a></span><span class="signature">(<wbr><span class="parameter" id="emitsInOrder-param-matchers"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">matchers</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches the stream if each matcher in
+<code>matchers</code> matches, one after another.
+  
+
+</dd>
+
+          <dt id="emitsThrough" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/emitsThrough.html">emitsThrough</a></span><span class="signature">(<wbr><span class="parameter" id="emitsThrough-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches any number of events followed by
+events that match <code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="endsWith" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/endsWith.html">endsWith</a></span><span class="signature">(<wbr><span class="parameter" id="endsWith-param-suffixString"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">suffixString</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the match argument is a string and
+ends with <code>suffixString</code>.
+  
+
+</dd>
+
+          <dt id="equals" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/equals.html">equals</a></span><span class="signature">(<wbr><span class="parameter" id="equals-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">expected</span>, [</span><span class="parameter" id="equals-param-limit"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">limit</span> = <span class="default-value">100</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the value is structurally equal to
+<code>expected</code>.
+  
+
+</dd>
+
+          <dt id="equalsIgnoringCase" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/equalsIgnoringCase.html">equalsIgnoringCase</a></span><span class="signature">(<wbr><span class="parameter" id="equalsIgnoringCase-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is a string and
+is equal to <code>value</code> when compared case-insensitively.
+  
+
+</dd>
+
+          <dt id="equalsIgnoringWhitespace" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/equalsIgnoringWhitespace.html">equalsIgnoringWhitespace</a></span><span class="signature">(<wbr><span class="parameter" id="equalsIgnoringWhitespace-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is a string and
+is equal to <code>value</code>, ignoring whitespace.
+  
+
+</dd>
+
+          <dt id="escape" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/escape.html">escape</a></span><span class="signature">(<wbr><span class="parameter" id="escape-param-str"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">str</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns <code>str</code> with all whitespace characters represented as their escape
+sequences.
+  
+
+</dd>
+
+          <dt id="everyElement" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/everyElement.html">everyElement</a></span><span class="signature">(<wbr><span class="parameter" id="everyElement-param-valueOrMatcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">valueOrMatcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s in which all elements
+match the given <code>valueOrMatcher</code>.
+  
+
+</dd>
+
+          <dt id="expect" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expect.html">expect</a></span><span class="signature">(<wbr><span class="parameter" id="expect-param-actual"><span class="type-annotation">dynamic</span> <span class="parameter-name">actual</span>, </span><span class="parameter" id="expect-param-matcher"><span class="type-annotation">dynamic</span> <span class="parameter-name">matcher</span>, {</span><span class="parameter" id="expect-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span>, </span><span class="parameter" id="expect-param-skip"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">skip</span>, </span><span class="parameter" id="expect-param-verbose"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">verbose</span> = <span class="default-value">false</span>, </span><span class="parameter" id="expect-param-formatter"><span class="type-annotation"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/expect/ErrorFormatter.html">ErrorFormatter</a>?</span> <span class="parameter-name">formatter</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Assert that <code>actual</code> matches <code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="expectAsync" class="callable">
+  <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync.html">expectAsync</a></span><span class="signature">(<wbr><span class="parameter" id="expectAsync-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Function-class.html">Function</a></span> <span class="parameter-name">callback</span>, {</span><span class="parameter" id="expectAsync-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Function-class.html">Function</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  This function is deprecated because it doesn't work well with strong mode.
+Use <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync0.html">expectAsync0</a>, <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync1.html">expectAsync1</a>,
+<a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync2.html">expectAsync2</a>, <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync3.html">expectAsync3</a>, <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync4.html">expectAsync4</a>, <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync5.html">expectAsync5</a>, or
+<a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync6.html">expectAsync6</a> instead.
+  
+
+</dd>
+
+          <dt id="expectAsync0" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync0.html">expectAsync0</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync0-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(), {</span><span class="parameter" id="expectAsync0-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync0-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync0-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync0-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func0.html">Func0</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 0 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsync1" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync1.html">expectAsync1</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync1-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span></span>), {</span><span class="parameter" id="expectAsync1-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync1-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync1-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync1-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func1.html">Func1</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 1 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsync2" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync2.html">expectAsync2</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync2-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span></span>), {</span><span class="parameter" id="expectAsync2-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync2-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync2-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync2-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func2.html">Func2</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 2 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsync3" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync3.html">expectAsync3</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync3-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span></span>), {</span><span class="parameter" id="expectAsync3-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync3-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync3-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync3-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func3.html">Func3</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 3 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsync4" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync4.html">expectAsync4</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync4-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span>, </span><span class="parameter" id="param-"><span class="type-annotation">D</span></span>), {</span><span class="parameter" id="expectAsync4-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync4-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync4-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync4-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func4.html">Func4</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 4 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsync5" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync5.html">expectAsync5</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync5-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span>, </span><span class="parameter" id="param-"><span class="type-annotation">D</span>, </span><span class="parameter" id="param-"><span class="type-annotation">E</span></span>), {</span><span class="parameter" id="expectAsync5-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync5-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync5-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync5-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func5.html">Func5</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 5 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsync6" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsync6.html">expectAsync6</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>, <span class="type-parameter">F</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsync6-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span>, </span><span class="parameter" id="param-"><span class="type-annotation">D</span>, </span><span class="parameter" id="param-"><span class="type-annotation">E</span>, </span><span class="parameter" id="param-"><span class="type-annotation">F</span></span>), {</span><span class="parameter" id="expectAsync6-param-count"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">count</span> = <span class="default-value">1</span>, </span><span class="parameter" id="expectAsync6-param-max"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">max</span> = <span class="default-value">0</span>, </span><span class="parameter" id="expectAsync6-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsync6-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func6.html">Func6</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>, <span class="type-parameter">F</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 6 is expected to be
+called <code>count</code> number of times (by default 1).
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil0" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil0.html">expectAsyncUntil0</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil0-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(), </span><span class="parameter" id="expectAsyncUntil0-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil0-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil0-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func0.html">Func0</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 0 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil1" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil1.html">expectAsyncUntil1</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil1-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span></span>), </span><span class="parameter" id="expectAsyncUntil1-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil1-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil1-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func1.html">Func1</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 1 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil2" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil2.html">expectAsyncUntil2</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil2-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span></span>), </span><span class="parameter" id="expectAsyncUntil2-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil2-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil2-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func2.html">Func2</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 2 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil3" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil3.html">expectAsyncUntil3</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil3-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span></span>), </span><span class="parameter" id="expectAsyncUntil3-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil3-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil3-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func3.html">Func3</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 3 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil4" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil4.html">expectAsyncUntil4</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil4-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span>, </span><span class="parameter" id="param-"><span class="type-annotation">D</span></span>), </span><span class="parameter" id="expectAsyncUntil4-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil4-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil4-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func4.html">Func4</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 4 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil5" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil5.html">expectAsyncUntil5</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil5-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span>, </span><span class="parameter" id="param-"><span class="type-annotation">D</span>, </span><span class="parameter" id="param-"><span class="type-annotation">E</span></span>), </span><span class="parameter" id="expectAsyncUntil5-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil5-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil5-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func5.html">Func5</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 5 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectAsyncUntil6" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectAsyncUntil6.html">expectAsyncUntil6</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>, <span class="type-parameter">F</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="expectAsyncUntil6-param-callback"><span class="type-annotation">T</span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-"><span class="type-annotation">A</span>, </span><span class="parameter" id="param-"><span class="type-annotation">B</span>, </span><span class="parameter" id="param-"><span class="type-annotation">C</span>, </span><span class="parameter" id="param-"><span class="type-annotation">D</span>, </span><span class="parameter" id="param-"><span class="type-annotation">E</span>, </span><span class="parameter" id="param-"><span class="type-annotation">F</span></span>), </span><span class="parameter" id="expectAsyncUntil6-param-isDone"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDone</span>(), {</span><span class="parameter" id="expectAsyncUntil6-param-id"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">id</span>, </span><span class="parameter" id="expectAsyncUntil6-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func6.html">Func6</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>, <span class="type-parameter">F</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Informs the framework that the given <code>callback</code> of arity 6 is expected to be
+called until <code>isDone</code> returns true.
+  
+
+</dd>
+
+          <dt id="expectLater" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/expectLater.html">expectLater</a></span><span class="signature">(<wbr><span class="parameter" id="expectLater-param-actual"><span class="type-annotation">dynamic</span> <span class="parameter-name">actual</span>, </span><span class="parameter" id="expectLater-param-matcher"><span class="type-annotation">dynamic</span> <span class="parameter-name">matcher</span>, {</span><span class="parameter" id="expectLater-param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span>, </span><span class="parameter" id="expectLater-param-skip"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">skip</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Just like <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expect.html">expect</a>, but returns a <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a> that completes when the matcher
+has finished matching.
+  
+
+</dd>
+
+          <dt id="fail" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/fail.html">fail</a></span><span class="signature">(<wbr><span class="parameter" id="fail-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
+    <span class="returntype parameter">&#8594; Never</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Convenience method for throwing a new <a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/TestFailure-class.html">TestFailure</a> with the provided
+<code>message</code>.
+  
+
+</dd>
+
+          <dt id="findsNWidgets" class="callable">
+  <span class="name"><a href="../testing/findsNWidgets.html">findsNWidgets</a></span><span class="signature">(<wbr><span class="parameter" id="findsNWidgets-param-n"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">n</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="../testing/Finder-class.html">Finder</a> that finds exactly <code>n</code> widgets.
+  
+
+</dd>
+
+          <dt id="greaterThan" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/greaterThan.html">greaterThan</a></span><span class="signature">(<wbr><span class="parameter" id="greaterThan-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is greater
+than the given <code>value</code>.
+  
+
+</dd>
+
+          <dt id="greaterThanOrEqualTo" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/greaterThanOrEqualTo.html">greaterThanOrEqualTo</a></span><span class="signature">(<wbr><span class="parameter" id="greaterThanOrEqualTo-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is greater
+than or equal to the given <code>value</code>.
+  
+
+</dd>
+
+          <dt id="group" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_core/0.6.21/test_core/group.html">group</a></span><span class="signature">(<wbr><span class="parameter" id="group-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">description</span>, </span><span class="parameter" id="group-param-body"><span class="type-annotation">void</span> <span class="parameter-name">body</span>(), {</span><span class="parameter" id="group-param-testOn"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">testOn</span>, </span><span class="parameter" id="group-param-timeout"><span class="type-annotation"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/Timeout-class.html">Timeout</a>?</span> <span class="parameter-name">timeout</span>, </span><span class="parameter" id="group-param-skip"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">skip</span>, </span><span class="parameter" id="group-param-tags"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">tags</span>, </span><span class="parameter" id="group-param-onPlatform"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span> <span class="parameter-name">onPlatform</span>, </span><span class="parameter" id="group-param-retry"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">retry</span>, </span><span class="parameter" id="group-param-location"><span class="type-annotation"><a href="https://pub.dev/documentation/test_api/0.7.15/backend/TestLocation-class.html">TestLocation</a>?</span> <span class="parameter-name">location</span>, </span><span class="parameter" id="group-param-solo"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">solo</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Creates a group of tests.
+  
+
+</dd>
+
+          <dt id="hasLength" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/hasLength.html">hasLength</a></span><span class="signature">(<wbr><span class="parameter" id="hasLength-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if an object has a length property
+that matches <code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="inClosedOpenRange" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/inClosedOpenRange.html">inClosedOpenRange</a></span><span class="signature">(<wbr><span class="parameter" id="inClosedOpenRange-param-low"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">low</span>, </span><span class="parameter" id="inClosedOpenRange-param-high"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">high</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is greater
+than or equal to a <code>low</code> and less than <code>high</code>.
+  
+
+</dd>
+
+          <dt id="inExclusiveRange" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/inExclusiveRange.html">inExclusiveRange</a></span><span class="signature">(<wbr><span class="parameter" id="inExclusiveRange-param-low"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">low</span>, </span><span class="parameter" id="inExclusiveRange-param-high"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">high</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is greater
+than <code>low</code> and less than <code>high</code>.
+  
+
+</dd>
+
+          <dt id="inInclusiveRange" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/inInclusiveRange.html">inInclusiveRange</a></span><span class="signature">(<wbr><span class="parameter" id="inInclusiveRange-param-low"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">low</span>, </span><span class="parameter" id="inInclusiveRange-param-high"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">high</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is greater
+than or equal to <code>low</code> and less than or equal to <code>high</code>.
+  
+
+</dd>
+
+          <dt id="inOpenClosedRange" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/inOpenClosedRange.html">inOpenClosedRange</a></span><span class="signature">(<wbr><span class="parameter" id="inOpenClosedRange-param-low"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">low</span>, </span><span class="parameter" id="inOpenClosedRange-param-high"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span> <span class="parameter-name">high</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is greater
+than <code>low</code> and less than or equal to <code>high</code>.
+  
+
+</dd>
+
+          <dt id="isA" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isA.html">isA</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/TypeMatcher-class.html">TypeMatcher</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches objects with type <code>T</code>.
+  
+
+</dd>
+
+          <dt id="isIn" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isIn.html">isIn</a></span><span class="signature">(<wbr><span class="parameter" id="isIn-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the match argument is in
+the expected value. This is the converse of <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/contains.html">contains</a>.
+  
+
+</dd>
+
+          <dt id="isNot" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isNot.html">isNot</a></span><span class="signature">(<wbr><span class="parameter" id="isNot-param-valueOrMatcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">valueOrMatcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that inverts <code>valueOrMatcher</code> to its logical negation.
+  
+
+</dd>
+
+          <dt id="isSorted" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isSorted.html">isSorted</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T extends <a href="https://api.flutter.dev/flutter/dart-core/Comparable-class.html">Comparable</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s which are sorted.
+  
+
+</dd>
+
+          <dt id="isSortedBy" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isSortedBy.html">isSortedBy</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">K extends <a href="https://api.flutter.dev/flutter/dart-core/Comparable-class.html">Comparable</a><span class="signature">&lt;<wbr><span class="type-parameter">K</span>&gt;</span></span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="isSortedBy-param-keyOf"><span class="type-annotation">K</span> <span class="parameter-name">keyOf</span>(<span class="parameter" id="param-"><span class="type-annotation">T</span></span>)</span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s which are sorted by the <code>keyOf</code> property.
+  
+
+</dd>
+
+          <dt id="isSortedByCompare" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isSortedByCompare.html">isSortedByCompare</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">K</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="isSortedByCompare-param-keyOf"><span class="type-annotation">K</span> <span class="parameter-name">keyOf</span>(<span class="parameter" id="param-"><span class="type-annotation">T</span></span>), </span><span class="parameter" id="isSortedByCompare-param-compare"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Comparator.html">Comparator</a><span class="signature">&lt;<wbr><span class="type-parameter">K</span>&gt;</span></span> <span class="parameter-name">compare</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s which are <code>compare</code>-sorted by their <code>keyOf</code> property.
+  
+
+</dd>
+
+          <dt id="isSortedUsing" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/isSortedUsing.html">isSortedUsing</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="isSortedUsing-param-compare"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Comparator.html">Comparator</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">compare</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s which are <code>compare</code>-sorted.
+  
+
+</dd>
+
+          <dt id="lessThan" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/lessThan.html">lessThan</a></span><span class="signature">(<wbr><span class="parameter" id="lessThan-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is less
+than the given <code>value</code>.
+  
+
+</dd>
+
+          <dt id="lessThanOrEqualTo" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/lessThanOrEqualTo.html">lessThanOrEqualTo</a></span><span class="signature">(<wbr><span class="parameter" id="lessThanOrEqualTo-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">value</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches if the match argument is less
+than or equal to the given <code>value</code>.
+  
+
+</dd>
+
+          <dt id="markTestSkipped" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/markTestSkipped.html">markTestSkipped</a></span><span class="signature">(<wbr><span class="parameter" id="markTestSkipped-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Marks the current test as skipped.
+  
+
+</dd>
+
+          <dt id="matches" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/matches.html">matches</a></span><span class="signature">(<wbr><span class="parameter" id="matches-param-re"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Pattern-class.html">Pattern</a></span> <span class="parameter-name">re</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the match argument is a string and
+matches the regular expression given by <code>re</code>.
+  
+
+</dd>
+
+          <dt id="mayEmit" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/mayEmit.html">mayEmit</a></span><span class="signature">(<wbr><span class="parameter" id="mayEmit-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that allows (but doesn't require) <code>matcher</code> to
+match the stream.
+  
+
+</dd>
+
+          <dt id="mayEmitMultiple" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/mayEmitMultiple.html">mayEmitMultiple</a></span><span class="signature">(<wbr><span class="parameter" id="mayEmitMultiple-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches any number of events that match
+<code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="neverEmits" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/neverEmits.html">neverEmits</a></span><span class="signature">(<wbr><span class="parameter" id="neverEmits-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://pub.dev/documentation/matcher/0.12.20/expect/StreamMatcher-class.html">StreamMatcher</a> that matches a stream that never matches
+<code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="orderedEquals" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/orderedEquals.html">orderedEquals</a></span><span class="signature">(<wbr><span class="parameter" id="orderedEquals-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s that have the same
+length and the same elements as <code>expected</code>, in the same order.
+  
+
+</dd>
+
+          <dt id="pairwiseCompare" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/pairwiseCompare.html">pairwiseCompare</a></span><span class="signature">&lt;<wbr><span class="type-parameter">S</span>, <span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="pairwiseCompare-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">S</span>&gt;</span></span> <span class="parameter-name">expected</span>, </span><span class="parameter" id="pairwiseCompare-param-comparator"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">comparator</span>(<span class="parameter" id="param-"><span class="type-annotation">S</span>, </span><span class="parameter" id="param-"><span class="type-annotation">T</span></span>), </span><span class="parameter" id="pairwiseCompare-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">description</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  A pairwise matcher for <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s.
+  
+
+</dd>
+
+          <dt id="predicate" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/predicate.html">predicate</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="predicate-param-f"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">f</span>(<span class="parameter" id="param-"><span class="type-annotation">T</span></span>), [</span><span class="parameter" id="predicate-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">description</span> = <span class="default-value">&#39;satisfies function&#39;</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that uses an arbitrary function that returns whether the
+value is considered a match.
+  
+
+</dd>
+
+          <dt id="printOnFailure" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/printOnFailure.html">printOnFailure</a></span><span class="signature">(<wbr><span class="parameter" id="printOnFailure-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Prints <code>message</code> if and when the current test fails.
+  
+
+</dd>
+
+          <dt id="prints" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/prints.html">prints</a></span><span class="signature">(<wbr><span class="parameter" id="prints-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Matches a <a href="https://api.flutter.dev/flutter/dart-core/Function-class.html">Function</a> that prints text that matches <code>matcher</code>.
+  
+
+</dd>
+
+          <dt id="pumpEventQueue" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/pumpEventQueue.html">pumpEventQueue</a></span><span class="signature">(<wbr>{<span class="parameter" id="pumpEventQueue-param-times"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">times</span> = <span class="default-value">20</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a> that completes after the <a href="https://medium.com/dartlang/dart-asynchronous-programming-isolates-and-event-loops-bffc3e296a6a">event loop</a> has run the given
+number of <code>times</code> (20 by default).
+  
+
+</dd>
+
+          <dt id="registerException" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/registerException.html">registerException</a></span><span class="signature">(<wbr><span class="parameter" id="registerException-param-error"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">error</span>, [</span><span class="parameter" id="registerException-param-stackTrace"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/StackTrace-class.html">StackTrace</a></span> <span class="parameter-name">stackTrace</span> = <span class="default-value">StackTrace.empty</span></span>])
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Registers an exception that was caught for the current test.
+  
+
+</dd>
+
+          <dt id="same" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/same.html">same</a></span><span class="signature">(<wbr><span class="parameter" id="same-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matches that matches if the value is the same instance
+as <code>expected</code>, using <a href="https://api.flutter.dev/flutter/dart-core/identical.html">identical</a>.
+  
+
+</dd>
+
+          <dt id="setUp" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_core/0.6.21/test_core/setUp.html">setUp</a></span><span class="signature">(<wbr><span class="parameter" id="setUp-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/FutureOr-class.html">FutureOr</a></span> <span class="parameter-name">callback</span>()</span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Registers a function to be run before tests.
+  
+
+</dd>
+
+          <dt id="setUpAll" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_core/0.6.21/test_core/setUpAll.html">setUpAll</a></span><span class="signature">(<wbr><span class="parameter" id="setUpAll-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/FutureOr-class.html">FutureOr</a></span> <span class="parameter-name">callback</span>(), {</span><span class="parameter" id="setUpAll-param-location"><span class="type-annotation"><a href="https://pub.dev/documentation/test_api/0.7.15/backend/TestLocation-class.html">TestLocation</a>?</span> <span class="parameter-name">location</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Registers a function to be run once before all tests.
+  
+
+</dd>
+
+          <dt id="spawnHybridCode" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/spawnHybridCode.html">spawnHybridCode</a></span><span class="signature">(<wbr><span class="parameter" id="spawnHybridCode-param-dartCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">dartCode</span>, {</span><span class="parameter" id="spawnHybridCode-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="spawnHybridCode-param-stayAlive"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">stayAlive</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/stream_channel/2.1.4/stream_channel/StreamChannel-class.html">StreamChannel</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Spawns a VM isolate that runs the given <code>dartCode</code>, which is loaded as the
+contents of a Dart library.
+  
+
+</dd>
+
+          <dt id="spawnHybridUri" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/spawnHybridUri.html">spawnHybridUri</a></span><span class="signature">(<wbr><span class="parameter" id="spawnHybridUri-param-uri"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">uri</span>, {</span><span class="parameter" id="spawnHybridUri-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">message</span>, </span><span class="parameter" id="spawnHybridUri-param-stayAlive"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">stayAlive</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/stream_channel/2.1.4/stream_channel/StreamChannel-class.html">StreamChannel</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Spawns a VM isolate for the given <code>uri</code>, which may be a <a href="https://api.flutter.dev/flutter/dart-core/Uri-class.html">Uri</a> or a <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>.
+  
+
+</dd>
+
+          <dt id="startsWith" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/startsWith.html">startsWith</a></span><span class="signature">(<wbr><span class="parameter" id="startsWith-param-prefixString"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">prefixString</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the match argument is a string and
+starts with <code>prefixString</code>.
+  
+
+</dd>
+
+          <dt id="stringContainsInOrder" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/stringContainsInOrder.html">stringContainsInOrder</a></span><span class="signature">(<wbr><span class="parameter" id="stringContainsInOrder-param-substrings"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">substrings</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher that matches if the match argument is a string and
+contains a given list of <code>substrings</code> in relative order.
+  
+
+</dd>
+
+          <dt id="tearDown" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_core/0.6.21/test_core/tearDown.html">tearDown</a></span><span class="signature">(<wbr><span class="parameter" id="tearDown-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/FutureOr-class.html">FutureOr</a></span> <span class="parameter-name">callback</span>()</span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Registers a function to be run after tests.
+  
+
+</dd>
+
+          <dt id="tearDownAll" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test_core/0.6.21/test_core/tearDownAll.html">tearDownAll</a></span><span class="signature">(<wbr><span class="parameter" id="tearDownAll-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/FutureOr-class.html">FutureOr</a></span> <span class="parameter-name">callback</span>(), {</span><span class="parameter" id="tearDownAll-param-location"><span class="type-annotation"><a href="https://pub.dev/documentation/test_api/0.7.15/backend/TestLocation-class.html">TestLocation</a>?</span> <span class="parameter-name">location</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Registers a function to be run once after all tests.
+  
+
+</dd>
+
+          <dt id="test" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/test/1.33.0/test/test.html">test</a></span><span class="signature">(<wbr><span class="parameter" id="test-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">description</span>, </span><span class="parameter" id="test-param-body"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/FutureOr-class.html">FutureOr</a></span> <span class="parameter-name">body</span>(), {</span><span class="parameter" id="test-param-testOn"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">testOn</span>, </span><span class="parameter" id="test-param-timeout"><span class="type-annotation"><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/Timeout-class.html">Timeout</a>?</span> <span class="parameter-name">timeout</span>, </span><span class="parameter" id="test-param-skip"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">skip</span>, </span><span class="parameter" id="test-param-tags"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">tags</span>, </span><span class="parameter" id="test-param-onPlatform"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span> <span class="parameter-name">onPlatform</span>, </span><span class="parameter" id="test-param-retry"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">retry</span>, </span><span class="parameter" id="test-param-location"><span class="type-annotation"><a href="https://pub.dev/documentation/test_api/0.7.15/backend/TestLocation-class.html">TestLocation</a>?</span> <span class="parameter-name">location</span>, </span><span class="parameter" id="test-param-solo"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">solo</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Creates a new test case with the given description (converted to a string)
+and body.
+  
+
+</dd>
+
+          <dt id="testWidgets" class="callable">
+  <span class="name"><a href="../testing/testWidgets.html">testWidgets</a></span><span class="signature">(<wbr><span class="parameter" id="testWidgets-param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">description</span>, </span><span class="parameter" id="testWidgets-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span> <span class="parameter-name">callback</span>(<span class="parameter" id="param-tester"><span class="type-annotation"><a href="../testing/WidgetTester-class.html">WidgetTester</a></span> <span class="parameter-name">tester</span></span>), {</span><span class="parameter" id="testWidgets-param-skip"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">skip</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Runs <code>callback</code> as a test, with a fresh <a href="../testing/WidgetTester-class.html">WidgetTester</a>.
+  
+
+</dd>
+
+          <dt id="throwsA" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/throwsA.html">throwsA</a></span><span class="signature">(<wbr><span class="parameter" id="throwsA-param-matcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">matcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  This can be used to match three kinds of objects:
+  
+
+</dd>
+
+          <dt id="unorderedEquals" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/unorderedEquals.html">unorderedEquals</a></span><span class="signature">(<wbr><span class="parameter" id="unorderedEquals-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s that have the same length and
+the same elements as <code>expected</code>, but not necessarily in the same order.
+  
+
+</dd>
+
+          <dt id="unorderedMatches" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/unorderedMatches.html">unorderedMatches</a></span><span class="signature">(<wbr><span class="parameter" id="unorderedMatches-param-expected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a></span> <span class="parameter-name">expected</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns a matcher which matches <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a>s whose elements match the
+matchers in <code>expected</code>, but not necessarily in the same order.
+  
+
+</dd>
+
+          <dt id="wrapMatcher" class="callable">
+  <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/wrapMatcher.html">wrapMatcher</a></span><span class="signature">(<wbr><span class="parameter" id="wrapMatcher-param-valueOrMatcher"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">valueOrMatcher</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Takes an argument and returns an equivalent <a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a>.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="typedefs">
+      <h2>Typedefs</h2>
+      <dl>
+          
+  <dt id="ErrorFormatter" class="callable">
+    <span class="name deprecated"><a class="deprecated" href="https://pub.dev/documentation/matcher/0.12.20/expect/ErrorFormatter.html">ErrorFormatter</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a> Function<span class="signature">(<span class="parameter" id="param-actual"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">actual</span>, </span><span class="parameter" id="param-matcher"><span class="type-annotation"><a href="https://pub.dev/documentation/matcher/0.12.20/matcher/Matcher-class.html">Matcher</a></span> <span class="parameter-name">matcher</span>, </span><span class="parameter" id="param-reason"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">reason</span>, </span><span class="parameter" id="param-matchState"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a></span> <span class="parameter-name">matchState</span>, </span><span class="parameter" id="param-verbose"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">verbose</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    The type used for functions that can be used to build up error reports
+upon failures in <a href="https://pub.dev/documentation/matcher/0.12.20/expect/expect.html">expect</a>.
+    
+
+  </dd>
+
+          
+  <dt id="Func0" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func0.html">Func0</a></span>&lt;<wbr><span class="type-parameter">T</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">()</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+          
+  <dt id="Func1" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func1.html">Func1</a></span>&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">([<span class="parameter" id="param-a"><span class="type-annotation">A</span> <span class="parameter-name">a</span></span>])</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+          
+  <dt id="Func2" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func2.html">Func2</a></span>&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">([<span class="parameter" id="param-a"><span class="type-annotation">A</span> <span class="parameter-name">a</span>, </span><span class="parameter" id="param-b"><span class="type-annotation">B</span> <span class="parameter-name">b</span></span>])</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+          
+  <dt id="Func3" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func3.html">Func3</a></span>&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">([<span class="parameter" id="param-a"><span class="type-annotation">A</span> <span class="parameter-name">a</span>, </span><span class="parameter" id="param-b"><span class="type-annotation">B</span> <span class="parameter-name">b</span>, </span><span class="parameter" id="param-c"><span class="type-annotation">C</span> <span class="parameter-name">c</span></span>])</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+          
+  <dt id="Func4" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func4.html">Func4</a></span>&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">([<span class="parameter" id="param-a"><span class="type-annotation">A</span> <span class="parameter-name">a</span>, </span><span class="parameter" id="param-b"><span class="type-annotation">B</span> <span class="parameter-name">b</span>, </span><span class="parameter" id="param-c"><span class="type-annotation">C</span> <span class="parameter-name">c</span>, </span><span class="parameter" id="param-d"><span class="type-annotation">D</span> <span class="parameter-name">d</span></span>])</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+          
+  <dt id="Func5" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func5.html">Func5</a></span>&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">([<span class="parameter" id="param-a"><span class="type-annotation">A</span> <span class="parameter-name">a</span>, </span><span class="parameter" id="param-b"><span class="type-annotation">B</span> <span class="parameter-name">b</span>, </span><span class="parameter" id="param-c"><span class="type-annotation">C</span> <span class="parameter-name">c</span>, </span><span class="parameter" id="param-d"><span class="type-annotation">D</span> <span class="parameter-name">d</span>, </span><span class="parameter" id="param-e"><span class="type-annotation">E</span> <span class="parameter-name">e</span></span>])</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+          
+  <dt id="Func6" class="callable">
+    <span class="name"><a href="https://pub.dev/documentation/matcher/0.12.20/expect/Func6.html">Func6</a></span>&lt;<wbr><span class="type-parameter">T</span>, <span class="type-parameter">A</span>, <span class="type-parameter">B</span>, <span class="type-parameter">C</span>, <span class="type-parameter">D</span>, <span class="type-parameter">E</span>, <span class="type-parameter">F</span>&gt;<span class="signature">
+      <span class="returntype parameter">= T Function<span class="signature">([<span class="parameter" id="param-a"><span class="type-annotation">A</span> <span class="parameter-name">a</span>, </span><span class="parameter" id="param-b"><span class="type-annotation">B</span> <span class="parameter-name">b</span>, </span><span class="parameter" id="param-c"><span class="type-annotation">C</span> <span class="parameter-name">c</span>, </span><span class="parameter" id="param-d"><span class="type-annotation">D</span> <span class="parameter-name">d</span>, </span><span class="parameter" id="param-e"><span class="type-annotation">E</span> <span class="parameter-name">e</span>, </span><span class="parameter" id="param-f"><span class="type-annotation">F</span> <span class="parameter-name">f</span></span>])</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    
+    
+
+  </dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="exceptions">
+      <h2>Exceptions / Errors</h2>
+      <dl>
+          <dt id="TestFailure">
+  <span class="name "><a href="https://pub.dev/documentation/test_api/0.7.15/scaffolding/TestFailure-class.html">TestFailure</a></span> 
+
+</dt>
+<dd>
+  An exception thrown when a test assertion fails.
+</dd>
+
+      </dl>
+    </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li class="self-crumb">testing.dart</li>
+</ol>
+
+    <h5><span class="package-name">flutter_tui</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="../flutter_tui/">flutter_tui</a></li>
+      <li><a href="../terminal/">terminal</a></li>
+      <li><a href="../testing/">testing</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+    <h5>testing library</h5>
+  </div><!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    flutter_tui
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

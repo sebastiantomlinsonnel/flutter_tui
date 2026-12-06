@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the Canvas class from the tui library, for the Dart programming language.">
+  <title>Canvas class - tui library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li><a href="../tui/">flutter_tui.dart</a></li>
+    <li class="self-crumb">Canvas class</li>
+  </ol>
+  <div class="self-name">Canvas</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="tui&#47;tui-library-sidebar.html"
+    data-below-sidebar="tui&#47;Canvas-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">Canvas</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>What render objects paint on: a grid of cells with a clip rectangle.</p>
+<p>Text drawn without a background keeps the background already painted
+under it, so a <code>Text</code> inside a coloured <code>Container</code> looks right.</p>
+</section>
+
+
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="Canvas.new" class="callable">
+          <span class="name"><a href="../tui/Canvas/Canvas.html">Canvas</a></span><span class="signature">(<span class="parameter" id="param-screen"><span class="type-annotation"><a href="../terminal/Screen-class.html">Screen</a></span> <span class="parameter-name">screen</span></span>)</span>
+        </dt>
+        <dd>
+          A canvas over <code>screen</code>, which it blanks first.
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="caret" class="property">
+  <span class="name"><a href="../tui/Canvas/caret.html">caret</a></span>
+  <span class="signature">&#8596; <a href="../tui/Offset-class.html">Offset</a>?</span>
+  
+
+</dt>
+<dd>
+  Where the terminal's blinking cursor should go after this frame, if
+anywhere (set by focused text fields).
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="clip" class="property">
+  <span class="name"><a href="../tui/Canvas/clip.html">clip</a></span>
+  <span class="signature">&#8594; <a href="../tui/Rect-class.html">Rect</a></span>
+  
+
+</dt>
+<dd>
+  The area drawing is limited to.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="height" class="property">
+  <span class="name"><a href="../tui/Canvas/height.html">height</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Rows.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="screen" class="property">
+  <span class="name"><a href="../tui/Canvas/screen.html">screen</a></span>
+  <span class="signature">&#8594; <a href="../terminal/Screen-class.html">Screen</a></span>
+  
+
+</dt>
+<dd>
+  The grid this canvas draws into.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="width" class="property">
+  <span class="name"><a href="../tui/Canvas/width.html">width</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Columns.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="clipRect" class="callable">
+  <span class="name"><a href="../tui/Canvas/clipRect.html">clipRect</a></span><span class="signature">(<wbr><span class="parameter" id="clipRect-param-rect"><span class="type-annotation"><a href="../tui/Rect-class.html">Rect</a></span> <span class="parameter-name">rect</span>, </span><span class="parameter" id="clipRect-param-paint"><span class="type-annotation">void</span> <span class="parameter-name">paint</span>()</span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Runs <code>paint</code> with drawing limited to <code>rect</code> (inside the current clip).
+  
+
+</dd>
+
+        <dt id="drawBackground" class="callable">
+  <span class="name"><a href="../tui/Canvas/drawBackground.html">drawBackground</a></span><span class="signature">(<wbr><span class="parameter" id="drawBackground-param-rect"><span class="type-annotation"><a href="../tui/Rect-class.html">Rect</a></span> <span class="parameter-name">rect</span>, </span><span class="parameter" id="drawBackground-param-color"><span class="type-annotation"><a href="../tui/Color-class.html">Color</a></span> <span class="parameter-name">color</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Paints <code>rect</code>'s background <code>color</code>, blanking it.
+  
+
+</dd>
+
+        <dt id="drawBorder" class="callable">
+  <span class="name"><a href="../tui/Canvas/drawBorder.html">drawBorder</a></span><span class="signature">(<wbr><span class="parameter" id="drawBorder-param-local"><span class="type-annotation"><a href="../tui/Rect-class.html">Rect</a></span> <span class="parameter-name">local</span>, </span><span class="parameter" id="drawBorder-param-border"><span class="type-annotation"><a href="../tui/Border-class.html">Border</a></span> <span class="parameter-name">border</span>, </span><span class="parameter" id="drawBorder-param-style"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">style</span>, {</span><span class="parameter" id="drawBorder-param-title"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">title</span>, </span><span class="parameter" id="drawBorder-param-titleStyle"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">titleStyle</span></span>})
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Draws <code>border</code> around the inside edge of <code>rect</code>, with an optional
+<code>title</code> in the top line.
+  
+
+</dd>
+
+        <dt id="drawSpan" class="callable">
+  <span class="name"><a href="../tui/Canvas/drawSpan.html">drawSpan</a></span><span class="signature">(<wbr><span class="parameter" id="drawSpan-param-at"><span class="type-annotation"><a href="../tui/Offset-class.html">Offset</a></span> <span class="parameter-name">at</span>, </span><span class="parameter" id="drawSpan-param-span"><span class="type-annotation"><a href="../tui/TextSpan-class.html">TextSpan</a></span> <span class="parameter-name">span</span>, [</span><span class="parameter" id="drawSpan-param-base"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">base</span> = <span class="default-value">TextStyle.none</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Draws every run of <code>span</code> on one row, and gives back the column after.
+  
+
+</dd>
+
+        <dt id="drawText" class="callable">
+  <span class="name"><a href="../tui/Canvas/drawText.html">drawText</a></span><span class="signature">(<wbr><span class="parameter" id="drawText-param-local"><span class="type-annotation"><a href="../tui/Offset-class.html">Offset</a></span> <span class="parameter-name">local</span>, </span><span class="parameter" id="drawText-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, [</span><span class="parameter" id="drawText-param-style"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">style</span> = <span class="default-value">TextStyle.none</span></span>])
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Draws <code>text</code> on one row starting at <code>at</code>, and gives back the column
+after it. Tabs reach the next tab stop; nothing wraps.
+  
+
+</dd>
+
+        <dt id="fillRect" class="callable">
+  <span class="name"><a href="../tui/Canvas/fillRect.html">fillRect</a></span><span class="signature">(<wbr><span class="parameter" id="fillRect-param-rect"><span class="type-annotation"><a href="../tui/Rect-class.html">Rect</a></span> <span class="parameter-name">rect</span>, </span><span class="parameter" id="fillRect-param-style"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">style</span>, [</span><span class="parameter" id="fillRect-param-char"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">char</span> = <span class="default-value">&#39; &#39;</span></span>])
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Fills <code>rect</code> with <code>char</code> in <code>style</code>.
+  
+
+</dd>
+
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="restyle" class="callable">
+  <span class="name"><a href="../tui/Canvas/restyle.html">restyle</a></span><span class="signature">(<wbr><span class="parameter" id="restyle-param-rect"><span class="type-annotation"><a href="../tui/Rect-class.html">Rect</a></span> <span class="parameter-name">rect</span>, </span><span class="parameter" id="restyle-param-overlay"><span class="type-annotation"><a href="../tui/TextStyle-class.html">TextStyle</a></span> <span class="parameter-name">overlay</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Changes the look of what is already drawn in <code>rect</code>, keeping the text:
+<code>overlay</code> is merged over each cell's style. Used for selections and
+for dimming what is behind a dialog.
+  
+
+</dd>
+
+        <dt id="setCaret" class="callable">
+  <span class="name"><a href="../tui/Canvas/setCaret.html">setCaret</a></span><span class="signature">(<wbr><span class="parameter" id="setCaret-param-local"><span class="type-annotation"><a href="../tui/Offset-class.html">Offset</a></span> <span class="parameter-name">local</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Puts the terminal cursor at <code>at</code> after this frame, if it is visible.
+  
+
+</dd>
+
+        <dt id="styleAt" class="callable">
+  <span class="name"><a href="../tui/Canvas/styleAt.html">styleAt</a></span><span class="signature">(<wbr><span class="parameter" id="styleAt-param-localX"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">localX</span>, </span><span class="parameter" id="styleAt-param-localY"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">localY</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/TextStyle-class.html">TextStyle</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The style already painted at <code>x</code>, <code>y</code>.
+  
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="translate" class="callable">
+  <span class="name"><a href="../tui/Canvas/translate.html">translate</a></span><span class="signature">(<wbr><span class="parameter" id="translate-param-by"><span class="type-annotation"><a href="../tui/Offset-class.html">Offset</a></span> <span class="parameter-name">by</span>, </span><span class="parameter" id="translate-param-paint"><span class="type-annotation">void</span> <span class="parameter-name">paint</span>()</span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Runs <code>paint</code> with everything drawn moved by <code>by</code>, so it can draw from
+(0, 0). Used by <code>CustomPaint</code>.
+  
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+    
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li><a href="../tui/">tui</a></li>
+    <li class="self-crumb">Canvas class</li>
+</ol>
+
+    <h5>tui library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    flutter_tui
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

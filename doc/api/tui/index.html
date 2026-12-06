@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="tui library API docs, for the Dart programming language.">
+  <title>tui library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li class="self-crumb">flutter_tui.dart</li>
+  </ol>
+  <div class="self-name">tui</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar=""
+    data-below-sidebar="tui&#47;tui-library-sidebar.html">
+  
+    <div>
+      
+
+      <h1>
+        <span class="kind-library">flutter_tui</span>
+        library 
+ 
+
+      </h1>
+    </div>
+
+    
+<section class="desc markdown">
+  <p>Build terminal apps the way you build Flutter apps.</p>
+<pre class="language-dart"><code class="language-dart">import 'package:flutter_tui/tui.dart';
+
+Future&lt;void&gt; main() =&gt; runApp(const TuiApp(title: 'Hello', home: Center(child: Text('Hello!'))));
+</code></pre>
+</section>
+
+
+    <section class="summary offset-anchor" id="classes">
+      <h2>Classes</h2>
+      <dl>
+          <dt id="AlertDialog">
+  <span class="name "><a href="../tui/AlertDialog-class.html">AlertDialog</a></span> 
+
+</dt>
+<dd>
+  A dialog with a <a href="../tui/AlertDialog/title.html">title</a>, some <a href="../tui/AlertDialog/content.html">content</a> and a row of <a href="../tui/AlertDialog/actions.html">actions</a>
+(usually <a href="../tui/TextButton-class.html">TextButton</a>s). Show it with <code>showDialog</code>.
+</dd>
+
+          <dt id="Align">
+  <span class="name "><a href="../tui/Align-class.html">Align</a></span> 
+
+</dt>
+<dd>
+  Places its child inside itself by an <a href="../tui/Alignment-class.html">Alignment</a>.
+</dd>
+
+          <dt id="Alignment">
+  <span class="name "><a href="../tui/Alignment-class.html">Alignment</a></span> 
+
+</dt>
+<dd>
+  Where to put a child inside a bigger box: x and y go from -1 (start) to
+1 (end), with 0 in the middle.
+</dd>
+
+          <dt id="AnimatedBuilder">
+  <span class="name "><a href="../tui/AnimatedBuilder-class.html">AnimatedBuilder</a></span> 
+
+</dt>
+<dd>
+  Another name for <a href="../tui/ListenableBuilder-class.html">ListenableBuilder</a>, as in Flutter.
+</dd>
+
+          <dt id="AppBar">
+  <span class="name "><a href="../tui/AppBar-class.html">AppBar</a></span> 
+
+</dt>
+<dd>
+  A one-row bar for the top of a page, with a <a href="../tui/AppBar/title.html">title</a> and <a href="../tui/AppBar/actions.html">actions</a>.
+</dd>
+
+          <dt id="AsyncSnapshot">
+  <span class="name "><a href="../tui/AsyncSnapshot-class.html">AsyncSnapshot</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  The latest state of a future or stream.
+</dd>
+
+          <dt id="Border">
+  <span class="name "><a href="../tui/Border-class.html">Border</a></span> 
+
+</dt>
+<dd>
+  A one-cell line around some or all sides of a box.
+</dd>
+
+          <dt id="BoxConstraints">
+  <span class="name "><a href="../tui/BoxConstraints-class.html">BoxConstraints</a></span> 
+
+</dt>
+<dd>
+  The smallest and largest size a box may be, given to it by its parent.
+</dd>
+
+          <dt id="BoxDecoration">
+  <span class="name "><a href="../tui/BoxDecoration-class.html">BoxDecoration</a></span> 
+
+</dt>
+<dd>
+  What to draw behind and around a box: a background <a href="../tui/BoxDecoration/color.html">color</a>, a <a href="../tui/BoxDecoration/border.html">border</a>,
+and a <a href="../tui/BoxDecoration/title.html">title</a> set into the top border line.
+</dd>
+
+          <dt id="BuildContext">
+  <span class="name "><a href="../tui/BuildContext-class.html">BuildContext</a></span> 
+
+</dt>
+<dd>
+  Where a widget is in the tree. Passed to <code>build</code> methods, and used to
+look up inherited data like <code>Theme.of(context)</code>.
+</dd>
+
+          <dt id="Builder">
+  <span class="name "><a href="../tui/Builder-class.html">Builder</a></span> 
+
+</dt>
+<dd>
+  Calls <a href="../tui/Builder/builder.html">builder</a> to build its child, giving it a context of its own.
+</dd>
+
+          <dt id="BuildOwner">
+  <span class="name "><a href="../tui/BuildOwner-class.html">BuildOwner</a></span> 
+
+</dt>
+<dd>
+  Keeps track of which elements need rebuilding.
+</dd>
+
+          <dt id="CallbackShortcuts">
+  <span class="name "><a href="../tui/CallbackShortcuts-class.html">CallbackShortcuts</a></span> 
+
+</dt>
+<dd>
+  Runs a callback when a shortcut is pressed while something inside
+<a href="../tui/CallbackShortcuts/child.html">child</a> has the focus (and didn't use the key itself).
+</dd>
+
+          <dt id="Canvas">
+  <span class="name "><a href="../tui/Canvas-class.html">Canvas</a></span> 
+
+</dt>
+<dd>
+  What render objects paint on: a grid of cells with a clip rectangle.
+</dd>
+
+          <dt id="Center">
+  <span class="name "><a href="../tui/Center-class.html">Center</a></span> 
+
+</dt>
+<dd>
+  Puts its child in the middle of itself.
+</dd>
+
+          <dt id="ChangeNotifier">
+  <span class="name "><a href="../tui/ChangeNotifier-class.html">ChangeNotifier</a></span> 
+
+</dt>
+<dd>
+  A <a href="../tui/Listenable-class.html">Listenable</a> you can extend or mix in, and call <a href="../tui/ChangeNotifier/notifyListeners.html">notifyListeners</a> on.
+</dd>
+
+          <dt id="CharacterActivator">
+  <span class="name "><a href="../tui/CharacterActivator-class.html">CharacterActivator</a></span> 
+
+</dt>
+<dd>
+  A shortcut for typing a character, like <code>CharacterActivator('?')</code>.
+</dd>
+
+          <dt id="Checkbox">
+  <span class="name "><a href="../tui/Checkbox-class.html">Checkbox</a></span> 
+
+</dt>
+<dd>
+  A tick box: <code>[x]</code> or <code>[ ]</code>.
+</dd>
+
+          <dt id="CheckboxListTile">
+  <span class="name "><a href="../tui/CheckboxListTile-class.html">CheckboxListTile</a></span> 
+
+</dt>
+<dd>
+  A list tile with a <a href="../tui/Checkbox-class.html">Checkbox</a> at the start; pressing it toggles.
+</dd>
+
+          <dt id="CheckboxMenuButton">
+  <span class="name "><a href="../tui/CheckboxMenuButton-class.html">CheckboxMenuButton</a></span> 
+
+</dt>
+<dd>
+  A menu item with a tick that shows <a href="../tui/CheckboxMenuButton/value.html">value</a>, like "Word wrap".
+</dd>
+
+          <dt id="CircularProgressIndicator">
+  <span class="name "><a href="../tui/CircularProgressIndicator-class.html">CircularProgressIndicator</a></span> 
+
+</dt>
+<dd>
+  A spinning character, for "working on it".
+</dd>
+
+          <dt id="Clipboard">
+  <span class="name "><a href="../terminal/Clipboard-class.html">Clipboard</a></span> 
+
+</dt>
+<dd>
+  Copies by sending the text to the terminal, and pastes by asking
+PowerShell (Windows) or <code>wl-paste</code>/<code>xclip</code> (Linux). If that doesn't work,
+the last copied text is pasted.
+</dd>
+
+          <dt id="CodeEditingBehavior">
+  <span class="name "><a href="../tui/CodeEditingBehavior-class.html">CodeEditingBehavior</a></span> 
+
+</dt>
+<dd>
+  Code editing: brackets and quotes close themselves, Enter keeps the
+indent and opens <code>{}</code> blocks, Backspace deletes an empty pair, and Tab
+indents (Shift+Tab outdents) the selected lines.
+</dd>
+
+          <dt id="Color">
+  <span class="name "><a href="../tui/Color-class.html">Color</a></span> 
+
+</dt>
+<dd>
+  A colour: true colour (<code>Color(0xFF3366FF)</code>) or one of the terminal's 256
+palette colours (<code>Color.ansi(208)</code>).
+</dd>
+
+          <dt id="ColoredBox">
+  <span class="name "><a href="../tui/ColoredBox-class.html">ColoredBox</a></span> 
+
+</dt>
+<dd>
+  Fills itself with <a href="../tui/ColoredBox/color.html">color</a> behind its child.
+</dd>
+
+          <dt id="Colors">
+  <span class="name "><a href="../tui/Colors-class.html">Colors</a></span> 
+
+</dt>
+<dd>
+  Ready-made colours. The plain names use the terminal's own palette, so
+they match the user's theme.
+</dd>
+
+          <dt id="Column">
+  <span class="name "><a href="../tui/Column-class.html">Column</a></span> 
+
+</dt>
+<dd>
+  Lays children out top to bottom.
+</dd>
+
+          <dt id="Completion">
+  <span class="name "><a href="../tui/Completion-class.html">Completion</a></span> 
+
+</dt>
+<dd>
+  What can be typed at one place, and where the word being typed starts.
+</dd>
+
+          <dt id="ComponentElement">
+  <span class="name "><a href="../tui/ComponentElement-class.html">ComponentElement</a></span> 
+
+</dt>
+<dd>
+  An element that builds one child from code (<a href="../tui/StatelessElement-class.html">StatelessElement</a>,
+<a href="../tui/StatefulElement-class.html">StatefulElement</a>, <a href="../tui/ProxyElement-class.html">ProxyElement</a>).
+</dd>
+
+          <dt id="ConstrainedBox">
+  <span class="name "><a href="../tui/ConstrainedBox-class.html">ConstrainedBox</a></span> 
+
+</dt>
+<dd>
+  Extra limits on the size of a child.
+</dd>
+
+          <dt id="Container">
+  <span class="name "><a href="../tui/Container-class.html">Container</a></span> 
+
+</dt>
+<dd>
+  The everyday box: size, padding, margin, colour, border and alignment
+in one widget.
+</dd>
+
+          <dt id="CustomPaint">
+  <span class="name "><a href="../tui/CustomPaint-class.html">CustomPaint</a></span> 
+
+</dt>
+<dd>
+  Lets a <a href="../tui/CustomPainter-class.html">CustomPainter</a> draw behind (and <a href="../tui/CustomPaint/foregroundPainter.html">foregroundPainter</a> in front
+of) <a href="../tui/SingleChildRenderObjectWidget/child.html">child</a>. Without a child it is <a href="../tui/CustomPaint/size.html">size</a> (or as big as allowed).
+</dd>
+
+          <dt id="CustomPainter">
+  <span class="name "><a href="../tui/CustomPainter-class.html">CustomPainter</a></span> 
+
+</dt>
+<dd>
+  Draws cells yourself. Subclass it and give it to <a href="../tui/CustomPaint-class.html">CustomPaint</a>.
+</dd>
+
+          <dt id="DecodedText">
+  <span class="name "><a href="../tui/DecodedText-class.html">DecodedText</a></span> 
+
+</dt>
+<dd>
+  A file's text, with its line ending and encoding worked out.
+</dd>
+
+          <dt id="DecoratedBox">
+  <span class="name "><a href="../tui/DecoratedBox-class.html">DecoratedBox</a></span> 
+
+</dt>
+<dd>
+  Paints a <a href="../tui/BoxDecoration-class.html">BoxDecoration</a> behind its child: a background colour, a border
+and a title. The child sits inside the border.
+</dd>
+
+          <dt id="DefaultTabController">
+  <span class="name "><a href="../tui/DefaultTabController-class.html">DefaultTabController</a></span> 
+
+</dt>
+<dd>
+  Makes a <a href="../tui/TabController-class.html">TabController</a> for the <a href="../tui/TabBar-class.html">TabBar</a> and <a href="../tui/TabBarView-class.html">TabBarView</a> below it.
+</dd>
+
+          <dt id="DefaultTextStyle">
+  <span class="name "><a href="../tui/DefaultTextStyle-class.html">DefaultTextStyle</a></span> 
+
+</dt>
+<dd>
+  The text style used by <a href="../tui/Text-class.html">Text</a> widgets below it that don't set every
+part of their own style.
+</dd>
+
+          <dt id="Dialog">
+  <span class="name "><a href="../tui/Dialog-class.html">Dialog</a></span> 
+
+</dt>
+<dd>
+  A framed box for a dialog, sized to its content (up to <a href="../tui/Dialog/maxWidth.html">maxWidth</a>).
+</dd>
+
+          <dt id="DialogChoice">
+  <span class="name "><a href="../tui/DialogChoice-class.html">DialogChoice</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A button in <a href="../tui/showChoices.html">showChoices</a>: the <a href="../tui/DialogChoice/value.html">value</a> it gives back and its <a href="../tui/DialogChoice/label.html">label</a>
+(<code>&amp;</code> marks the letter that presses it).
+</dd>
+
+          <dt id="DialogRoute">
+  <span class="name "><a href="../tui/DialogRoute-class.html">DialogRoute</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A dialog in the middle of the screen, over a dimmed copy of what was
+there. Esc closes it; so does clicking outside when
+<a href="../tui/DialogRoute/barrierDismissible.html">barrierDismissible</a>.
+</dd>
+
+          <dt id="Divider">
+  <span class="name "><a href="../tui/Divider-class.html">Divider</a></span> 
+
+</dt>
+<dd>
+  A horizontal line.
+</dd>
+
+          <dt id="Document">
+  <span class="name "><a href="../tui/Document-class.html">Document</a></span> 
+
+</dt>
+<dd>
+  The lines of text, kept without line endings, plus the undo history.
+</dd>
+
+          <dt id="DragUpdateDetails">
+  <span class="name "><a href="../tui/DragUpdateDetails-class.html">DragUpdateDetails</a></span> 
+
+</dt>
+<dd>
+  Where a drag moved to.
+</dd>
+
+          <dt id="DropdownButton">
+  <span class="name "><a href="../tui/DropdownButton-class.html">DropdownButton</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Shows the chosen <a href="../tui/DropdownButton/value.html">value</a>; pressing it opens a list of <a href="../tui/DropdownButton/items.html">items</a> to pick
+from (↑/↓ and Enter, or click).
+</dd>
+
+          <dt id="DropdownMenuItem">
+  <span class="name "><a href="../tui/DropdownMenuItem-class.html">DropdownMenuItem</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  One choice in a <a href="../tui/DropdownButton-class.html">DropdownButton</a>.
+</dd>
+
+          <dt id="EdgeInsets">
+  <span class="name "><a href="../tui/EdgeInsets-class.html">EdgeInsets</a></span> 
+
+</dt>
+<dd>
+  Space around the four sides of something, in cells.
+</dd>
+
+          <dt id="Element">
+  <span class="name "><a href="../tui/Element-class.html">Element</a></span> 
+
+</dt>
+<dd>
+  A widget's place in the tree. Elements outlive the widgets they show:
+when a parent rebuilds, each element is updated to the new widget.
+</dd>
+
+          <dt id="ElevatedButton">
+  <span class="name "><a href="../tui/ElevatedButton-class.html">ElevatedButton</a></span> 
+
+</dt>
+<dd>
+  A solid button.
+</dd>
+
+          <dt id="Expanded">
+  <span class="name "><a href="../tui/Expanded-class.html">Expanded</a></span> 
+
+</dt>
+<dd>
+  Makes a child of a <a href="../tui/Row-class.html">Row</a> or <a href="../tui/Column-class.html">Column</a> fill a share of the spare room.
+</dd>
+
+          <dt id="Flex">
+  <span class="name "><a href="../tui/Flex-class.html">Flex</a></span> 
+
+</dt>
+<dd>
+  Lays children out in a line, along <a href="../tui/Flex/direction.html">direction</a>.
+</dd>
+
+          <dt id="Flexible">
+  <span class="name "><a href="../tui/Flexible-class.html">Flexible</a></span> 
+
+</dt>
+<dd>
+  Gives a child of a <a href="../tui/Row-class.html">Row</a> or <a href="../tui/Column-class.html">Column</a> a share of the spare room.
+</dd>
+
+          <dt id="FlexParentData">
+  <span class="name "><a href="../tui/FlexParentData-class.html">FlexParentData</a></span> 
+
+</dt>
+<dd>
+  What a <a href="../tui/RenderFlex-class.html">RenderFlex</a> stores about each child.
+</dd>
+
+          <dt id="Focus">
+  <span class="name "><a href="../tui/Focus-class.html">Focus</a></span> 
+
+</dt>
+<dd>
+  Gives <a href="../tui/Focus/child.html">child</a> a <a href="../tui/FocusNode-class.html">FocusNode</a>, so it (or something inside it) can take
+keyboard focus and react to keys.
+</dd>
+
+          <dt id="FocusManager">
+  <span class="name "><a href="../tui/FocusManager-class.html">FocusManager</a></span> 
+
+</dt>
+<dd>
+  Tracks which node has the focus, and sends keys to it.
+</dd>
+
+          <dt id="FocusNode">
+  <span class="name "><a href="../tui/FocusNode-class.html">FocusNode</a></span> 
+
+</dt>
+<dd>
+  Something that can have keyboard focus. Make one in a <code>State</code>, pass it
+to a widget's <code>focusNode</code>, and dispose it in <code>dispose</code>.
+</dd>
+
+          <dt id="FocusScope">
+  <span class="name "><a href="../tui/FocusScope-class.html">FocusScope</a></span> 
+
+</dt>
+<dd>
+  Groups the focusable widgets below it, as a page or dialog does.
+</dd>
+
+          <dt id="FocusScopeNode">
+  <span class="name "><a href="../tui/FocusScopeNode-class.html">FocusScopeNode</a></span> 
+
+</dt>
+<dd>
+  A node that groups others, like a page or a dialog. Tab moves between
+the nodes inside one scope, and the scope remembers which of them was
+focused last.
+</dd>
+
+          <dt id="FontWeight">
+  <span class="name "><a href="../tui/FontWeight-class.html">FontWeight</a></span> 
+
+</dt>
+<dd>
+  How heavy text is. Terminals only have three: <a href="../tui/FontWeight/light-constant.html">light</a> (dim), <a href="../tui/FontWeight/normal-constant.html">normal</a>
+and <a href="../tui/FontWeight/bold-constant.html">bold</a>; the numbered weights map onto those.
+</dd>
+
+          <dt id="FutureBuilder">
+  <span class="name "><a href="../tui/FutureBuilder-class.html">FutureBuilder</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Builds from the latest state of a <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a>.
+</dd>
+
+          <dt id="GestureDetector">
+  <span class="name "><a href="../tui/GestureDetector-class.html">GestureDetector</a></span> 
+
+</dt>
+<dd>
+  Reacts to clicks and drags on its child.
+</dd>
+
+          <dt id="GlobalKey">
+  <span class="name "><a href="../tui/GlobalKey-class.html">GlobalKey</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends <a href="../tui/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../tui/StatefulWidget-class.html">StatefulWidget</a></span>&gt;</span></span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A key that is unique across the whole app, and gives access to its
+widget's <a href="../tui/State-class.html">State</a> and context from anywhere.
+</dd>
+
+          <dt id="HardwareKeyboard">
+  <span class="name "><a href="../tui/HardwareKeyboard-class.html">HardwareKeyboard</a></span> 
+
+</dt>
+<dd>
+  Sees every key event before focused widgets do.
+</dd>
+
+          <dt id="IndexedStack">
+  <span class="name "><a href="../tui/IndexedStack-class.html">IndexedStack</a></span> 
+
+</dt>
+<dd>
+  Shows only the child at <a href="../tui/IndexedStack/index.html">index</a>; the others stay alive, hidden.
+</dd>
+
+          <dt id="InheritedElement">
+  <span class="name "><a href="../tui/InheritedElement-class.html">InheritedElement</a></span> 
+
+</dt>
+<dd>
+  The element for an <a href="../tui/InheritedWidget-class.html">InheritedWidget</a>; it remembers who depends on it.
+</dd>
+
+          <dt id="InheritedWidget">
+  <span class="name "><a href="../tui/InheritedWidget-class.html">InheritedWidget</a></span> 
+
+</dt>
+<dd>
+  Shares data with every widget below it. Read it with
+<code>context.dependOnInheritedWidgetOfExactType&lt;MyWidget&gt;()</code>; those widgets
+rebuild when <a href="../tui/InheritedWidget/updateShouldNotify.html">updateShouldNotify</a> says the data changed.
+</dd>
+
+          <dt id="InputDecoration">
+  <span class="name "><a href="../tui/InputDecoration-class.html">InputDecoration</a></span> 
+
+</dt>
+<dd>
+  Labels and hints for a <a href="../tui/TextField-class.html">TextField</a>.
+</dd>
+
+          <dt id="IntrinsicWidth">
+  <span class="name "><a href="../tui/IntrinsicWidth-class.html">IntrinsicWidth</a></span> 
+
+</dt>
+<dd>
+  Makes its child as wide as the child would naturally be, so that
+<code>CrossAxisAlignment.stretch</code> inside it stretches to the widest child.
+</dd>
+
+          <dt id="Key">
+  <span class="name "><a href="../tui/Key-class.html">Key</a></span> 
+
+</dt>
+<dd>
+  Identifies a widget, so its state follows it when a list is reordered.
+</dd>
+
+          <dt id="KeyedSubtree">
+  <span class="name "><a href="../tui/KeyedSubtree-class.html">KeyedSubtree</a></span> 
+
+</dt>
+<dd>
+  Gives its child a key, so it keeps its state when moved in a list.
+</dd>
+
+          <dt id="KeyEvent">
+  <span class="name "><a href="../tui/KeyEvent-class.html">KeyEvent</a></span> 
+
+</dt>
+<dd>
+  A key press, as in Flutter.
+</dd>
+
+          <dt id="KeyHint">
+  <span class="name "><a href="../tui/KeyHint-class.html">KeyHint</a></span> 
+
+</dt>
+<dd>
+  A key and what it does, like <code>F2 Save</code>, for a <a href="../tui/StatusBar-class.html">StatusBar</a>.
+</dd>
+
+          <dt id="LayoutBuilder">
+  <span class="name "><a href="../tui/LayoutBuilder-class.html">LayoutBuilder</a></span> 
+
+</dt>
+<dd>
+  Builds its child during layout, when the parent's constraints are
+known. Useful for responsive layouts.
+</dd>
+
+          <dt id="LeafRenderObjectElement">
+  <span class="name "><a href="../tui/LeafRenderObjectElement-class.html">LeafRenderObjectElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/LeafRenderObjectWidget-class.html">LeafRenderObjectWidget</a>.
+</dd>
+
+          <dt id="LeafRenderObjectWidget">
+  <span class="name "><a href="../tui/LeafRenderObjectWidget-class.html">LeafRenderObjectWidget</a></span> 
+
+</dt>
+<dd>
+  A <a href="../tui/RenderObjectWidget-class.html">RenderObjectWidget</a> with no children.
+</dd>
+
+          <dt id="LinearProgressIndicator">
+  <span class="name "><a href="../tui/LinearProgressIndicator-class.html">LinearProgressIndicator</a></span> 
+
+</dt>
+<dd>
+  A bar filled to <a href="../tui/LinearProgressIndicator/value.html">value</a> (0 to 1), or a moving block when <a href="../tui/LinearProgressIndicator/value.html">value</a> is
+null (still working, amount unknown).
+</dd>
+
+          <dt id="LineDecoration">
+  <span class="name "><a href="../tui/LineDecoration-class.html">LineDecoration</a></span> 
+
+</dt>
+<dd>
+  Extra looks for one line of a multi-line <a href="../tui/TextField-class.html">TextField</a>: a <a href="../tui/LineDecoration/marker.html">marker</a> in the
+gutter (like <code>✗</code> for a problem), a <a href="../tui/LineDecoration/background.html">background</a>, and a style for its
+line number.
+</dd>
+
+          <dt id="Listenable">
+  <span class="name "><a href="../tui/Listenable-class.html">Listenable</a></span> 
+
+</dt>
+<dd>
+  Something you can listen to for changes.
+</dd>
+
+          <dt id="ListenableBuilder">
+  <span class="name "><a href="../tui/ListenableBuilder-class.html">ListenableBuilder</a></span> 
+
+</dt>
+<dd>
+  Rebuilds whenever <a href="../tui/ListenableBuilder/listenable.html">listenable</a> changes.
+</dd>
+
+          <dt id="Listener">
+  <span class="name "><a href="../tui/Listener-class.html">Listener</a></span> 
+
+</dt>
+<dd>
+  Reports raw mouse events on its child.
+</dd>
+
+          <dt id="ListTile">
+  <span class="name "><a href="../tui/ListTile-class.html">ListTile</a></span> 
+
+</dt>
+<dd>
+  A row in a list: optional <a href="../tui/ListTile/leading.html">leading</a> and <a href="../tui/ListTile/trailing.html">trailing</a> widgets around a
+<a href="../tui/ListTile/title.html">title</a> and <a href="../tui/ListTile/subtitle.html">subtitle</a>. Focusable and pressable when <a href="../tui/ListTile/onTap.html">onTap</a> is set.
+</dd>
+
+          <dt id="ListView">
+  <span class="name "><a href="../tui/ListView-class.html">ListView</a></span> 
+
+</dt>
+<dd>
+  A scrolling list.
+</dd>
+
+          <dt id="LocalKey">
+  <span class="name "><a href="../tui/LocalKey-class.html">LocalKey</a></span> 
+
+</dt>
+<dd>
+  A key that only needs to be unique among its siblings.
+</dd>
+
+          <dt id="LogicalKeyboardKey">
+  <span class="name "><a href="../tui/LogicalKeyboardKey-class.html">LogicalKeyboardKey</a></span> 
+
+</dt>
+<dd>
+  A key on the keyboard, named as in Flutter (<code>LogicalKeyboardKey.enter</code>,
+<code>LogicalKeyboardKey.keyS</code>, <code>LogicalKeyboardKey.arrowUp</code>).
+</dd>
+
+          <dt id="MediaQuery">
+  <span class="name "><a href="../tui/MediaQuery-class.html">MediaQuery</a></span> 
+
+</dt>
+<dd>
+  Shares <a href="../tui/MediaQueryData-class.html">MediaQueryData</a> (the screen size) with everything below.
+</dd>
+
+          <dt id="MediaQueryData">
+  <span class="name "><a href="../tui/MediaQueryData-class.html">MediaQueryData</a></span> 
+
+</dt>
+<dd>
+  Facts about the screen.
+</dd>
+
+          <dt id="MenuBar">
+  <span class="name "><a href="../tui/MenuBar-class.html">MenuBar</a></span> 
+
+</dt>
+<dd>
+  A row of menus, usually at the top of a page. F10 opens the first;
+Alt plus a menu's <code>&amp;</code> letter opens that one; ←/→ move between open
+menus; Esc closes. <a href="../tui/MenuBar/trailing.html">trailing</a> shows at the right end.
+</dd>
+
+          <dt id="MenuDivider">
+  <span class="name "><a href="../tui/MenuDivider-class.html">MenuDivider</a></span> 
+
+</dt>
+<dd>
+  A divider line for menus.
+</dd>
+
+          <dt id="MenuItemButton">
+  <span class="name "><a href="../tui/MenuItemButton-class.html">MenuItemButton</a></span> 
+
+</dt>
+<dd>
+  A menu item: a label, an optional <a href="../tui/MenuItemButton/shortcut.html">shortcut</a> shown on the right, and
+what to do when chosen. Write the label as <code>Text('&amp;Save')</code> to underline
+S and let typing it pick the item while the menu is open.
+</dd>
+
+          <dt id="MnemonicScope">
+  <span class="name "><a href="../tui/MnemonicScope-class.html">MnemonicScope</a></span> 
+
+</dt>
+<dd>
+  Presses the button whose <code>&amp;</code> letter is typed (with or without Alt).
+</dd>
+
+          <dt id="MnemonicText">
+  <span class="name "><a href="../tui/MnemonicText-class.html">MnemonicText</a></span> 
+
+</dt>
+<dd>
+  Shows a label like <code>&amp;Save</code> as "Save" with the S underlined.
+</dd>
+
+          <dt id="ModalBarrier">
+  <span class="name "><a href="../tui/ModalBarrier-class.html">ModalBarrier</a></span> 
+
+</dt>
+<dd>
+  Covers everything under it: dims it and stops clicks reaching it.
+</dd>
+
+          <dt id="MultiChildRenderObjectElement">
+  <span class="name "><a href="../tui/MultiChildRenderObjectElement-class.html">MultiChildRenderObjectElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/MultiChildRenderObjectWidget-class.html">MultiChildRenderObjectWidget</a>.
+</dd>
+
+          <dt id="MultiChildRenderObjectWidget">
+  <span class="name "><a href="../tui/MultiChildRenderObjectWidget-class.html">MultiChildRenderObjectWidget</a></span> 
+
+</dt>
+<dd>
+  A <a href="../tui/RenderObjectWidget-class.html">RenderObjectWidget</a> with a list of children. Its render object must
+use <a href="../tui/ContainerRenderObjectMixin-mixin.html">ContainerRenderObjectMixin</a>.
+</dd>
+
+          <dt id="Navigator">
+  <span class="name "><a href="../tui/Navigator-class.html">Navigator</a></span> 
+
+</dt>
+<dd>
+  A stack of routes (pages, dialogs, popups); the top one gets the keys.
+<code>TuiApp</code> makes one for you.
+</dd>
+
+          <dt id="NavigatorState">
+  <span class="name "><a href="../tui/NavigatorState-class.html">NavigatorState</a></span> 
+
+</dt>
+<dd>
+  The state of a <a href="../tui/Navigator-class.html">Navigator</a>: push and pop routes with it.
+</dd>
+
+          <dt id="ObjectKey">
+  <span class="name "><a href="../tui/ObjectKey-class.html">ObjectKey</a></span> 
+
+</dt>
+<dd>
+  A key that is equal to another holding the identical object.
+</dd>
+
+          <dt id="Offset">
+  <span class="name "><a href="../tui/Offset-class.html">Offset</a></span> 
+
+</dt>
+<dd>
+  A point, or a distance, in cells: <a href="../tui/Offset/dx.html">dx</a> columns across and <a href="../tui/Offset/dy.html">dy</a> rows down.
+</dd>
+
+          <dt id="Offstage">
+  <span class="name "><a href="../tui/Offstage-class.html">Offstage</a></span> 
+
+</dt>
+<dd>
+  Hides its child (keeping its state) when <a href="../tui/Offstage/offstage.html">offstage</a>.
+</dd>
+
+          <dt id="Overlay">
+  <span class="name "><a href="../tui/Overlay-class.html">Overlay</a></span> 
+
+</dt>
+<dd>
+  A layer on top of <a href="../tui/Overlay/child.html">child</a> for <a href="../tui/OverlayEntry-class.html">OverlayEntry</a>s. <code>TuiApp</code> has one above
+its navigator.
+</dd>
+
+          <dt id="OverlayEntry">
+  <span class="name "><a href="../tui/OverlayEntry-class.html">OverlayEntry</a></span> 
+
+</dt>
+<dd>
+  One thing shown in an <a href="../tui/Overlay-class.html">Overlay</a>. Insert it with
+<code>Overlay.of(context).insert(entry)</code> and take it away with <a href="../tui/OverlayEntry/remove.html">remove</a>.
+</dd>
+
+          <dt id="OverlayState">
+  <span class="name "><a href="../tui/OverlayState-class.html">OverlayState</a></span> 
+
+</dt>
+<dd>
+  The state of an <a href="../tui/Overlay-class.html">Overlay</a>.
+</dd>
+
+          <dt id="Padding">
+  <span class="name "><a href="../tui/Padding-class.html">Padding</a></span> 
+
+</dt>
+<dd>
+  Space around a child.
+</dd>
+
+          <dt id="PageRoute">
+  <span class="name "><a href="../tui/PageRoute-class.html">PageRoute</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A full-screen page.
+</dd>
+
+          <dt id="ParentData">
+  <span class="name "><a href="../tui/ParentData-class.html">ParentData</a></span> 
+
+</dt>
+<dd>
+  What a parent stores on each child: where it put it, plus layout hints.
+</dd>
+
+          <dt id="ParentDataElement">
+  <span class="name "><a href="../tui/ParentDataElement-class.html">ParentDataElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/ParentDataWidget-class.html">ParentDataWidget</a>.
+</dd>
+
+          <dt id="ParentDataWidget">
+  <span class="name "><a href="../tui/ParentDataWidget-class.html">ParentDataWidget</a></span> 
+
+</dt>
+<dd>
+  Gives layout hints to the render object of its child, like <code>Expanded</code>
+does inside a <code>Row</code>.
+</dd>
+
+          <dt id="PickerItem">
+  <span class="name "><a href="../tui/PickerItem-class.html">PickerItem</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  One thing in <a href="../tui/showPicker.html">showPicker</a>: the <a href="../tui/PickerItem/value.html">value</a> it gives back, the <a href="../tui/PickerItem/label.html">label</a>
+shown, and some <a href="../tui/PickerItem/help.html">help</a> beside it.
+</dd>
+
+          <dt id="PointerEvent">
+  <span class="name "><a href="../tui/PointerEvent-class.html">PointerEvent</a></span> 
+
+</dt>
+<dd>
+  A mouse event, in screen cells.
+</dd>
+
+          <dt id="PopupRoute">
+  <span class="name "><a href="../tui/PopupRoute-class.html">PopupRoute</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A popup (like a menu or a dropdown list) placed next to <a href="../tui/PopupRoute/anchor.html">anchor</a>, a
+rectangle on screen. Esc or clicking outside closes it.
+</dd>
+
+          <dt id="Pos">
+  <span class="name "><a href="../tui/Pos-class.html">Pos</a></span> 
+
+</dt>
+<dd>
+  A place in the text: a line and an offset (UTF-16 code units) in it.
+</dd>
+
+          <dt id="Positioned">
+  <span class="name "><a href="../tui/Positioned-class.html">Positioned</a></span> 
+
+</dt>
+<dd>
+  Places a child of a <a href="../tui/Stack-class.html">Stack</a> by its distance from the stack's edges.
+</dd>
+
+          <dt id="Pressable">
+  <span class="name "><a href="../tui/Pressable-class.html">Pressable</a></span> 
+
+</dt>
+<dd>
+  Something that can be focused with Tab and pressed with Enter, Space or
+a click. <a href="../tui/Pressable/builder.html">builder</a> is told whether it has the focus, so it can look
+different. Buttons, checkboxes and list tiles are built on this.
+</dd>
+
+          <dt id="ProxyElement">
+  <span class="name "><a href="../tui/ProxyElement-class.html">ProxyElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/ProxyWidget-class.html">ProxyWidget</a>.
+</dd>
+
+          <dt id="ProxyWidget">
+  <span class="name "><a href="../tui/ProxyWidget-class.html">ProxyWidget</a></span> 
+
+</dt>
+<dd>
+  A widget that wraps one <a href="../tui/ProxyWidget/child.html">child</a> without drawing anything.
+</dd>
+
+          <dt id="Radio">
+  <span class="name "><a href="../tui/Radio-class.html">Radio</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  One of a group of choices: <code>(•)</code> when <a href="../tui/Radio/value.html">value</a> is <a href="../tui/Radio/groupValue.html">groupValue</a>.
+</dd>
+
+          <dt id="RadioListTile">
+  <span class="name "><a href="../tui/RadioListTile-class.html">RadioListTile</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A list tile with a <a href="../tui/Radio-class.html">Radio</a> at the start; pressing it chooses <a href="../tui/RadioListTile/value.html">value</a>.
+</dd>
+
+          <dt id="Rect">
+  <span class="name "><a href="../tui/Rect-class.html">Rect</a></span> 
+
+</dt>
+<dd>
+  A rectangle of cells.
+</dd>
+
+          <dt id="RenderBox">
+  <span class="name "><a href="../tui/RenderBox-class.html">RenderBox</a></span> 
+
+</dt>
+<dd>
+  The usual kind of render object: a rectangle. (In this toolkit every
+render object is a box; the name matches Flutter.)
+</dd>
+
+          <dt id="RenderConstrainedBox">
+  <span class="name "><a href="../tui/RenderConstrainedBox-class.html">RenderConstrainedBox</a></span> 
+
+</dt>
+<dd>
+  Adds extra limits to the constraints given to its child.
+</dd>
+
+          <dt id="RenderCustomPaint">
+  <span class="name "><a href="../tui/RenderCustomPaint-class.html">RenderCustomPaint</a></span> 
+
+</dt>
+<dd>
+  Draws whatever <a href="../tui/RenderCustomPaint/painter.html">painter</a> draws, at the size <code>sizer</code> picks.
+</dd>
+
+          <dt id="RenderDecoratedBox">
+  <span class="name "><a href="../tui/RenderDecoratedBox-class.html">RenderDecoratedBox</a></span> 
+
+</dt>
+<dd>
+  Paints a <a href="../tui/BoxDecoration-class.html">BoxDecoration</a> (background, border and title) and lays the
+child out inside the border.
+</dd>
+
+          <dt id="RenderFixedExtentList">
+  <span class="name "><a href="../tui/RenderFixedExtentList-class.html">RenderFixedExtentList</a></span> 
+
+</dt>
+<dd>
+  Lays out children of a fixed height one under another, for lazy lists:
+it is as tall as <a href="../tui/RenderFixedExtentList/itemCount.html">itemCount</a> items, but only has children for the
+items from <a href="../tui/RenderFixedExtentList/firstIndex.html">firstIndex</a> on.
+</dd>
+
+          <dt id="RenderFlex">
+  <span class="name "><a href="../tui/RenderFlex-class.html">RenderFlex</a></span> 
+
+</dt>
+<dd>
+  Lays children out in a row or column, sharing spare room between the
+flexible ones (the engine behind <code>Row</code> and <code>Column</code>).
+</dd>
+
+          <dt id="RenderIntrinsicWidth">
+  <span class="name "><a href="../tui/RenderIntrinsicWidth-class.html">RenderIntrinsicWidth</a></span> 
+
+</dt>
+<dd>
+  Lets its child size itself freely, then makes it as wide as that
+(so a column with <code>stretch</code> can be as wide as its widest child).
+</dd>
+
+          <dt id="RenderObject">
+  <span class="name "><a href="../tui/RenderObject-class.html">RenderObject</a></span> 
+
+</dt>
+<dd>
+  Something that can size itself within constraints and paint itself.
+</dd>
+
+          <dt id="RenderObjectElement">
+  <span class="name "><a href="../tui/RenderObjectElement-class.html">RenderObjectElement</a></span> 
+
+</dt>
+<dd>
+  An element with its own render object.
+</dd>
+
+          <dt id="RenderObjectWidget">
+  <span class="name "><a href="../tui/RenderObjectWidget-class.html">RenderObjectWidget</a></span> 
+
+</dt>
+<dd>
+  A widget with its own render object, which does the layout and
+painting.
+</dd>
+
+          <dt id="RenderOffstage">
+  <span class="name "><a href="../tui/RenderOffstage-class.html">RenderOffstage</a></span> 
+
+</dt>
+<dd>
+  Paints nothing and takes no part in hit tests when <a href="../tui/RenderOffstage/offstage.html">offstage</a>, but keeps
+its child (and the child's state) alive.
+</dd>
+
+          <dt id="RenderPadding">
+  <span class="name "><a href="../tui/RenderPadding-class.html">RenderPadding</a></span> 
+
+</dt>
+<dd>
+  Space around a child.
+</dd>
+
+          <dt id="RenderParagraph">
+  <span class="name "><a href="../tui/RenderParagraph-class.html">RenderParagraph</a></span> 
+
+</dt>
+<dd>
+  Lays out and paints styled text, wrapping at spaces.
+</dd>
+
+          <dt id="RenderPointerListener">
+  <span class="name "><a href="../tui/RenderPointerListener-class.html">RenderPointerListener</a></span> 
+
+</dt>
+<dd>
+  Reports mouse events that land on it to <a href="../tui/RenderPointerListener/onPointer.html">onPointer</a>.
+</dd>
+
+          <dt id="RenderPositionedBox">
+  <span class="name "><a href="../tui/RenderPositionedBox-class.html">RenderPositionedBox</a></span> 
+
+</dt>
+<dd>
+  Places its child inside itself by an <a href="../tui/Alignment-class.html">Alignment</a>.
+</dd>
+
+          <dt id="RenderProxyBox">
+  <span class="name "><a href="../tui/RenderProxyBox-class.html">RenderProxyBox</a></span> 
+
+</dt>
+<dd>
+  Lays out its child with the same constraints and takes its size.
+</dd>
+
+          <dt id="RenderStack">
+  <span class="name "><a href="../tui/RenderStack-class.html">RenderStack</a></span> 
+
+</dt>
+<dd>
+  Paints children on top of each other (the engine behind <code>Stack</code>).
+</dd>
+
+          <dt id="RenderView">
+  <span class="name "><a href="../tui/RenderView-class.html">RenderView</a></span> 
+
+</dt>
+<dd>
+  The root of the render tree: exactly the screen's size.
+</dd>
+
+          <dt id="RenderViewport">
+  <span class="name "><a href="../tui/RenderViewport-class.html">RenderViewport</a></span> 
+
+</dt>
+<dd>
+  Shows part of a child that may be bigger than itself, scrolled by a
+<a href="../tui/ScrollController-class.html">ScrollController</a>. Mouse wheel scrolls it.
+</dd>
+
+          <dt id="RichText">
+  <span class="name "><a href="../tui/RichText-class.html">RichText</a></span> 
+
+</dt>
+<dd>
+  Styled text without <a href="../tui/DefaultTextStyle-class.html">DefaultTextStyle</a>. Usually you want <a href="../tui/Text/Text.rich.html">Text.rich</a>.
+</dd>
+
+          <dt id="Route">
+  <span class="name "><a href="../tui/Route-class.html">Route</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  One screen (or dialog, or popup) in a <a href="../tui/Navigator-class.html">Navigator</a>'s stack. Pushing a
+route gives back a future that completes with the value it is popped
+with.
+</dd>
+
+          <dt id="Row">
+  <span class="name "><a href="../tui/Row-class.html">Row</a></span> 
+
+</dt>
+<dd>
+  Lays children out left to right.
+</dd>
+
+          <dt id="Scaffold">
+  <span class="name "><a href="../tui/Scaffold-class.html">Scaffold</a></span> 
+
+</dt>
+<dd>
+  A page layout: an <a href="../tui/Scaffold/appBar.html">appBar</a> on top, the <a href="../tui/Scaffold/body.html">body</a>, and a <a href="../tui/Scaffold/bottomBar.html">bottomBar</a>
+(usually a <a href="../tui/StatusBar-class.html">StatusBar</a>) at the bottom. Snack bars show above the
+bottom bar.
+</dd>
+
+          <dt id="ScaffoldMessenger">
+  <span class="name "><a href="../tui/ScaffoldMessenger-class.html">ScaffoldMessenger</a></span> 
+
+</dt>
+<dd>
+  Shows <a href="../tui/SnackBar-class.html">SnackBar</a>s in the <a href="../tui/Scaffold-class.html">Scaffold</a>s below it. <code>TuiApp</code> makes one.
+</dd>
+
+          <dt id="ScaffoldMessengerState">
+  <span class="name "><a href="../tui/ScaffoldMessengerState-class.html">ScaffoldMessengerState</a></span> 
+
+</dt>
+<dd>
+  The state of a <a href="../tui/ScaffoldMessenger-class.html">ScaffoldMessenger</a>.
+</dd>
+
+          <dt id="Scrollbar">
+  <span class="name "><a href="../tui/Scrollbar-class.html">Scrollbar</a></span> 
+
+</dt>
+<dd>
+  Shows a scroll bar beside <a href="../tui/Scrollbar/child.html">child</a> for <a href="../tui/Scrollbar/controller.html">controller</a>, when there is more
+than fits. Clicking the track jumps there.
+</dd>
+
+          <dt id="ScrollController">
+  <span class="name "><a href="../tui/ScrollController-class.html">ScrollController</a></span> 
+
+</dt>
+<dd>
+  Controls and reports how far a scroll view is scrolled, in cells.
+</dd>
+
+          <dt id="ScrollPosition">
+  <span class="name "><a href="../tui/ScrollPosition-class.html">ScrollPosition</a></span> 
+
+</dt>
+<dd>
+  A read-only view of a scrollable's position, as in Flutter.
+</dd>
+
+          <dt id="Selection">
+  <span class="name "><a href="../tui/Selection-class.html">Selection</a></span> 
+
+</dt>
+<dd>
+  A selection: <a href="../tui/Selection/anchor.html">anchor</a> is where it started, <a href="../tui/Selection/cursor.html">cursor</a> where it ends.
+</dd>
+
+          <dt id="SelectionList">
+  <span class="name "><a href="../tui/SelectionList-class.html">SelectionList</a></span> 
+
+</dt>
+<dd>
+  A list of one-row items with one picked row, moved with ↑/↓, PgUp/PgDn,
+Home/End, the wheel or a click. Enter or a double-click activates the
+picked row.
+</dd>
+
+          <dt id="ShortcutActivator">
+  <span class="name "><a href="../tui/ShortcutActivator-class.html">ShortcutActivator</a></span> 
+
+</dt>
+<dd>
+  Something that decides whether a key event triggers a shortcut.
+</dd>
+
+          <dt id="SingleActivator">
+  <span class="name "><a href="../tui/SingleActivator-class.html">SingleActivator</a></span> 
+
+</dt>
+<dd>
+  A shortcut of one key plus modifiers, like
+<code>SingleActivator(LogicalKeyboardKey.keyS, control: true)</code> for Ctrl+S.
+</dd>
+
+          <dt id="SingleChildRenderObjectElement">
+  <span class="name "><a href="../tui/SingleChildRenderObjectElement-class.html">SingleChildRenderObjectElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/SingleChildRenderObjectWidget-class.html">SingleChildRenderObjectWidget</a>.
+</dd>
+
+          <dt id="SingleChildRenderObjectWidget">
+  <span class="name "><a href="../tui/SingleChildRenderObjectWidget-class.html">SingleChildRenderObjectWidget</a></span> 
+
+</dt>
+<dd>
+  A <a href="../tui/RenderObjectWidget-class.html">RenderObjectWidget</a> with one child. Its render object must use
+<a href="../tui/RenderObjectWithChildMixin-mixin.html">RenderObjectWithChildMixin</a>.
+</dd>
+
+          <dt id="SingleChildScrollView">
+  <span class="name "><a href="../tui/SingleChildScrollView-class.html">SingleChildScrollView</a></span> 
+
+</dt>
+<dd>
+  Makes one child scrollable. Focused widgets inside scroll into view.
+</dd>
+
+          <dt id="Size">
+  <span class="name "><a href="../tui/Size-class.html">Size</a></span> 
+
+</dt>
+<dd>
+  A width and height in cells.
+</dd>
+
+          <dt id="SizedBox">
+  <span class="name "><a href="../tui/SizedBox-class.html">SizedBox</a></span> 
+
+</dt>
+<dd>
+  A box of a fixed size (or as big as allowed, with <a href="../tui/SizedBox/SizedBox.expand.html">SizedBox.expand</a>).
+Without a child it is empty space.
+</dd>
+
+          <dt id="Slider">
+  <span class="name "><a href="../tui/Slider-class.html">Slider</a></span> 
+
+</dt>
+<dd>
+  Picks a <a href="../tui/Slider/value.html">value</a> between <a href="../tui/Slider/min.html">min</a> and <a href="../tui/Slider/max.html">max</a>: ←/→ step, PgUp/PgDn take big
+steps, Home/End go to the ends, and a click or drag sets it.
+</dd>
+
+          <dt id="SnackBar">
+  <span class="name "><a href="../tui/SnackBar-class.html">SnackBar</a></span> 
+
+</dt>
+<dd>
+  A short message shown at the bottom of the <a href="../tui/Scaffold-class.html">Scaffold</a> for a while.
+</dd>
+
+          <dt id="Spacer">
+  <span class="name "><a href="../tui/Spacer-class.html">Spacer</a></span> 
+
+</dt>
+<dd>
+  Empty space that takes a share of the spare room in a <a href="../tui/Row-class.html">Row</a> or
+<a href="../tui/Column-class.html">Column</a>.
+</dd>
+
+          <dt id="Span">
+  <span class="name "><a href="../tui/Span-class.html">Span</a></span> 
+
+</dt>
+<dd>
+  A stretch of text from <a href="../tui/Span/start.html">start</a> up to <a href="../tui/Span/end.html">end</a>.
+</dd>
+
+          <dt id="SplitView">
+  <span class="name "><a href="../tui/SplitView-class.html">SplitView</a></span> 
+
+</dt>
+<dd>
+  Shows <a href="../tui/SplitView/first.html">first</a> and <a href="../tui/SplitView/second.html">second</a> next to each other along <a href="../tui/SplitView/axis.html">axis</a>, split at
+<a href="../tui/SplitView/fraction.html">fraction</a> of the room (the share <a href="../tui/SplitView/first.html">first</a> gets). Dragging the divider
+calls <a href="../tui/SplitView/onChanged.html">onChanged</a> with the new fraction; keep it in state and pass it
+back.
+</dd>
+
+          <dt id="Stack">
+  <span class="name "><a href="../tui/Stack-class.html">Stack</a></span> 
+
+</dt>
+<dd>
+  Paints children on top of each other; place them with <a href="../tui/Positioned-class.html">Positioned</a>.
+</dd>
+
+          <dt id="StackParentData">
+  <span class="name "><a href="../tui/StackParentData-class.html">StackParentData</a></span> 
+
+</dt>
+<dd>
+  What a <a href="../tui/RenderStack-class.html">RenderStack</a> stores about each child.
+</dd>
+
+          <dt id="State">
+  <span class="name "><a href="../tui/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter">T extends <a href="../tui/StatefulWidget-class.html">StatefulWidget</a></span>&gt;</span></span> 
+
+</dt>
+<dd>
+  The lasting state of a <a href="../tui/StatefulWidget-class.html">StatefulWidget</a>. Call <a href="../tui/State/setState.html">setState</a> to change it
+and rebuild.
+</dd>
+
+          <dt id="StatefulBuilder">
+  <span class="name "><a href="../tui/StatefulBuilder-class.html">StatefulBuilder</a></span> 
+
+</dt>
+<dd>
+  A builder with its own <code>setState</code>, for a little state without a class.
+</dd>
+
+          <dt id="StatefulElement">
+  <span class="name "><a href="../tui/StatefulElement-class.html">StatefulElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/StatefulWidget-class.html">StatefulWidget</a>; it owns the <a href="../tui/State-class.html">State</a>.
+</dd>
+
+          <dt id="StatefulWidget">
+  <span class="name "><a href="../tui/StatefulWidget-class.html">StatefulWidget</a></span> 
+
+</dt>
+<dd>
+  A widget with a <a href="../tui/State-class.html">State</a> that lasts between rebuilds.
+</dd>
+
+          <dt id="StatelessElement">
+  <span class="name "><a href="../tui/StatelessElement-class.html">StatelessElement</a></span> 
+
+</dt>
+<dd>
+  The element for a <a href="../tui/StatelessWidget-class.html">StatelessWidget</a>.
+</dd>
+
+          <dt id="StatelessWidget">
+  <span class="name "><a href="../tui/StatelessWidget-class.html">StatelessWidget</a></span> 
+
+</dt>
+<dd>
+  A widget built entirely from its own fields.
+</dd>
+
+          <dt id="StatusBar">
+  <span class="name "><a href="../tui/StatusBar-class.html">StatusBar</a></span> 
+
+</dt>
+<dd>
+  A one-row bar for the bottom of a page: <a href="../tui/StatusBar/children.html">children</a> on the left and
+<a href="../tui/StatusBar/trailing.html">trailing</a> on the right. <a href="../tui/KeyHint-class.html">KeyHint</a>s fit well here.
+</dd>
+
+          <dt id="StreamBuilder">
+  <span class="name "><a href="../tui/StreamBuilder-class.html">StreamBuilder</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Builds from the latest value of a <a href="https://api.flutter.dev/flutter/dart-async/Stream-class.html">Stream</a>.
+</dd>
+
+          <dt id="SubmenuButton">
+  <span class="name "><a href="../tui/SubmenuButton-class.html">SubmenuButton</a></span> 
+
+</dt>
+<dd>
+  A menu in a <a href="../tui/MenuBar-class.html">MenuBar</a>: its label, and the <a href="../tui/SubmenuButton/menuChildren.html">menuChildren</a> (usually
+<a href="../tui/MenuItemButton-class.html">MenuItemButton</a>s and <a href="../tui/MenuDivider-class.html">MenuDivider</a>s) shown when it opens.
+</dd>
+
+          <dt id="Suggestion">
+  <span class="name "><a href="../tui/Suggestion-class.html">Suggestion</a></span> 
+
+</dt>
+<dd>
+  Something that can be typed.
+</dd>
+
+          <dt id="Switch">
+  <span class="name "><a href="../tui/Switch-class.html">Switch</a></span> 
+
+</dt>
+<dd>
+  An on/off switch.
+</dd>
+
+          <dt id="SwitchListTile">
+  <span class="name "><a href="../tui/SwitchListTile-class.html">SwitchListTile</a></span> 
+
+</dt>
+<dd>
+  A list tile with a <a href="../tui/Switch-class.html">Switch</a> at the end; pressing it toggles.
+</dd>
+
+          <dt id="SystemNavigator">
+  <span class="name "><a href="../tui/SystemNavigator-class.html">SystemNavigator</a></span> 
+
+</dt>
+<dd>
+  Ends the app, as in Flutter.
+</dd>
+
+          <dt id="Tab">
+  <span class="name "><a href="../tui/Tab-class.html">Tab</a></span> 
+
+</dt>
+<dd>
+  One tab's label.
+</dd>
+
+          <dt id="TabBar">
+  <span class="name "><a href="../tui/TabBar-class.html">TabBar</a></span> 
+
+</dt>
+<dd>
+  A row of tabs. Click one, or focus the bar and use ←/→.
+</dd>
+
+          <dt id="TabBarView">
+  <span class="name "><a href="../tui/TabBarView-class.html">TabBarView</a></span> 
+
+</dt>
+<dd>
+  Shows the child for the selected tab. The others keep their state.
+</dd>
+
+          <dt id="TabController">
+  <span class="name "><a href="../tui/TabController-class.html">TabController</a></span> 
+
+</dt>
+<dd>
+  Which tab is selected, shared by a <a href="../tui/TabBar-class.html">TabBar</a> and a <a href="../tui/TabBarView-class.html">TabBarView</a>.
+</dd>
+
+          <dt id="TapDownDetails">
+  <span class="name "><a href="../tui/TapDownDetails-class.html">TapDownDetails</a></span> 
+
+</dt>
+<dd>
+  Where a tap or drag happened.
+</dd>
+
+          <dt id="Text">
+  <span class="name "><a href="../tui/Text-class.html">Text</a></span> 
+
+</dt>
+<dd>
+  Some text in one style. It wraps at spaces unless <a href="../tui/Text/softWrap.html">softWrap</a> is false.
+</dd>
+
+          <dt id="TextButton">
+  <span class="name "><a href="../tui/TextButton-class.html">TextButton</a></span> 
+
+</dt>
+<dd>
+  A flat button: accent-coloured text that fills in when focused.
+</dd>
+
+          <dt id="TextDecoration">
+  <span class="name "><a href="../tui/TextDecoration-class.html">TextDecoration</a></span> 
+
+</dt>
+<dd>
+  Lines drawn with text. Combine them with <a href="../tui/TextDecoration/TextDecoration.combine.html">TextDecoration.combine</a>.
+</dd>
+
+          <dt id="TextEditingBehavior">
+  <span class="name "><a href="../tui/TextEditingBehavior-class.html">TextEditingBehavior</a></span> 
+
+</dt>
+<dd>
+  Changes how a multi-line TextField edits. Each method gets the key's
+edit first: make the edit on the controller and give back true, or give
+back false for the field's own behaviour.
+</dd>
+
+          <dt id="TextEditingController">
+  <span class="name "><a href="../tui/TextEditingController-class.html">TextEditingController</a></span> 
+
+</dt>
+<dd>
+  The text in a TextField, with undo, and where the cursor and
+selection are. Positions are <a href="../tui/Pos-class.html">Pos</a>es (line and column).
+</dd>
+
+          <dt id="TextField">
+  <span class="name "><a href="../tui/TextField-class.html">TextField</a></span> 
+
+</dt>
+<dd>
+  A text box. One line by default; set <a href="../tui/TextField/maxLines.html">maxLines</a> to null for a
+multi-line editor (with <a href="../tui/TextField/showLineNumbers.html">showLineNumbers</a> it makes a code editor).
+</dd>
+
+          <dt id="TextSpan">
+  <span class="name "><a href="../tui/TextSpan-class.html">TextSpan</a></span> 
+
+</dt>
+<dd>
+  A run of text with a style, and more runs inside it, like Flutter's
+<code>TextSpan</code>. Children inherit this span's style.
+</dd>
+
+          <dt id="TextStyle">
+  <span class="name "><a href="../tui/TextStyle-class.html">TextStyle</a></span> 
+
+</dt>
+<dd>
+  How a piece of text is drawn. Anything left null is taken from the
+style underneath (see <a href="../tui/TextStyle/merge.html">merge</a> and <code>DefaultTextStyle</code>).
+</dd>
+
+          <dt id="Theme">
+  <span class="name "><a href="../tui/Theme-class.html">Theme</a></span> 
+
+</dt>
+<dd>
+  Shares a <a href="../tui/ThemeData-class.html">ThemeData</a> with everything below it.
+</dd>
+
+          <dt id="ThemeData">
+  <span class="name "><a href="../tui/ThemeData-class.html">ThemeData</a></span> 
+
+</dt>
+<dd>
+  The colours and styles every built-in widget uses. The defaults match
+the look of <code>run</code>'s existing full-screen apps.
+</dd>
+
+          <dt id="Title">
+  <span class="name "><a href="../tui/Title-class.html">Title</a></span> 
+
+</dt>
+<dd>
+  Sets the terminal window's title while it is in the tree.
+</dd>
+
+          <dt id="TuiApp">
+  <span class="name "><a href="../tui/TuiApp-class.html">TuiApp</a></span> 
+
+</dt>
+<dd>
+  The top of an app, like Flutter's <code>MaterialApp</code>: sets the window
+<a href="../tui/TuiApp/title.html">title</a> and <a href="../tui/TuiApp/theme.html">theme</a>, and shows <a href="../tui/TuiApp/home.html">home</a> in a <a href="../tui/Navigator-class.html">Navigator</a>.
+</dd>
+
+          <dt id="TuiBinding">
+  <span class="name "><a href="../tui/TuiBinding-class.html">TuiBinding</a></span> 
+
+</dt>
+<dd>
+  Runs the app: builds widgets, lays them out, paints them to the
+screen, and sends keys and mouse events to them.
+</dd>
+
+          <dt id="UniqueKey">
+  <span class="name "><a href="../tui/UniqueKey-class.html">UniqueKey</a></span> 
+
+</dt>
+<dd>
+  A key that is only ever equal to itself.
+</dd>
+
+          <dt id="ValueKey">
+  <span class="name "><a href="../tui/ValueKey-class.html">ValueKey</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A key that is equal to another with an equal <a href="../tui/ValueKey/value.html">value</a>.
+</dd>
+
+          <dt id="ValueListenable">
+  <span class="name "><a href="../tui/ValueListenable-class.html">ValueListenable</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  A <a href="../tui/Listenable-class.html">Listenable</a> that also has a current <a href="../tui/ValueListenable/value.html">value</a>.
+</dd>
+
+          <dt id="ValueListenableBuilder">
+  <span class="name "><a href="../tui/ValueListenableBuilder-class.html">ValueListenableBuilder</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Rebuilds with the new value whenever <a href="../tui/ValueListenableBuilder/valueListenable.html">valueListenable</a> changes.
+</dd>
+
+          <dt id="ValueNotifier">
+  <span class="name "><a href="../tui/ValueNotifier-class.html">ValueNotifier</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> 
+
+</dt>
+<dd>
+  Holds one <a href="../tui/ValueNotifier/value.html">value</a> and tells listeners when it changes.
+</dd>
+
+          <dt id="VerticalDivider">
+  <span class="name "><a href="../tui/VerticalDivider-class.html">VerticalDivider</a></span> 
+
+</dt>
+<dd>
+  A vertical line.
+</dd>
+
+          <dt id="Visibility">
+  <span class="name "><a href="../tui/Visibility-class.html">Visibility</a></span> 
+
+</dt>
+<dd>
+  Shows or hides its child.
+</dd>
+
+          <dt id="Widget">
+  <span class="name "><a href="../tui/Widget-class.html">Widget</a></span> 
+
+</dt>
+<dd>
+  Describes part of the user interface. Widgets are cheap, immutable
+descriptions; the framework turns them into <a href="../tui/Element-class.html">Element</a>s and render
+objects, and keeps those between rebuilds.
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="enums">
+      <h2>Enums</h2>
+      <dl>
+          <dt id="Axis">
+  <span class="name "><a href="../tui/Axis.html">Axis</a></span> 
+
+</dt>
+<dd>
+  The two directions things can be laid out in.
+</dd>
+
+          <dt id="BorderStyle">
+  <span class="name "><a href="../tui/BorderStyle.html">BorderStyle</a></span> 
+
+</dt>
+<dd>
+  Which line characters a border is drawn with.
+</dd>
+
+          <dt id="ConnectionState">
+  <span class="name "><a href="../tui/ConnectionState.html">ConnectionState</a></span> 
+
+</dt>
+<dd>
+  Where an async computation is up to.
+</dd>
+
+          <dt id="CrossAxisAlignment">
+  <span class="name "><a href="../tui/CrossAxisAlignment.html">CrossAxisAlignment</a></span> 
+
+</dt>
+<dd>
+  How children are placed across a row or column.
+</dd>
+
+          <dt id="FilePickerKind">
+  <span class="name "><a href="../tui/FilePickerKind.html">FilePickerKind</a></span> 
+
+</dt>
+<dd>
+  What a file picker is for.
+</dd>
+
+          <dt id="FlexFit">
+  <span class="name "><a href="../tui/FlexFit.html">FlexFit</a></span> 
+
+</dt>
+<dd>
+  How a flexible child fills the space it is given.
+</dd>
+
+          <dt id="FontStyle">
+  <span class="name "><a href="../tui/FontStyle.html">FontStyle</a></span> 
+
+</dt>
+<dd>
+  Upright or slanted text.
+</dd>
+
+          <dt id="KeyEventResult">
+  <span class="name "><a href="../tui/KeyEventResult.html">KeyEventResult</a></span> 
+
+</dt>
+<dd>
+  What a key handler did with a key.
+</dd>
+
+          <dt id="LineEnding">
+  <span class="name "><a href="../tui/LineEnding.html">LineEnding</a></span> 
+
+</dt>
+<dd>
+  How lines end in the saved file.
+</dd>
+
+          <dt id="MainAxisAlignment">
+  <span class="name "><a href="../tui/MainAxisAlignment.html">MainAxisAlignment</a></span> 
+
+</dt>
+<dd>
+  How children are spread along a row or column.
+</dd>
+
+          <dt id="MainAxisSize">
+  <span class="name "><a href="../tui/MainAxisSize.html">MainAxisSize</a></span> 
+
+</dt>
+<dd>
+  Whether a row or column takes all the room it can, or only what its
+children need.
+</dd>
+
+          <dt id="PointerKind">
+  <span class="name "><a href="../tui/PointerKind.html">PointerKind</a></span> 
+
+</dt>
+<dd>
+  The kinds of mouse event.
+</dd>
+
+          <dt id="StackFit">
+  <span class="name "><a href="../tui/StackFit.html">StackFit</a></span> 
+
+</dt>
+<dd>
+  How a stack sizes children that aren't positioned.
+</dd>
+
+          <dt id="TextAlign">
+  <span class="name "><a href="../tui/TextAlign.html">TextAlign</a></span> 
+
+</dt>
+<dd>
+  How lines of text line up.
+</dd>
+
+          <dt id="TextEncoding">
+  <span class="name "><a href="../tui/TextEncoding.html">TextEncoding</a></span> 
+
+</dt>
+<dd>
+  How characters are stored in the saved file.
+</dd>
+
+          <dt id="TextOverflow">
+  <span class="name "><a href="../tui/TextOverflow.html">TextOverflow</a></span> 
+
+</dt>
+<dd>
+  How text that doesn't fit is shown.
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="mixins">
+      <h2>Mixins</h2>
+      <dl>
+          <dt id="ContainerRenderObjectMixin">
+  <span class="name "><a href="../tui/ContainerRenderObjectMixin-mixin.html">ContainerRenderObjectMixin</a></span> 
+
+</dt>
+<dd>
+  A render object with a list of children.
+</dd>
+
+          <dt id="RenderObjectWithChildMixin">
+  <span class="name "><a href="../tui/RenderObjectWithChildMixin-mixin.html">RenderObjectWithChildMixin</a></span> 
+
+</dt>
+<dd>
+  A render object with at most one child.
+</dd>
+
+      </dl>
+    </section>
+
+
+
+    <section class="summary offset-anchor" id="constants">
+      <h2>Constants</h2>
+      <dl class="properties">
+          <dt id="BACKSPACE_KEY" class="constant">
+    <span class="name "><a href="../tui/BACKSPACE_KEY-constant.html">BACKSPACE_KEY</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  The merge key for Backspace.
+  
+
+</dd>
+
+          <dt id="DELETE_KEY" class="constant">
+    <span class="name "><a href="../tui/DELETE_KEY-constant.html">DELETE_KEY</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  The merge key for Delete.
+  
+
+</dd>
+
+          <dt id="infinity" class="constant">
+    <span class="name "><a href="../tui/infinity-constant.html">infinity</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  A size so big it means "no limit", used for unbounded constraints.
+  
+
+</dd>
+
+          <dt id="TAB_SIZE" class="constant">
+    <span class="name "><a href="../terminal/TAB_SIZE-constant.html">TAB_SIZE</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  How many columns a tab reaches to, unless the caller says otherwise.
+  
+
+</dd>
+
+          <dt id="TYPING_KEY" class="constant">
+    <span class="name "><a href="../tui/TYPING_KEY-constant.html">TYPING_KEY</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  
+
+</dt>
+<dd>
+  The merge key for typing text.
+  
+
+</dd>
+
+          <dt id="wheelScrollLines" class="constant">
+    <span class="name "><a href="../tui/wheelScrollLines-constant.html">wheelScrollLines</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  Rows (or columns) one turn of the mouse wheel scrolls.
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+
+    <section class="summary offset-anchor" id="functions">
+      <h2>Functions</h2>
+      <dl class="callables">
+          <dt id="clustersOf" class="callable">
+  <span class="name"><a href="../terminal/clustersOf.html">clustersOf</a></span><span class="signature">(<wbr><span class="parameter" id="clustersOf-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Each cluster of <code>text</code> in order.
+  
+
+</dd>
+
+          <dt id="clusterWidth" class="callable">
+  <span class="name"><a href="../terminal/clusterWidth.html">clusterWidth</a></span><span class="signature">(<wbr><span class="parameter" id="clusterWidth-param-cluster"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cluster</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  How many columns one cluster takes: 1, or 2 for wide characters.
+  
+
+</dd>
+
+          <dt id="columnAtX" class="callable">
+  <span class="name"><a href="../tui/columnAtX.html">columnAtX</a></span><span class="signature">(<wbr><span class="parameter" id="columnAtX-param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">line</span>, </span><span class="parameter" id="columnAtX-param-x"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">x</span>, {</span><span class="parameter" id="columnAtX-param-tabSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">tabSize</span> = <span class="default-value">TAB_SIZE</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The code unit in <code>line</code> at display column <code>x</code> (tabs expanded).
+  
+
+</dd>
+
+          <dt id="debugPrint" class="callable">
+  <span class="name"><a href="../tui/debugPrint.html">debugPrint</a></span><span class="signature">(<wbr><span class="parameter" id="debugPrint-param-message"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a>?</span> <span class="parameter-name">message</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Prints <code>message</code> after the app ends (printing while it runs would draw
+over the screen). <code>print</code> calls inside the app come here too.
+  
+
+</dd>
+
+          <dt id="decodeBytes" class="callable">
+  <span class="name"><a href="../tui/decodeBytes.html">decodeBytes</a></span><span class="signature">(<wbr><span class="parameter" id="decodeBytes-param-bytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">bytes</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/DecodedText-class.html">DecodedText</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Reads <code>bytes</code> like Notepad does: a byte order mark wins, then UTF-8,
+and anything that isn't valid UTF-8 is read as ANSI (Windows-1252).
+  
+
+</dd>
+
+          <dt id="detectLineEnding" class="callable">
+  <span class="name"><a href="../tui/detectLineEnding.html">detectLineEnding</a></span><span class="signature">(<wbr><span class="parameter" id="detectLineEnding-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
+    <span class="returntype parameter">&#8594; <a href="../tui/LineEnding.html">LineEnding</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The first kind of line ending in <code>text</code>, or CRLF when there are none.
+  
+
+</dd>
+
+          <dt id="encodeText" class="callable">
+  <span class="name"><a href="../tui/encodeText.html">encodeText</a></span><span class="signature">(<wbr><span class="parameter" id="encodeText-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="encodeText-param-ending"><span class="type-annotation"><a href="../tui/LineEnding.html">LineEnding</a></span> <span class="parameter-name">ending</span>, </span><span class="parameter" id="encodeText-param-encoding"><span class="type-annotation"><a href="../tui/TextEncoding.html">TextEncoding</a></span> <span class="parameter-name">encoding</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>text</code> (lines split by <code>\n</code>) as file bytes.
+  
+
+</dd>
+
+          <dt id="fitText" class="callable">
+  <span class="name"><a href="../terminal/fitText.html">fitText</a></span><span class="signature">(<wbr><span class="parameter" id="fitText-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="fitText-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span>, {</span><span class="parameter" id="fitText-param-keepEnd"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">keepEnd</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>text</code> cut to <code>width</code> columns, ending in "…" when it was longer. With
+<code>keepEnd</code> the end is kept instead, which suits folder paths.dart.
+  
+
+</dd>
+
+          <dt id="mnemonicOf" class="callable">
+  <span class="name"><a href="../tui/mnemonicOf.html">mnemonicOf</a></span><span class="signature">(<wbr><span class="parameter" id="mnemonicOf-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  The shortcut letter of <code>label</code> (the one after <code>&amp;</code>), in lower case, or
+null when it has none.
+  
+
+</dd>
+
+          <dt id="normalizeNewlines" class="callable">
+  <span class="name"><a href="../tui/normalizeNewlines.html">normalizeNewlines</a></span><span class="signature">(<wbr><span class="parameter" id="normalizeNewlines-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>text</code> with every CR LF and lone CR turned into LF.
+  
+
+</dd>
+
+          <dt id="runApp" class="callable">
+  <span class="name"><a href="../tui/runApp.html">runApp</a></span><span class="signature">(<wbr><span class="parameter" id="runApp-param-app"><span class="type-annotation"><a href="../tui/Widget-class.html">Widget</a></span> <span class="parameter-name">app</span>, {</span><span class="parameter" id="runApp-param-onCrash"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">onCrash</span>()?</span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Runs <code>app</code> full screen until it quits (see <a href="../tui/SystemNavigator/pop.html">SystemNavigator.pop</a>).
+  
+
+</dd>
+
+          <dt id="showChoices" class="callable">
+  <span class="name"><a href="../tui/showChoices.html">showChoices</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="showChoices-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showChoices-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showChoices-param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="showChoices-param-choices"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../tui/DialogChoice-class.html">DialogChoice</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">choices</span>, </span><span class="parameter" id="showChoices-param-defaultChoice"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">defaultChoice</span> = <span class="default-value">0</span>, </span><span class="parameter" id="showChoices-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span> = <span class="default-value">64</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Asks <code>message</code> with a row of <code>choices</code>; completes with the chosen
+value, or null when closed with Esc. Typing a button's <code>&amp;</code> letter
+presses it.
+  
+
+</dd>
+
+          <dt id="showConfirm" class="callable">
+  <span class="name"><a href="../tui/showConfirm.html">showConfirm</a></span><span class="signature">(<wbr><span class="parameter" id="showConfirm-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showConfirm-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showConfirm-param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span>, </span><span class="parameter" id="showConfirm-param-yes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">yes</span> = <span class="default-value">&#39;Yes&#39;</span>, </span><span class="parameter" id="showConfirm-param-no"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">no</span> = <span class="default-value">&#39;No&#39;</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Asks a yes/no question; completes with true for yes.
+  
+
+</dd>
+
+          <dt id="showDialog" class="callable">
+  <span class="name"><a href="../tui/showDialog.html">showDialog</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr>{<span class="parameter" id="showDialog-param-context"><span>required</span> <span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="showDialog-param-builder"><span>required</span> <span class="type-annotation"><a href="../tui/WidgetBuilder.html">WidgetBuilder</a></span> <span class="parameter-name">builder</span>, </span><span class="parameter" id="showDialog-param-barrierDismissible"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">barrierDismissible</span> = <span class="default-value">true</span>, </span><span class="parameter" id="showDialog-param-alignment"><span class="type-annotation"><a href="../tui/Alignment-class.html">Alignment</a></span> <span class="parameter-name">alignment</span> = <span class="default-value">Alignment.center</span>, </span><span class="parameter" id="showDialog-param-dim"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">dim</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Shows a dialog built by <code>builder</code> and completes with the value it is
+popped with (<code>Navigator.pop(context, value)</code>), or null when dismissed.
+  
+
+</dd>
+
+          <dt id="showFilePicker" class="callable">
+  <span class="name"><a href="../tui/showFilePicker.html">showFilePicker</a></span><span class="signature">(<wbr><span class="parameter" id="showFilePicker-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showFilePicker-param-kind"><span>required</span> <span class="type-annotation"><a href="../tui/FilePickerKind.html">FilePickerKind</a></span> <span class="parameter-name">kind</span>, </span><span class="parameter" id="showFilePicker-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showFilePicker-param-folder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">folder</span>, </span><span class="parameter" id="showFilePicker-param-types"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">types</span> = <span class="default-value">const []</span>, </span><span class="parameter" id="showFilePicker-param-name"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span> = <span class="default-value">&#39;&#39;</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Shows a folder listing with a name box; completes with the picked
+paths, or null when cancelled.
+  
+
+</dd>
+
+          <dt id="showMessage" class="callable">
+  <span class="name"><a href="../tui/showMessage.html">showMessage</a></span><span class="signature">(<wbr><span class="parameter" id="showMessage-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showMessage-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showMessage-param-message"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">message</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Shows a simple message box with an OK button.
+  
+
+</dd>
+
+          <dt id="showPicker" class="callable">
+  <span class="name"><a href="../tui/showPicker.html">showPicker</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="showPicker-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showPicker-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showPicker-param-items"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../tui/PickerItem-class.html">PickerItem</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">items</span>, </span><span class="parameter" id="showPicker-param-selected"><span class="type-annotation">T?</span> <span class="parameter-name">selected</span>, </span><span class="parameter" id="showPicker-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span> = <span class="default-value">78</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Shows <code>items</code> with a search box on top; completes with the value of the
+one picked (Enter or a click), or null with Esc.
+  
+
+</dd>
+
+          <dt id="showTextInput" class="callable">
+  <span class="name"><a href="../tui/showTextInput.html">showTextInput</a></span><span class="signature">(<wbr><span class="parameter" id="showTextInput-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showTextInput-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showTextInput-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">label</span>, </span><span class="parameter" id="showTextInput-param-initial"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">initial</span> = <span class="default-value">&#39;&#39;</span>, </span><span class="parameter" id="showTextInput-param-hint"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">hint</span>, </span><span class="parameter" id="showTextInput-param-ok"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">ok</span> = <span class="default-value">&#39;&amp;OK&#39;</span>, </span><span class="parameter" id="showTextInput-param-cancel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cancel</span> = <span class="default-value">&#39;Cancel&#39;</span>, </span><span class="parameter" id="showTextInput-param-validate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">validate</span>(<span class="parameter" id="param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)?, </span><span class="parameter" id="showTextInput-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span> = <span class="default-value">50</span>, </span><span class="parameter" id="showTextInput-param-selectAll"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">selectAll</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Asks for a line of text; completes with it, or null when cancelled.
+<code>validate</code> can refuse the text by giving back a message, which is shown
+and keeps the dialog open.
+  
+
+</dd>
+
+          <dt id="showTickPicker" class="callable">
+  <span class="name"><a href="../tui/showTickPicker.html">showTickPicker</a></span><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span><span class="signature">(<wbr><span class="parameter" id="showTickPicker-param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, {</span><span class="parameter" id="showTickPicker-param-title"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">title</span>, </span><span class="parameter" id="showTickPicker-param-items"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../tui/PickerItem-class.html">PickerItem</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span>&gt;</span></span> <span class="parameter-name">items</span>, </span><span class="parameter" id="showTickPicker-param-isTicked"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isTicked</span>(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>), </span><span class="parameter" id="showTickPicker-param-onToggle"><span>required</span> <span class="type-annotation"><a href="../tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></span> <span class="parameter-name">onToggle</span>, </span><span class="parameter" id="showTickPicker-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span> = <span class="default-value">78</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Shows <code>items</code> as tick boxes with a search box on top; Space or Enter
+ticks one (calling <code>onToggle</code>), Esc closes.
+  
+
+</dd>
+
+          <dt id="stripMnemonic" class="callable">
+  <span class="name"><a href="../tui/stripMnemonic.html">stripMnemonic</a></span><span class="signature">(<wbr><span class="parameter" id="stripMnemonic-param-label"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  <code>label</code> without its <code>&amp;</code> marks (<code>&amp;&amp;</code> is a plain <code>&amp;</code>).
+  
+
+</dd>
+
+          <dt id="textWidth" class="callable">
+  <span class="name"><a href="../terminal/textWidth.html">textWidth</a></span><span class="signature">(<wbr><span class="parameter" id="textWidth-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The width of <code>text</code> in columns, with tabs expanded from column 0.
+  
+
+</dd>
+
+          <dt id="wrapLineStarts" class="callable">
+  <span class="name"><a href="../tui/wrapLineStarts.html">wrapLineStarts</a></span><span class="signature">(<wbr><span class="parameter" id="wrapLineStarts-param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">line</span>, </span><span class="parameter" id="wrapLineStarts-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span>, {</span><span class="parameter" id="wrapLineStarts-param-tabSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">tabSize</span> = <span class="default-value">TAB_SIZE</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Splits <code>line</code> into rows of at most <code>width</code> columns for word wrap, and
+gives back where each row starts (the first is always 0). Rows break
+after a space or tab when there is one; a word longer than a row is
+broken wherever it has to be.
+  
+
+</dd>
+
+          <dt id="wrapWords" class="callable">
+  <span class="name"><a href="../terminal/wrapWords.html">wrapWords</a></span><span class="signature">(<wbr><span class="parameter" id="wrapWords-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="wrapWords-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Splits <code>text</code> into lines of at most <code>width</code> columns at spaces.
+  
+
+</dd>
+
+          <dt id="writeSafely" class="callable">
+  <span class="name"><a href="../tui/writeSafely.html">writeSafely</a></span><span class="signature">(<wbr><span class="parameter" id="writeSafely-param-path"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">path</span>, </span><span class="parameter" id="writeSafely-param-bytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">bytes</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Saves <code>bytes</code> as <code>path</code> by writing a temporary file first, so a crash
+never leaves half a script behind.
+  
+
+</dd>
+
+          <dt id="xOfColumn" class="callable">
+  <span class="name"><a href="../tui/xOfColumn.html">xOfColumn</a></span><span class="signature">(<wbr><span class="parameter" id="xOfColumn-param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">line</span>, </span><span class="parameter" id="xOfColumn-param-column"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">column</span>, {</span><span class="parameter" id="xOfColumn-param-tabSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">tabSize</span> = <span class="default-value">TAB_SIZE</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The display column of code unit <code>column</code> in <code>line</code> (tabs expanded).
+  
+
+</dd>
+
+      </dl>
+    </section>
+
+    <section class="summary offset-anchor" id="typedefs">
+      <h2>Typedefs</h2>
+      <dl>
+          
+  <dt id="CompletionBuilder" class="callable">
+    <span class="name"><a href="../tui/CompletionBuilder.html">CompletionBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/Completion-class.html">Completion</a>? Function<span class="signature">(<span class="parameter" id="param-at"><span class="type-annotation"><a href="../tui/Pos-class.html">Pos</a></span> <span class="parameter-name">at</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Gives what can be typed at <code>at</code>, or null for nothing.
+    
+
+  </dd>
+
+          
+  <dt id="FilledButton" class="">
+  <span class="name"><a href="../tui/FilledButton.html">FilledButton</a></span>
+    = <a href="../tui/ElevatedButton-class.html">ElevatedButton</a>
+  </span>
+  
+
+</dt>
+<dd>
+  Flutter's other name for a solid button.
+  
+
+</dd>
+
+
+          
+  <dt id="FocusOnKeyEventCallback" class="callable">
+    <span class="name"><a href="../tui/FocusOnKeyEventCallback.html">FocusOnKeyEventCallback</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/KeyEventResult.html">KeyEventResult</a> Function<span class="signature">(<span class="parameter" id="param-node"><span class="type-annotation"><a href="../tui/FocusNode-class.html">FocusNode</a></span> <span class="parameter-name">node</span>, </span><span class="parameter" id="param-event"><span class="type-annotation"><a href="../tui/KeyEvent-class.html">KeyEvent</a></span> <span class="parameter-name">event</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Reacts to a key that reached <code>node</code>.
+    
+
+  </dd>
+
+          
+  <dt id="IndexedWidgetBuilder" class="callable">
+    <span class="name"><a href="../tui/IndexedWidgetBuilder.html">IndexedWidgetBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Builds a widget for list item <code>index</code>.
+    
+
+  </dd>
+
+          
+  <dt id="LayoutWidgetBuilder" class="callable">
+    <span class="name"><a href="../tui/LayoutWidgetBuilder.html">LayoutWidgetBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-constraints"><span class="type-annotation"><a href="../tui/BoxConstraints-class.html">BoxConstraints</a></span> <span class="parameter-name">constraints</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Builds a widget that depends on the parent's constraints.
+    
+
+  </dd>
+
+          
+  <dt id="LineDecorationBuilder" class="callable">
+    <span class="name"><a href="../tui/LineDecorationBuilder.html">LineDecorationBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/LineDecoration-class.html">LineDecoration</a>? Function<span class="signature">(<span class="parameter" id="param-line"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">line</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Gives the decoration for <code>line</code>, or null for none.
+    
+
+  </dd>
+
+          
+  <dt id="MaterialApp" class="">
+  <span class="name"><a href="../tui/MaterialApp.html">MaterialApp</a></span>
+    = <a href="../tui/TuiApp-class.html">TuiApp</a>
+  </span>
+  
+
+</dt>
+<dd>
+  Flutter's name for <a href="../tui/TuiApp-class.html">TuiApp</a>.
+  
+
+</dd>
+
+
+          
+  <dt id="MaterialPageRoute" class="">
+  <span class="name"><a href="../tui/MaterialPageRoute.html">MaterialPageRoute</a></span>&lt;<wbr><span class="type-parameter">T</span>&gt;
+    = <a href="../tui/PageRoute-class.html">PageRoute</a><span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Flutter's name for <a href="../tui/PageRoute-class.html">PageRoute</a>.
+  
+
+</dd>
+
+
+          
+  <dt id="SelectionItemBuilder" class="callable">
+    <span class="name"><a href="../tui/SelectionItemBuilder.html">SelectionItemBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-index"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">index</span>, </span><span class="parameter" id="param-selected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">selected</span>, </span><span class="parameter" id="param-focused"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">focused</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Builds row <code>index</code>; <code>selected</code> is the picked row and <code>focused</code> says
+whether the list has the focus.
+    
+
+  </dd>
+
+          
+  <dt id="SplitDividerBuilder" class="callable">
+    <span class="name"><a href="../tui/SplitDividerBuilder.html">SplitDividerBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="param-dragging"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">dragging</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Builds the divider; <code>dragging</code> is true while it is being dragged.
+    
+
+  </dd>
+
+          
+  <dt id="StateSetter" class="callable">
+    <span class="name"><a href="../tui/StateSetter.html">StateSetter</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-fn"><span class="type-annotation"><a href="../tui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">fn</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    A <code>setState</code> function (see <code>StatefulBuilder</code>).
+    
+
+  </dd>
+
+          
+  <dt id="ValueChanged" class="callable">
+    <span class="name"><a href="../tui/ValueChanged.html">ValueChanged</a></span>&lt;<wbr><span class="type-parameter">T</span>&gt;<span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-value"><span class="type-annotation">T</span> <span class="parameter-name">value</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    A function that is given a value.
+    
+
+  </dd>
+
+          
+  <dt id="VoidCallback" class="callable">
+    <span class="name"><a href="../tui/VoidCallback.html">VoidCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">()</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    A function with no arguments and no result.
+    
+
+  </dd>
+
+          
+  <dt id="WidgetBuilder" class="callable">
+    <span class="name"><a href="../tui/WidgetBuilder.html">WidgetBuilder</a></span><span class="signature">
+      <span class="returntype parameter">= <a href="../tui/Widget-class.html">Widget</a> Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="../tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    Builds a widget.
+    
+
+  </dd>
+
+      </dl>
+    </section>
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li class="self-crumb">flutter_tui.dart</li>
+</ol>
+
+    <h5><span class="package-name">flutter_tui</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="../tui/">flutter_tui</a></li>
+      <li><a href="../terminal/">terminal</a></li>
+      <li><a href="../testing/">testing</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+    <h5>tui library</h5>
+  </div><!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    flutter_tui
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

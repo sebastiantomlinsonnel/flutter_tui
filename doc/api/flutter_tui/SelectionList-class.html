@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="API docs for the SelectionList class from the flutter_tui library, for the Dart programming language.">
+  <title>SelectionList class - flutter_tui library - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li><a href="../flutter_tui/">flutter_tui.dart</a></li>
+    <li class="self-crumb">SelectionList class</li>
+  </ol>
+  <div class="self-name">SelectionList</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div
+    id="dartdoc-main-content"
+    class="main-content"
+    data-above-sidebar="flutter_tui&#47;flutter_tui-library-sidebar.html"
+    data-below-sidebar="flutter_tui&#47;SelectionList-class-sidebar.html">
+    <div>
+<h1><span class="kind-class">SelectionList</span> class 
+ 
+</h1></div>
+
+    
+<section class="desc markdown">
+  <p>A list of one-row items with one picked row, moved with ↑/↓, PgUp/PgDn,
+Home/End, the wheel or a click. Enter or a double-click activates the
+picked row.</p>
+<p>The parent owns <a href="../flutter_tui/SelectionList/selected.html">selected</a> and changes it in <a href="../flutter_tui/SelectionList/onSelect.html">onSelect</a>, like a
+controlled <code>Radio</code>. Rows are drawn by <a href="../flutter_tui/SelectionList/itemBuilder.html">itemBuilder</a>; <a href="../flutter_tui/SelectionList/row.html">SelectionList.row</a>
+gives the usual look.</p>
+<pre class="language-dart"><code class="language-dart">SelectionList(
+  itemCount: files.length,
+  selected: picked,
+  onSelect: (i) =&gt; setState(() =&gt; picked = i),
+  onActivate: open,
+  itemBuilder: (context, i, selected, focused) =&gt;
+      SelectionList.row(context, files[i], selected: selected, focused: focused),
+)
+</code></pre>
+</section>
+
+
+    <section>
+      <dl class="dl-horizontal">
+        
+  <dt>Inheritance</dt>
+  <dd>
+    <ul class="gt-separated dark clazz-relationships">
+      <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
+        <li><a href="../flutter_tui/Widget-class.html">Widget</a></li>
+        <li><a href="../flutter_tui/StatefulWidget-class.html">StatefulWidget</a></li>
+      <li>SelectionList</li>
+    </ul>
+  </dd>
+
+        
+        
+
+
+        
+        
+
+
+      </dl>
+    </section>
+
+    
+  <section class="summary offset-anchor" id="constructors">
+    <h2>Constructors</h2>
+    <dl class="constructor-summary-list">
+        <dt id="SelectionList.new" class="callable">
+          <span class="name"><a href="../flutter_tui/SelectionList/SelectionList.html">SelectionList</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="../flutter_tui/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-itemCount"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">itemCount</span>, </span><span class="parameter" id="param-selected"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">selected</span>, </span><span class="parameter" id="param-itemBuilder"><span>required</span> <span class="type-annotation"><a href="../flutter_tui/SelectionItemBuilder.html">SelectionItemBuilder</a></span> <span class="parameter-name">itemBuilder</span>, </span><span class="parameter" id="param-onSelect"><span class="type-annotation"><a href="../flutter_tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onSelect</span>, </span><span class="parameter" id="param-onActivate"><span class="type-annotation"><a href="../flutter_tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onActivate</span>, </span><span class="parameter" id="param-empty"><span class="type-annotation"><a href="../flutter_tui/Widget-class.html">Widget</a>?</span> <span class="parameter-name">empty</span>, </span><span class="parameter" id="param-focusNode"><span class="type-annotation"><a href="../flutter_tui/FocusNode-class.html">FocusNode</a>?</span> <span class="parameter-name">focusNode</span>, </span><span class="parameter" id="param-autofocus"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autofocus</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-skipTraversal"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skipTraversal</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-onKeyEvent"><span class="type-annotation"><a href="../flutter_tui/FocusOnKeyEventCallback.html">FocusOnKeyEventCallback</a>?</span> <span class="parameter-name">onKeyEvent</span>, </span><span class="parameter" id="param-maxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">maxHeight</span>, </span><span class="parameter" id="param-minHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">minHeight</span> = <span class="default-value">1</span>, </span><span class="parameter" id="param-wheelMovesSelection"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">wheelMovesSelection</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-activateOnClick"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">activateOnClick</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-onFocusChange"><span class="type-annotation"><a href="../flutter_tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span>?</span> <span class="parameter-name">onFocusChange</span></span>})</span>
+        </dt>
+        <dd>
+          Creates a list.
+            <div class="constructor-modifier features">const</div>
+        </dd>
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-properties">
+    <h2>Properties</h2>
+    <dl class="properties">
+        <dt id="activateOnClick" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/activateOnClick.html">activateOnClick</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether a single click activates (as well as picks) a row.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="autofocus" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/autofocus.html">autofocus</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether to take the focus when first shown.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="empty" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/empty.html">empty</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/Widget-class.html">Widget</a>?</span>
+  
+
+</dt>
+<dd>
+  Shown when there are no rows.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="focusNode" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/focusNode.html">focusNode</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/FocusNode-class.html">FocusNode</a>?</span>
+  
+
+</dt>
+<dd>
+  The focus node.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="hashCode" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/hashCode.html">hashCode</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  The hash code for this object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="itemBuilder" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/itemBuilder.html">itemBuilder</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/SelectionItemBuilder.html">SelectionItemBuilder</a></span>
+  
+
+</dt>
+<dd>
+  Builds each row.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="itemCount" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/itemCount.html">itemCount</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  How many rows.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="key" class="property inherited">
+  <span class="name"><a href="../flutter_tui/Widget/key.html">key</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/Key-class.html">Key</a>?</span>
+  
+
+</dt>
+<dd class="inherited">
+  Tells the framework which widget is which when a list of children
+changes.
+  <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="maxHeight" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/maxHeight.html">maxHeight</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
+  
+
+</dt>
+<dd>
+  The most rows it takes when its height isn't fixed by its parent.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="minHeight" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/minHeight.html">minHeight</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  The fewest rows it takes when its height isn't fixed.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onActivate" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/onActivate.html">onActivate</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Called with the picked row on Enter or a double-click.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onFocusChange" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/onFocusChange.html">onFocusChange</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Called when the focus comes or goes.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onKeyEvent" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/onKeyEvent.html">onKeyEvent</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/FocusOnKeyEventCallback.html">FocusOnKeyEventCallback</a>?</span>
+  
+
+</dt>
+<dd>
+  Gets keys before the list does.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="onSelect" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/onSelect.html">onSelect</a></span>
+  <span class="signature">&#8594; <a href="../flutter_tui/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Called when the picked row should change.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="runtimeType" class="property inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
+  
+
+</dt>
+<dd class="inherited">
+  A representation of the runtime type of the object.
+  <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="selected" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/selected.html">selected</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
+  
+
+</dt>
+<dd>
+  The picked row (-1 or anything out of range for none).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="skipTraversal" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/skipTraversal.html">skipTraversal</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether Tab skips it.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="wheelMovesSelection" class="property">
+  <span class="name"><a href="../flutter_tui/SelectionList/wheelMovesSelection.html">wheelMovesSelection</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether the wheel moves the picked row (otherwise it only scrolls).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+
+    
+  <section
+      class="summary offset-anchor"
+      id="instance-methods">
+    <h2>Methods</h2>
+    <dl class="callables">
+        <dt id="createElement" class="callable inherited">
+  <span class="name"><a href="../flutter_tui/StatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="../flutter_tui/StatefulElement-class.html">StatefulElement</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Makes the element that holds this widget's place in the tree.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="createState" class="callable">
+  <span class="name"><a href="../flutter_tui/SelectionList/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="../flutter_tui/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../flutter_tui/SelectionList-class.html">SelectionList</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Makes the state object.
+  <div class="features"><span class="feature">override</span></div>
+
+</dd>
+
+        <dt id="noSuchMethod" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/noSuchMethod.html">noSuchMethod</a></span><span class="signature">(<wbr><span class="parameter" id="noSuchMethod-param-invocation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Invocation-class.html">Invocation</a></span> <span class="parameter-name">invocation</span></span>)
+    <span class="returntype parameter">&#8594; dynamic</span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  Invoked when a nonexistent method or property is accessed.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="toString" class="callable inherited">
+  <span class="name"><a href="../flutter_tui/Widget/toString.html">toString</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  A string representation of this object.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+  <section
+      class="summary offset-anchor inherited"
+      id="operators">
+    <h2>Operators</h2>
+    <dl class="callables">
+        <dt id="operator ==" class="callable inherited">
+  <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/operator_equals.html">operator ==</a></span><span class="signature">(<wbr><span class="parameter" id="==-param-other"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></span> <span class="parameter-name">other</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd class="inherited">
+  The equality operator.
+  <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+    </dl>
+  </section>
+    
+    
+  <section class="summary offset-anchor" id="static-methods">
+    <h2>Static Methods</h2>
+    <dl class="callables">
+        <dt id="row" class="callable">
+  <span class="name"><a href="../flutter_tui/SelectionList/row.html">row</a></span><span class="signature">(<wbr><span class="parameter" id="row-param-context"><span class="type-annotation"><a href="../flutter_tui/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="row-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, {</span><span class="parameter" id="row-param-detail"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">detail</span>, </span><span class="parameter" id="row-param-selected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">selected</span> = <span class="default-value">false</span>, </span><span class="parameter" id="row-param-focused"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">focused</span> = <span class="default-value">false</span>, </span><span class="parameter" id="row-param-style"><span class="type-annotation"><a href="../flutter_tui/TextStyle-class.html">TextStyle</a>?</span> <span class="parameter-name">style</span>, </span><span class="parameter" id="row-param-textWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">textWidth</span></span>})
+    <span class="returntype parameter">&#8594; <a href="../flutter_tui/Widget-class.html">Widget</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  The usual row: <code>text</code> with a dim <code>detail</code> after it, highlighted when
+<code>selected</code> (<code>focused</code> picks the strong highlight).
+  
+
+</dd>
+
+    </dl>
+  </section>
+    
+
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">flutter_tui</a></li>
+    <li><a href="../flutter_tui/">flutter_tui</a></li>
+    <li class="self-crumb">SelectionList class</li>
+</ol>
+
+    <h5>flutter_tui library</h5>
+    <div id="dartdoc-sidebar-left-content"></div>
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div><!--/.sidebar-offcanvas-->
+</main>
+<footer>
+  <span class="no-break">
+    flutter_tui
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
