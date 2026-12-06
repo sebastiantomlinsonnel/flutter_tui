@@ -229,7 +229,7 @@ class _TextInputDialogState extends State<_TextInputDialog> {
     return MnemonicScope(
       labels: [widget.ok, widget.cancel],
       plainLetters: false,
-      onPressed: (i) => i == 0 ? _submit() : Navigator.pop(context),
+      onPressed: (i) => i == 0 ? _submit() : Navigator.pop<String>(context),
       child: Dialog(
         title: widget.title,
         maxWidth: widget.width,
@@ -265,7 +265,7 @@ class _TextInputDialogState extends State<_TextInputDialog> {
                     child: MnemonicText(widget.ok),
                   ),
                   TextButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => Navigator.pop<String>(context),
                     child: MnemonicText(widget.cancel),
                   ),
                 ],
@@ -423,7 +423,7 @@ class _PickerDialogState<T> extends State<_PickerDialog<T>> {
       case LogicalKeyboardKey.space when _ticks:
         _accept(_picked);
       case LogicalKeyboardKey.f2:
-        Navigator.pop(context);
+        Navigator.pop<T>(context);
       default:
         return KeyEventResult.ignored;
     }
@@ -495,7 +495,9 @@ class _PickerDialogState<T> extends State<_PickerDialog<T>> {
             ),
             const SizedBox(height: 1),
             Text(
-              _ticks ? 'Space or Enter tick   Esc done' : 'Enter pick   Esc cancel',
+              _ticks
+                  ? 'Space or Enter tick   Esc done'
+                  : 'Enter pick   Esc cancel',
               style: TextStyle(color: theme.muted),
             ),
           ],

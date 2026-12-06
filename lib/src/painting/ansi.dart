@@ -14,10 +14,8 @@ final Map<String, TextStyle> _cache = {};
 
 /// The style that [codes] (one or more SGR escapes, like `'\x1b[1;31m'`)
 /// switch to, starting from plain text.
-TextStyle parseAnsiStyle(String codes) => _cache[codes] ??= _apply(
-  _MutableStyle(),
-  codes,
-).toStyle();
+TextStyle parseAnsiStyle(String codes) =>
+    _cache[codes] ??= _apply(_MutableStyle(), codes).toStyle();
 
 _MutableStyle _apply(_MutableStyle style, String codes) {
   for (final match in _sgr.allMatches(codes)) {
@@ -59,7 +57,11 @@ TextSpan parseAnsiSpan(String text, {TextStyle? style}) {
 /// Builds a span from [text] and one escape string per UTF-16 unit
 /// ([styles], as old-style highlighters give), joining runs that share a
 /// style. Units without an entry are plain.
-TextSpan spanFromCharStyles(String text, List<String> styles, {TextStyle? style}) {
+TextSpan spanFromCharStyles(
+  String text,
+  List<String> styles, {
+  TextStyle? style,
+}) {
   if (styles.isEmpty) return TextSpan(text: text, style: style);
   final children = <TextSpan>[];
   var start = 0;

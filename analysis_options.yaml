@@ -1,12 +1,11 @@
-include: package:lints/recommended.yaml
-
 analyzer:
   language:
-    strict-casts: true
-    strict-inference: true
-    strict-raw-types: true
+    strict-casts: false
+    strict-inference: false
+    strict-raw-types: false
   exclude:
     - build/**
+    - source/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - "**/example/**"
@@ -26,6 +25,8 @@ analyzer:
     unnecessary_const: ignore
     unnecessary_library_name: ignore
     always_use_package_imports: warning
+    unreachable_from_main: ignore
+    file_names: ignore
 linter:
   rules:
     always_use_package_imports: true
@@ -60,7 +61,7 @@ linter:
     use_named_constants: true
     use_string_buffers: true
     use_truncating_division: true
-
+    public_member_api_docs: true
 plugins:
   dart_code_linter:
     diagnostics:

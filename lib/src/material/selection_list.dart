@@ -18,13 +18,12 @@ import 'package:flutter_tui/src/widgets/theme.dart';
 
 /// Builds row [index]; [selected] is the picked row and [focused] says
 /// whether the list has the focus.
-typedef SelectionItemBuilder =
-    Widget Function(
-      BuildContext context,
-      int index,
-      bool selected,
-      bool focused,
-    );
+typedef SelectionItemBuilder = Widget Function(
+  BuildContext context,
+  int index,
+  bool selected,
+  bool focused,
+);
 
 /// A list of one-row items with one picked row, moved with ↑/↓, PgUp/PgDn,
 /// Home/End, the wheel or a click. Enter or a double-click activates the

@@ -280,7 +280,7 @@ class MenuItemButton extends StatelessWidget {
       onTap: press == null
           ? null
           : () {
-              Navigator.maybePop(context);
+              Navigator.maybePop<Object?>(context);
               press();
             },
     );
@@ -477,7 +477,7 @@ class _MenuBarState extends State<MenuBar> {
                 final press = item is MenuItemButton ? item.onPressed : null;
                 if (press != null &&
                     (item as MenuItemButton).mnemonic == typed) {
-                  Navigator.pop(popup);
+                  Navigator.pop<void>(popup);
                   press();
 
                   return KeyEventResult.handled;
@@ -486,7 +486,7 @@ class _MenuBarState extends State<MenuBar> {
 
               return KeyEventResult.ignored;
             }
-            Navigator.pop(popup);
+            Navigator.pop<void>(popup);
 
             return KeyEventResult.handled;
           },

@@ -7,7 +7,8 @@ import 'package:flutter_tui/src/rendering/box.dart';
 import 'package:flutter_tui/src/rendering/object.dart';
 import 'package:flutter_tui/src/widgets/framework.dart';
 
-export 'package:flutter_tui/src/rendering/object.dart' show PointerEvent, PointerKind;
+export 'package:flutter_tui/src/rendering/object.dart'
+    show PointerEvent, PointerKind;
 
 /// Where a tap or drag happened.
 class TapDownDetails {

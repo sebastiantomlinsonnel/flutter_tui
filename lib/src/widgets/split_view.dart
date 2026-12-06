@@ -15,8 +15,10 @@ import 'package:flutter_tui/src/widgets/gestures.dart';
 import 'package:flutter_tui/src/widgets/theme.dart';
 
 /// Builds the divider; [dragging] is true while it is being dragged.
-typedef SplitDividerBuilder =
-    Widget Function(BuildContext context, bool dragging);
+typedef SplitDividerBuilder = Widget Function(
+  BuildContext context,
+  bool dragging,
+);
 
 /// Shows [first] and [second] next to each other along [axis], split at
 /// [fraction] of the room (the share [first] gets). Dragging the divider
@@ -105,12 +107,12 @@ class _SplitViewState extends State<SplitView> {
       final least = math.min(widget.minFirst, most);
       final firstSize = (room * widget.fraction).round().clamp(least, most);
       final theme = Theme.of(context);
-      final color = _dragging ? theme.focus : widget.dividerColor ?? theme.border;
+      final color = _dragging
+          ? theme.focus
+          : widget.dividerColor ?? theme.border;
       final divider =
           widget.divider?.call(context, _dragging) ??
-          (_horizontal
-              ? VerticalDivider(color: color)
-              : Divider(color: color));
+          (_horizontal ? VerticalDivider(color: color) : Divider(color: color));
       final change = widget.onChanged;
       final handle = change == null
           ? divider

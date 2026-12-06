@@ -483,7 +483,7 @@ Future<void> showMessage(
     actions: [
       TextButton(
         autofocus: true,
-        onPressed: () => Navigator.pop(context),
+        onPressed: () => Navigator.pop<void>(context),
         child: const Text('OK'),
       ),
     ],

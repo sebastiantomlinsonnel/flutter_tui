@@ -100,7 +100,10 @@ class DialogRoute<T> extends Route<T> {
         dim: dim,
         onDismiss: barrierDismissible ? () => navigator?.pop<T>() : null,
       ),
-      Align(alignment: alignment, child: Builder(builder: builder)),
+      Align(
+        alignment: alignment,
+        child: Builder(builder: builder),
+      ),
     ],
   );
 }

@@ -5,7 +5,6 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:cmdline/cmdline.dart' show AnsiTheme;
-import 'package:path/path.dart' as p;
 import 'package:flutter_tui/src/foundation/geometry.dart';
 import 'package:flutter_tui/src/material/app.dart';
 import 'package:flutter_tui/src/material/buttons.dart';
@@ -20,6 +19,7 @@ import 'package:flutter_tui/src/widgets/framework.dart';
 import 'package:flutter_tui/src/widgets/keyboard.dart';
 import 'package:flutter_tui/src/widgets/navigator.dart';
 import 'package:flutter_tui/src/widgets/theme.dart';
+import 'package:path/path.dart' as p;
 
 /// What a file picker is for.
 enum FilePickerKind {
@@ -438,13 +438,17 @@ class _FilePickerState extends State<_FilePicker> {
                   (_kind == FilePickerKind.openMany
                       ? 'Space ticks a file, so you can pick several'
                       : ''),
-              style: TextStyle(color: error != null ? theme.error : theme.muted),
+              style: TextStyle(
+                color: error != null ? theme.error : theme.muted,
+              ),
             ),
             TextField(
               controller: _name,
               focusNode: _nameNode,
               decoration: InputDecoration(
-                labelText: _kind == FilePickerKind.folder ? 'Folder' : 'File name',
+                labelText: _kind == FilePickerKind.folder
+                    ? 'Folder'
+                    : 'File name',
                 labelWidth: 11,
               ),
               onKeyEvent: _onNameKey,
@@ -459,12 +463,9 @@ class _FilePickerState extends State<_FilePicker> {
               spacing: 1,
               children: [
                 ElevatedButton(onPressed: _accept, child: Text(_okText)),
+                TextButton(onPressed: _toggleFilter, child: Text(_filterText)),
                 TextButton(
-                  onPressed: _toggleFilter,
-                  child: Text(_filterText),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () => Navigator.pop<List<String>>(context),
                   child: const Text('Cancel'),
                 ),
               ],

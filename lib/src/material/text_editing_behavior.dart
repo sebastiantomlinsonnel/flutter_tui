@@ -18,8 +18,7 @@ abstract class TextEditingBehavior {
   const TextEditingBehavior();
 
   /// Typing [char].
-  bool insertCharacter(TextEditingController controller, String char) =>
-      false;
+  bool insertCharacter(TextEditingController controller, String char) => false;
 
   /// Enter.
   bool insertNewline(TextEditingController controller) => false;
@@ -131,9 +130,7 @@ class CodeEditingBehavior extends TextEditingBehavior {
         ..edit(start, start, opener);
     });
     final newStart = Pos(start.line, start.column + 1);
-    final newEnd = end.line == start.line
-        ? Pos(end.line, end.column + 1)
-        : end;
+    final newEnd = end.line == start.line ? Pos(end.line, end.column + 1) : end;
     if (cursorAtEnd) {
       c.select(newStart, newEnd);
     } else {
@@ -147,7 +144,10 @@ class CodeEditingBehavior extends TextEditingBehavior {
     final at = c.cursor;
     final line = c.document.lines[at.line];
     final indent = RegExp(r'^[ \t]*').firstMatch(line)![0]!;
-    final kept = indent.substring(0, at.column < indent.length ? at.column : indent.length);
+    final kept = indent.substring(
+      0,
+      at.column < indent.length ? at.column : indent.length,
+    );
     final between =
         !c.hasSelection &&
         isInsideEmptyPair(line, at.column) &&

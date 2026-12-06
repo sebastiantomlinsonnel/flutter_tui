@@ -81,8 +81,7 @@ class _SliderState extends State<Slider> {
     super.dispose();
   }
 
-  double get _step =>
-      (widget.max - widget.min) / (widget.divisions ?? 20);
+  double get _step => (widget.max - widget.min) / (widget.divisions ?? 20);
 
   double _snap(double value) {
     final clamped = value.clamp(widget.min, widget.max);

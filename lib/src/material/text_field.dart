@@ -325,7 +325,8 @@ class _TextFieldState extends State<TextField> {
     }
     final before = _completion;
     final kept = before != null && before.suggestions.isNotEmpty
-        ? before.suggestions[_picked.clamp(0, before.suggestions.length - 1)]
+        ? before
+              .suggestions[_picked.clamp(0, before.suggestions.length - 1)]
               .text
         : null;
     _completion = found;
@@ -429,8 +430,7 @@ class _TextFieldState extends State<TextField> {
     final result = _handleKey(event);
     if (result == KeyEventResult.handled && widget.completions != null) {
       final typed =
-          event.character != null ||
-          event.isKey(LogicalKeyboardKey.backspace);
+          event.character != null || event.isKey(LogicalKeyboardKey.backspace);
       final forced = event.isKey(LogicalKeyboardKey.space, control: true);
       if (forced) {
         // _handleKey already asked.
@@ -1192,7 +1192,11 @@ class _RenderEditable extends RenderBox {
       _topLine = at.line;
       _topRow = row;
     } else if (!_isShown(at.line, row)) {
-      final (line, top, _) = _step(at.line, row, -(math.max(1, size.height) - 1));
+      final (line, top, _) = _step(
+        at.line,
+        row,
+        -(math.max(1, size.height) - 1),
+      );
       _topLine = line;
       _topRow = top;
     }

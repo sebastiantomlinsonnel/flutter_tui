@@ -373,7 +373,10 @@ class TextEditingController extends ChangeNotifier {
         }
       }
     });
-    selection = Selection(document.clamp(selection.anchor), document.clamp(selection.cursor));
+    selection = Selection(
+      document.clamp(selection.anchor),
+      document.clamp(selection.cursor),
+    );
   }
 
   // ------------------------------------------------------------ find
