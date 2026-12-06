@@ -9,16 +9,16 @@ topics:
   - terminal
   - cli
 
+environment:
+  sdk: ^3.13.5
+
 screenshots:
   - description: A deploy dashboard with a split view, list, progress bar and controls.
     path: screenshots/dashboard.png
   - description: A code editor with a menu bar, tabs, line numbers and syntax colours.
-    path: screenshots/editor.png.
+    path: screenshots/editor.png
   - description: A form with text fields, a dropdown, radio buttons and switches.
     path: screenshots/form.png
-
-environment:
-  sdk: ^3.13.5
 
 dependencies:
   cmdline: ^3.0.1
