@@ -1,0 +1,128 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/example/**"
+  errors:
+    cancel_subscriptions: warning
+    unawaited_futures: warning
+    discarded_futures: warning
+    avoid_dynamic_calls: ignore
+    non_constant_identifier_names: ignore
+    constant_identifier_names: ignore
+    overridden_fields: ignore
+    library_private_types_in_public_api: ignore
+    no_leading_underscores_for_local_identifiers: ignore
+    avoid_relative_lib_imports: warning
+    avoid_returning_null_for_void: ignore
+    avoid_slow_async_io: warning
+    unnecessary_const: ignore
+    unnecessary_library_name: ignore
+    always_use_package_imports: warning
+linter:
+  rules:
+    always_use_package_imports: true
+    avoid_dynamic_calls: false
+    avoid_print: true
+    avoid_returning_null_for_void: false
+    avoid_slow_async_io: true
+    avoid_type_to_string: true
+    cancel_subscriptions: true
+    close_sinks: true
+    constant_identifier_names: false
+    discarded_futures: true
+    library_private_types_in_public_api: false
+    no_dynamic_casts: true
+    no_leading_underscores_for_local_identifiers: false
+    no_raw_types: true
+    no_runtimetype_tostring: true
+    non_constant_identifier_names: false
+    noop_primitive_operations: true
+    overridden_fields: false
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_in_for_each: true
+    prefer_final_locals: true
+    type_annotate_public_apis: true
+    unawaited_futures: true
+    unnecessary_const: false
+    unnecessary_lambdas: true
+    unnecessary_library_name: false
+    unreachable_from_main: true
+    use_named_constants: true
+    use_string_buffers: true
+    use_truncating_division: true
+
+plugins:
+  dart_code_linter:
+    diagnostics:
+      avoid-redundant-async: warning
+      prefer-moving-to-variable: warning
+      avoid-dynamic: warning
+      always-remove-listener: true
+      arguments-ordering: true
+      avoid-expanded-as-spacer: warning
+      avoid-redundant-async-on-load: warning
+      avoid-unnecessary-setstate: warning
+      avoid-unnecessary-type-assertions: warning
+      avoid-unnecessary-type-casts: warning
+      avoid-unused-parameters: warning
+      member-ordering: warning
+      newline-before-return: warning
+      no-magic-number: warning
+      only-barrel-import: warning
+      prefer-const-border-radius: warning
+      prefer-match-file-name: warning
+      prefer-named-record-fields: warning
+      prefer-single-quotes: warning
+      prefer-static-class: warning
+      prefer-using-list-view: warning
+      prefer-correct-edge-insets-constructor: warning
+      prefer-first: warning
+      prefer-last: warning
+      avoid-shrink-wrap-in-lists: warning
+      prefer-media-query-direct-access: warning
+
+dart_code_linter:
+  metrics:
+    cyclomatic-complexity: 20
+    halstead-volume: 150
+    maintainability-index: 50
+  metrics-exclude:
+    - test/**
+    - example/**
+  rules:
+    - avoid-redundant-async
+    - prefer-moving-to-variable
+    - avoid-dynamic
+    - always-remove-listener
+    - arguments-ordering
+    - avoid-expanded-as-spacer
+    - avoid-redundant-async-on-load
+    - avoid-unnecessary-setstate
+    - avoid-unnecessary-type-assertions
+    - avoid-unnecessary-type-casts
+    - avoid-unused-parameters
+    - member-ordering
+    - newline-before-return
+    - no-magic-number
+    - only-barrel-import
+    - prefer-const-border-radius
+    - prefer-match-file-name
+    - prefer-named-record-fields
+    - prefer-single-quotes
+    - prefer-static-class
+    - prefer-using-list-view
+    - prefer-correct-edge-insets-constructor
+    - prefer-first
+    - prefer-last
+    - avoid-shrink-wrap-in-lists
+    - prefer-media-query-direct-access
