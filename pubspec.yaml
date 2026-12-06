@@ -1,6 +1,12 @@
 name: flutter_tui
-description: ""
+description: Pure dart flutter for building complex TUI applications in a familiar way
 version: 0.0.1
+homepage: https://pub.dev/packages/flutter_tui
+topics:
+  - tui
+  - terminal
+  - cli
+  - flutter
 
 environment:
   sdk: ^3.13.7
