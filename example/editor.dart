@@ -4,7 +4,7 @@
 //   dart run example/editor.dart [file.dart]
 import 'dart:io';
 
-import 'package:tui/tui.dart';
+import 'package:flutter_tui/flutter_tui.dart';
 
 Future<void> main(List<String> args) {
   final path = args.isEmpty ? 'untitled.dart' : args.first;

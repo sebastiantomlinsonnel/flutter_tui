@@ -2,7 +2,7 @@
 ///
 /// ```dart
 /// import 'package:flutter_tui/testing.dart';
-/// import 'package:flutter_tui/tui.dart';
+/// import 'package:flutter_tui/flutter_tui.dart';
 ///
 /// void main() {
 ///   testWidgets('counts', (tester) async {

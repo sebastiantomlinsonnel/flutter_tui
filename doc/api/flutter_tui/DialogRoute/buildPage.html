@@ -83,7 +83,10 @@ Widget buildPage(BuildContext context) =&gt; Stack(
       dim: dim,
       onDismiss: barrierDismissible ? () =&gt; navigator?.pop&lt;T&gt;() : null,
     ),
-    Align(alignment: alignment, child: Builder(builder: builder)),
+    Align(
+      alignment: alignment,
+      child: Builder(builder: builder),
+    ),
   ],
 );</code></pre>
 </section>
@@ -113,7 +116,7 @@ Widget buildPage(BuildContext context) =&gt; Stack(
 <footer>
   <span class="no-break">
     flutter_tui
-      0.0.1
+      1.0.0
   </span>
   
 </footer>

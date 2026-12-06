@@ -81,7 +81,10 @@ bool insertNewline(TextEditingController controller) {
   final at = c.cursor;
   final line = c.document.lines[at.line];
   final indent = RegExp(r&#39;^[ \t]*&#39;).firstMatch(line)![0]!;
-  final kept = indent.substring(0, at.column &lt; indent.length ? at.column : indent.length);
+  final kept = indent.substring(
+    0,
+    at.column &lt; indent.length ? at.column : indent.length,
+  );
   final between =
       !c.hasSelection &amp;&amp;
       isInsideEmptyPair(line, at.column) &amp;&amp;
@@ -123,7 +126,7 @@ bool insertNewline(TextEditingController controller) {
 <footer>
   <span class="no-break">
     flutter_tui
-      0.0.1
+      1.0.0
   </span>
   
 </footer>

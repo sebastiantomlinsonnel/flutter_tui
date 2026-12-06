@@ -1,15 +1,24 @@
 name: flutter_tui
-description: Pure dart flutter for building complex TUI applications in a familiar way
-version: 0.0.1
+description: Pure dart Flutter implementation for building complex TUI applications in a familiar way
+version: 1.0.0
 homepage: https://pub.dev/packages/flutter_tui
+repository: https://github.com/sebastiantomlinsonnel/flutter_tui
 topics:
   - tui
+  - dart
   - terminal
   - cli
-  - flutter
+
+screenshots:
+  - description: A deploy dashboard with a split view, list, progress bar and controls.
+    path: screenshots/dashboard.png
+  - description: A code editor with a menu bar, tabs, line numbers and syntax colours.
+    path: screenshots/editor.png.
+  - description: A form with text fields, a dropdown, radio buttons and switches.
+    path: screenshots/form.png
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.137
 
 dependencies:
   cmdline: ^3.0.1

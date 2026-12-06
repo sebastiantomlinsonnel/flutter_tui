@@ -1,7 +1,7 @@
 /// Build terminal apps the way you build Flutter apps.
 ///
 /// ```dart
-/// import 'package:flutter_tui/tui.dart';
+/// import 'package:flutter_tui/flutter_tui.dart';
 ///
 /// Future<void> main() => runApp(const TuiApp(title: 'Hello', home: Center(child: Text('Hello!'))));
 /// ```

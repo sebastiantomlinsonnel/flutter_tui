@@ -95,7 +95,10 @@ when they all are already.</p>
       }
     }
   });
-  selection = Selection(document.clamp(selection.anchor), document.clamp(selection.cursor));
+  selection = Selection(
+    document.clamp(selection.anchor),
+    document.clamp(selection.cursor),
+  );
 }</code></pre>
 </section>
 
@@ -124,7 +127,7 @@ when they all are already.</p>
 <footer>
   <span class="no-break">
     flutter_tui
-      0.0.1
+      1.0.0
   </span>
   
 </footer>

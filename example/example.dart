@@ -1,10 +1,10 @@
 // The Flutter counter app, in the terminal.
 //
-//   dart run example/counter.dart
+//   dart run example/example.dart
 //
 // Tab moves between buttons, Enter/Space or a click presses them,
 // Ctrl+C quits.
-import 'package:tui/tui.dart';
+import 'package:flutter_tui/flutter_tui.dart';
 
 Future<void> main() => runApp(const CounterApp());
 

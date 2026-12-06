@@ -92,7 +92,7 @@ Widget build(BuildContext context) {
     onTap: press == null
         ? null
         : () {
-            Navigator.maybePop(context);
+            Navigator.maybePop&lt;Object?&gt;(context);
             press();
           },
   );
@@ -124,7 +124,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     flutter_tui
-      0.0.1
+      1.0.0
   </span>
   
 </footer>

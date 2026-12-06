@@ -2,7 +2,7 @@
 // builds a command line, like the yt and Inno builders.
 //
 //   dart run example/form.dart
-import 'package:tui/tui.dart';
+import 'package:flutter_tui/flutter_tui.dart';
 
 Future<void> main() =>
     runApp(const TuiApp(title: 'Download options', home: OptionsPage()));

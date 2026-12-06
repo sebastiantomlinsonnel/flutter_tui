@@ -24,7 +24,7 @@
 <header id="title">
   <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
   <ol class="breadcrumbs gt-separated dark hidden-xs">
-    <li class="self-crumb">flutter_tui package</li>
+    <li><a href="https://pub.dev/packages/flutter_tui">flutter_tui package</a></li>
   </ol>
   <div class="self-name">flutter_tui</div>
   <form class="search navbar-right" role="search">
@@ -44,10 +44,224 @@
       
 <section class="desc markdown">
   <h1 id="flutter_tui">flutter_tui</h1>
-<h2 id="getting-started">Getting started</h2>
-<pre class="language-powershell"><code class="language-powershell">dart pub get
-dart run bin/flutter_tui.dart
+<p><strong>Build terminal apps the way you build Flutter apps.</strong></p>
+<p><code>StatelessWidget</code>, <code>setState</code>, <code>Column</code>, <code>Navigator</code>, <code>Theme</code>, <code>showDialog</code>,
+<code>testWidgets</code>: the Flutter you already know, drawn in any terminal, in <strong>pure Dart</strong>. You don't need the Flutter SDK, an engine or a C toolchain.
+Just <code>dart run</code>.</p>
+<p><a href="https://pub.dev/packages/flutter_tui"><img src="https://img.shields.io/pub/v/flutter_tui.svg" alt="pub package"></a>
+<a href="https://dart.dev"><img src="https://img.shields.io/badge/dart-%3E%3D3.13-0175C2.svg" alt="Dart"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a></p>
+<p><img src="screenshots/dashboard.png" alt="A deploy dashboard built with flutter_tui: a resizable split view, a service list, a progress bar, a slider, a switch and buttons"></p>
+<p><sub>Every screenshot on this page is a real frame, painted by flutter_tui
+itself. See <a href="#how-the-screenshots-are-made">How the screenshots are made</a>.</sub></p>
+<hr>
+<h2 id="why-flutter_tui">Why flutter_tui?</h2>
+<ul>
+<li><strong>You already know it.</strong> If you've written a Flutter app, you can write
+a flutter_tui app this afternoon. Widgets, elements, render objects,
+keys, <code>InheritedWidget</code>, <code>FutureBuilder</code>, <code>ValueListenableBuilder</code>: same
+names, same ideas.</li>
+<li><strong>Real apps, not just prompts.</strong> Menu bars, dialogs, tabs, resizable
+split panes, dropdowns, file pickers, searchable pickers, snack bars, and
+a multi-line code editor with line numbers, syntax colours and undo.</li>
+<li><strong>Keyboard <em>and</em> mouse.</strong> Tab focus traversal, shortcuts (<code>CallbackShortcuts</code>, <code>SingleActivator</code>), <code>&amp;Save</code>-style mnemonics, plus
+clicks, double clicks, drags and the scroll wheel.</li>
+<li><strong>No flicker.</strong> Frames are painted off-screen, and only the rows that
+changed are sent to the terminal.</li>
+<li><strong>Windows is first-class.</strong> flutter_tui talks to the Windows console API
+directly over FFI, so keys and mouse work properly in Windows Terminal
+and the classic console, with no WSL needed. Linux and macOS terminals
+work through standard VT escape codes.</li>
+<li><strong>Testable like Flutter.</strong> <code>testWidgets</code>, <code>find.text</code>,
+<code>tester.sendKeyEvent</code>, <code>tester.tap</code>. Tests run headless, so they need
+no terminal and work in CI.</li>
+<li><strong>Unicode-aware.</strong> Wide CJK characters, emoji and combining characters
+are measured by grapheme cluster, so your borders line up.</li>
+</ul>
+<h2 id="quick-start">Quick start</h2>
+<pre class="language-sh"><code class="language-sh">dart pub add flutter_tui
 </code></pre>
+<pre class="language-dart"><code class="language-dart">import 'package:flutter_tui/flutter_tui.dart';
+
+Future&lt;void&gt; main() =&gt; runApp(const TuiApp(title: 'Hello', home: Hello()));
+
+class Hello extends StatefulWidget {
+  const Hello({super.key});
+
+  @override
+  State&lt;Hello&gt; createState() =&gt; _HelloState();
+}
+
+class _HelloState extends State&lt;Hello&gt; {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) =&gt;
+      Scaffold(
+        appBar: const AppBar(title: Text('Hello, terminal')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 1,
+            children: [
+              Text('Pressed $_count times'),
+              ElevatedButton(
+                autofocus: true,
+                onPressed: () =&gt; setState(() =&gt; _count++),
+                child: const Text('Press me'),
+              ),
+            ],
+          ),
+        ),
+        bottomBar: const StatusBar(
+          children: [KeyHint('Enter', 'Press'), KeyHint('Ctrl+C', 'Quit')],
+        ),
+      );
+}
+</code></pre>
+<p>Save it as <code>bin/hello.dart</code> and run it:</p>
+<pre class="language-sh"><code class="language-sh">dart run bin/hello.dart
+</code></pre>
+<p>Sizes are in <strong>terminal cells</strong>: <code>SizedBox(width: 20)</code> is 20 columns, and
+<code>EdgeInsets.all(1)</code> is one cell of padding.</p>
+<h2 id="gallery">Gallery</h2>
+<table>
+  <tbody><tr>
+    <td width="50%"><img src="screenshots/editor.png" alt="A code editor with a menu bar, tabs, line numbers and Dart syntax colours"></td>
+    <td width="50%"><img src="screenshots/form.png" alt="A form with text fields, a dropdown, radio buttons, a switch and a checkbox"></td>
+  </tr>
+  <tr>
+    <td><b>Code editor:</b> <code>MenuBar</code>, <code>TabBar</code> and a
+    multi-line <code>TextField</code> with line numbers and a custom
+    controller for syntax colours.<br><code>dart run example/editor.dart</code></td>
+    <td><b>Forms:</b> <code>TextField</code>, <code>DropdownButton</code>,
+    <code>Radio</code>, <code>SwitchListTile</code> and
+    <code>CheckboxListTile</code>, building a live command line.<br><code>dart run example/form.dart</code></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/dialog.png" alt="A confirm dialog over the form"></td>
+    <td><img src="screenshots/counter.png" alt="The Flutter counter app in a terminal"></td>
+  </tr>
+  <tr>
+    <td><b>Dialogs:</b> <code>await showConfirm(...)</code> returns a
+    <code>bool</code>, just like <code>showDialog</code> in Flutter.</td>
+    <td><b>The counter app</b> from <code>flutter create</code>, in a
+    terminal.<br><code>dart run example/example.dart</code></td>
+  </tr>
+</tbody></table>
+<h2 id="whats-in-the-box">What's in the box</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App structure</strong></td>
+<td><code>TuiApp</code>, <code>Scaffold</code>, <code>AppBar</code>, <code>StatusBar</code>, <code>KeyHint</code>, <code>Navigator</code>, <code>PageRoute</code>, <code>DialogRoute</code>, <code>PopupRoute</code>, <code>Overlay</code>, <code>ScaffoldMessenger</code>, <code>SnackBar</code>, <code>Theme</code> (dark and light)</td>
+</tr>
+<tr>
+<td><strong>Layout</strong></td>
+<td><code>Row</code>, <code>Column</code>, <code>Flex</code>, <code>Expanded</code>, <code>Flexible</code>, <code>Spacer</code>, <code>Stack</code>, <code>Positioned</code>, <code>Padding</code>, <code>Align</code>, <code>Center</code>, <code>SizedBox</code>, <code>Container</code>, <code>ConstrainedBox</code>, <code>IntrinsicWidth</code>, <code>LayoutBuilder</code>, <code>SplitView</code></td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>TextField</code> (single and multi-line, line numbers, selection, undo/redo, completion pop-ups, smart indents), <code>ElevatedButton</code>, <code>TextButton</code>, <code>Checkbox</code>, <code>Switch</code>, <code>Radio</code>, <code>Slider</code>, <code>DropdownButton</code>, and the <code>…ListTile</code> versions</td>
+</tr>
+<tr>
+<td><strong>Lists &amp; scrolling</strong></td>
+<td><code>ListView</code>, <code>SingleChildScrollView</code>, <code>Scrollbar</code>, <code>SelectionList</code> (keyboard-driven, with a selected row)</td>
+</tr>
+<tr>
+<td><strong>Menus &amp; dialogs</strong></td>
+<td><code>MenuBar</code>, <code>SubmenuButton</code>, <code>MenuItemButton</code>, <code>CheckboxMenuButton</code>, <code>AlertDialog</code>, <code>showConfirm</code>, <code>showMessage</code>, <code>showTextInput</code>, <code>showChoices</code>, <code>showPicker</code> (searchable), <code>showTickPicker</code>, <code>showFilePicker</code></td>
+</tr>
+<tr>
+<td><strong>Feedback</strong></td>
+<td><code>LinearProgressIndicator</code> (to ⅛ of a cell), <code>CircularProgressIndicator</code>, <code>TabBar</code> / <code>TabBarView</code></td>
+</tr>
+<tr>
+<td><strong>Input plumbing</strong></td>
+<td><code>Focus</code>, <code>FocusScope</code>, <code>FocusNode</code>, <code>CallbackShortcuts</code>, <code>SingleActivator</code>, <code>CharacterActivator</code>, <code>GestureDetector</code>, <code>Listener</code>, <code>MnemonicText</code></td>
+</tr>
+<tr>
+<td><strong>Async &amp; state</strong></td>
+<td><code>FutureBuilder</code>, <code>StreamBuilder</code>, <code>ValueListenableBuilder</code>, <code>ListenableBuilder</code>, <code>AnimatedBuilder</code>, <code>ChangeNotifier</code>, <code>ValueNotifier</code></td>
+</tr>
+<tr>
+<td><strong>Painting</strong></td>
+<td><code>CustomPaint</code> / <code>CustomPainter</code>, <code>RichText</code> / <code>TextSpan</code>, <code>BoxDecoration</code> with titled borders (light, rounded, heavy, double, ASCII), true colour and the 256-colour palette</td>
+</tr>
+</tbody>
+</table>
+<h2 id="testing">Testing</h2>
+<p>Import <code>package:flutter_tui/testing.dart</code> and write tests the way you would
+for Flutter. Widgets render into an in-memory screen, so you can find
+widgets, send keys and clicks, and even assert on the exact text on screen.</p>
+<pre class="language-dart"><code class="language-dart">import 'package:flutter_tui/flutter_tui.dart';
+import 'package:flutter_tui/testing.dart';
+
+import '../example/example.dart';
+
+void main() {
+  testWidgets('the + button counts up', (tester) async {
+    await tester.pumpWidget(const CounterApp());
+    expect(find.text('0'), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter); // + has focus
+    expect(find.text('1'), findsOneWidget);
+    expect(tester.screenText, contains('You have pushed the button'));
+  });
+}
+</code></pre>
+<p><code>WidgetTester</code> also has <code>tap</code>, <code>drag</code>, <code>scroll</code>, <code>typeText</code>, <code>enterText</code>,
+<code>paste</code>, <code>resize</code> and <code>caret</code>, and <code>screenLines</code> for golden-style checks.</p>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Shows</th>
+<th>Run it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="example/example.dart"><code>example.dart</code></a></td>
+<td>The Flutter counter</td>
+<td><code>dart run example/example.dart</code></td>
+</tr>
+<tr>
+<td><a href="example/dashboard.dart"><code>dashboard.dart</code></a></td>
+<td>Split view, list, progress, slider, switches</td>
+<td><code>dart run example/dashboard.dart</code></td>
+</tr>
+<tr>
+<td><a href="example/form.dart"><code>form.dart</code></a></td>
+<td>Fields, dropdown, radios, shortcuts, a confirm dialog</td>
+<td><code>dart run example/form.dart</code></td>
+</tr>
+<tr>
+<td><a href="example/editor.dart"><code>editor.dart</code></a></td>
+<td>Menu bar, tabs, a code editor with syntax colours</td>
+<td><code>dart run example/editor.dart [file.dart]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-screenshots-are-made">How the screenshots are made</h2>
+<p>The screenshots come from <a href="tool/screenshots.dart"><code>tool/screenshots.dart</code></a>.
+It runs each example in memory, presses keys the way a test does, reads the
+finished frame, and has headless Edge or Chrome turn it into a PNG. When
+the UI changes, update them all with one command:</p>
+<pre class="language-sh"><code class="language-sh">dart run tool/screenshots.dart
+</code></pre>
+<h2 id="status">Status</h2>
+<p>flutter_tui is young (0.0.x), so expect the API to change between minor
+versions while it settles. Bug reports and pull requests are very welcome.</p>
+<h2 id="license">License</h2>
+<p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
 </section>
 
 
@@ -88,7 +302,7 @@ off-screen <a href="terminal/Screen-class.html">Screen</a> that only redraws cha
   </form>
 </header>
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
-    <li class="self-crumb">flutter_tui package</li>
+    <li><a href="https://pub.dev/packages/flutter_tui">flutter_tui package</a></li>
 </ol>
 
     <h5 class="hidden-xs"><span class="package-name">flutter_tui</span> <span class="package-kind">package</span></h5>
@@ -106,7 +320,7 @@ off-screen <a href="terminal/Screen-class.html">Screen</a> that only redraws cha
 <footer>
   <span class="no-break">
     flutter_tui
-      0.0.1
+      1.0.0
   </span>
   
 </footer>
