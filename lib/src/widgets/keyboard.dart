@@ -20,68 +20,193 @@ class LogicalKeyboardKey {
     return _byLabel[upper] ?? LogicalKeyboardKey._(character);
   }
 
+  /// The Enter key.
   static const LogicalKeyboardKey enter = LogicalKeyboardKey._('Enter');
+
+  /// The Tab key.
   static const LogicalKeyboardKey tab = LogicalKeyboardKey._('Tab');
+
+  /// The Esc key.
   static const LogicalKeyboardKey escape = LogicalKeyboardKey._('Esc');
+
+  /// The Backspace key.
   static const LogicalKeyboardKey backspace = LogicalKeyboardKey._('Backspace');
+
+  /// The Delete key.
   static const LogicalKeyboardKey delete = LogicalKeyboardKey._('Delete');
+
+  /// The Insert key.
   static const LogicalKeyboardKey insert = LogicalKeyboardKey._('Insert');
+
+  /// The space bar.
   static const LogicalKeyboardKey space = LogicalKeyboardKey._('Space');
+
+  /// The up arrow key.
   static const LogicalKeyboardKey arrowUp = LogicalKeyboardKey._('Up');
+
+  /// The down arrow key.
   static const LogicalKeyboardKey arrowDown = LogicalKeyboardKey._('Down');
+
+  /// The left arrow key.
   static const LogicalKeyboardKey arrowLeft = LogicalKeyboardKey._('Left');
+
+  /// The right arrow key.
   static const LogicalKeyboardKey arrowRight = LogicalKeyboardKey._('Right');
+
+  /// The Home key.
   static const LogicalKeyboardKey home = LogicalKeyboardKey._('Home');
+
+  /// The End key.
   static const LogicalKeyboardKey end = LogicalKeyboardKey._('End');
+
+  /// The Page Up key.
   static const LogicalKeyboardKey pageUp = LogicalKeyboardKey._('PgUp');
+
+  /// The Page Down key.
   static const LogicalKeyboardKey pageDown = LogicalKeyboardKey._('PgDn');
+
+  /// The F1 function key.
   static const LogicalKeyboardKey f1 = LogicalKeyboardKey._('F1');
+
+  /// The F2 function key.
   static const LogicalKeyboardKey f2 = LogicalKeyboardKey._('F2');
+
+  /// The F3 function key.
   static const LogicalKeyboardKey f3 = LogicalKeyboardKey._('F3');
+
+  /// The F4 function key.
   static const LogicalKeyboardKey f4 = LogicalKeyboardKey._('F4');
+
+  /// The F5 function key.
   static const LogicalKeyboardKey f5 = LogicalKeyboardKey._('F5');
+
+  /// The F6 function key.
   static const LogicalKeyboardKey f6 = LogicalKeyboardKey._('F6');
+
+  /// The F7 function key.
   static const LogicalKeyboardKey f7 = LogicalKeyboardKey._('F7');
+
+  /// The F8 function key.
   static const LogicalKeyboardKey f8 = LogicalKeyboardKey._('F8');
+
+  /// The F9 function key.
   static const LogicalKeyboardKey f9 = LogicalKeyboardKey._('F9');
+
+  /// The F10 function key.
   static const LogicalKeyboardKey f10 = LogicalKeyboardKey._('F10');
+
+  /// The F11 function key.
   static const LogicalKeyboardKey f11 = LogicalKeyboardKey._('F11');
+
+  /// The F12 function key.
   static const LogicalKeyboardKey f12 = LogicalKeyboardKey._('F12');
+
+  /// The A key.
   static const LogicalKeyboardKey keyA = LogicalKeyboardKey._('A');
+
+  /// The B key.
   static const LogicalKeyboardKey keyB = LogicalKeyboardKey._('B');
+
+  /// The C key.
   static const LogicalKeyboardKey keyC = LogicalKeyboardKey._('C');
+
+  /// The D key.
   static const LogicalKeyboardKey keyD = LogicalKeyboardKey._('D');
+
+  /// The E key.
   static const LogicalKeyboardKey keyE = LogicalKeyboardKey._('E');
+
+  /// The F key.
   static const LogicalKeyboardKey keyF = LogicalKeyboardKey._('F');
+
+  /// The G key.
   static const LogicalKeyboardKey keyG = LogicalKeyboardKey._('G');
+
+  /// The H key.
   static const LogicalKeyboardKey keyH = LogicalKeyboardKey._('H');
+
+  /// The I key.
   static const LogicalKeyboardKey keyI = LogicalKeyboardKey._('I');
+
+  /// The J key.
   static const LogicalKeyboardKey keyJ = LogicalKeyboardKey._('J');
+
+  /// The K key.
   static const LogicalKeyboardKey keyK = LogicalKeyboardKey._('K');
+
+  /// The L key.
   static const LogicalKeyboardKey keyL = LogicalKeyboardKey._('L');
+
+  /// The M key.
   static const LogicalKeyboardKey keyM = LogicalKeyboardKey._('M');
+
+  /// The N key.
   static const LogicalKeyboardKey keyN = LogicalKeyboardKey._('N');
+
+  /// The O key.
   static const LogicalKeyboardKey keyO = LogicalKeyboardKey._('O');
+
+  /// The P key.
   static const LogicalKeyboardKey keyP = LogicalKeyboardKey._('P');
+
+  /// The Q key.
   static const LogicalKeyboardKey keyQ = LogicalKeyboardKey._('Q');
+
+  /// The R key.
   static const LogicalKeyboardKey keyR = LogicalKeyboardKey._('R');
+
+  /// The S key.
   static const LogicalKeyboardKey keyS = LogicalKeyboardKey._('S');
+
+  /// The T key.
   static const LogicalKeyboardKey keyT = LogicalKeyboardKey._('T');
+
+  /// The U key.
   static const LogicalKeyboardKey keyU = LogicalKeyboardKey._('U');
+
+  /// The V key.
   static const LogicalKeyboardKey keyV = LogicalKeyboardKey._('V');
+
+  /// The W key.
   static const LogicalKeyboardKey keyW = LogicalKeyboardKey._('W');
+
+  /// The X key.
   static const LogicalKeyboardKey keyX = LogicalKeyboardKey._('X');
+
+  /// The Y key.
   static const LogicalKeyboardKey keyY = LogicalKeyboardKey._('Y');
+
+  /// The Z key.
   static const LogicalKeyboardKey keyZ = LogicalKeyboardKey._('Z');
+
+  /// The 0 key on the number row.
   static const LogicalKeyboardKey digit0 = LogicalKeyboardKey._('0');
+
+  /// The 1 key on the number row.
   static const LogicalKeyboardKey digit1 = LogicalKeyboardKey._('1');
+
+  /// The 2 key on the number row.
   static const LogicalKeyboardKey digit2 = LogicalKeyboardKey._('2');
+
+  /// The 3 key on the number row.
   static const LogicalKeyboardKey digit3 = LogicalKeyboardKey._('3');
+
+  /// The 4 key on the number row.
   static const LogicalKeyboardKey digit4 = LogicalKeyboardKey._('4');
+
+  /// The 5 key on the number row.
   static const LogicalKeyboardKey digit5 = LogicalKeyboardKey._('5');
+
+  /// The 6 key on the number row.
   static const LogicalKeyboardKey digit6 = LogicalKeyboardKey._('6');
+
+  /// The 7 key on the number row.
   static const LogicalKeyboardKey digit7 = LogicalKeyboardKey._('7');
+
+  /// The 8 key on the number row.
   static const LogicalKeyboardKey digit8 = LogicalKeyboardKey._('8');
+
+  /// The 9 key on the number row.
   static const LogicalKeyboardKey digit9 = LogicalKeyboardKey._('9');
 
   static final Map<String, LogicalKeyboardKey> _byLabel = {

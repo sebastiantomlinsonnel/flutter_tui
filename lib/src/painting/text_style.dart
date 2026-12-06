@@ -14,14 +14,31 @@ class FontWeight {
 
   const FontWeight._(this.value);
 
+  /// Weight 100: thin; drawn dim.
   static const FontWeight w100 = FontWeight._(100);
+
+  /// Weight 200: extra-light; drawn dim.
   static const FontWeight w200 = FontWeight._(200);
+
+  /// Weight 300: light; drawn dim.
   static const FontWeight w300 = FontWeight._(300);
+
+  /// Weight 400: normal.
   static const FontWeight w400 = FontWeight._(400);
+
+  /// Weight 500: medium; drawn normal.
   static const FontWeight w500 = FontWeight._(500);
+
+  /// Weight 600: semi-bold; drawn bold.
   static const FontWeight w600 = FontWeight._(600);
+
+  /// Weight 700: bold.
   static const FontWeight w700 = FontWeight._(700);
+
+  /// Weight 800: extra-bold; drawn bold.
   static const FontWeight w800 = FontWeight._(800);
+
+  /// Weight 900: black; drawn bold.
   static const FontWeight w900 = FontWeight._(900);
 
   /// Dim text.

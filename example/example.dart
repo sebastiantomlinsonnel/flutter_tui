@@ -40,7 +40,10 @@ class _CounterPageState extends State<CounterPage> {
             const Text('You have pushed the button this many times:'),
             Text(
               '$_count',
-              style: TextStyle(color: theme.heading, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: theme.heading,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             Row(
               mainAxisSize: MainAxisSize.min,
