@@ -1,6 +1,6 @@
 name: flutter_tui
 description: Pure dart Flutter implementation for building complex TUI applications in a familiar way
-version: 1.0.0
+version: 1.0.1
 homepage: https://pub.dev/packages/flutter_tui
 repository: https://github.com/sebastiantomlinsonnel/flutter_tui
 topics:
