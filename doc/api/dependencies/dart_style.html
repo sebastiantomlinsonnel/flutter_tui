@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dart_style – flutter_tui</title>
+<meta name="description" content="Opinionated, automatic Dart source code formatter. Provides an API and a CLI tool.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams>
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html" class="current">Dependencies</a></li></ul><div id="nav"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> / <a href="../dependencies.html">Dependencies</a></div><h1>dart_style <span class="badge kind">Transitive</span></h1><p class="lead">Opinionated, automatic Dart source code formatter. Provides an API and a CLI tool.</p><h2 id="about">About</h2><table class="props"><tbody><tr><th>Version</th><td>3.1.14</td></tr><tr><th>Source</th><td><a href="https://pub.dev/packages/dart_style" target="_blank" rel="noopener">pub.dev</a></td></tr><tr><th>API docs</th><td><a href="https://pub.dev/documentation/dart_style/3.1.14/" target="_blank" rel="noopener">https://pub.dev/documentation/dart_style/3.1.14/</a></td></tr><tr><th>Repository</th><td><a href="https://github.com/dart-lang/dart_style" target="_blank" rel="noopener">https://github.com/dart-lang/dart_style</a></td></tr><tr><th>License</th><td>BSD-3-Clause</td></tr><tr><th>Dart SDK</th><td><code>^3.11.0</code></td></tr><tr><th>Why it's here</th><td>flutter_tui → <a href="../dependencies/build_runner.html">build_runner</a> → <a href="../dependencies/dart_style.html">dart_style</a></td></tr></tbody></table><h2 id="graph">Graph</h2><p class="muted">What needs dart_style, and what it needs.</p><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph LR
+  P0[&quot;dart_style&quot;]
+  P1[&quot;analyzer_plugin&quot;]
+  P2[&quot;build_runner&quot;]
+  P3[&quot;analyzer&quot;]
+  P4[&quot;args&quot;]
+  P5[&quot;collection&quot;]
+  P6[&quot;package_config&quot;]
+  P7[&quot;path&quot;]
+  P8[&quot;pub_semver&quot;]
+  P9[&quot;source_span&quot;]
+  P10[&quot;yaml&quot;]
+  P1 --&gt; P0
+  P2 --&gt; P0
+  P0 --&gt; P3
+  P0 --&gt; P4
+  P0 --&gt; P5
+  P0 --&gt; P6
+  P0 --&gt; P7
+  P0 --&gt; P8
+  P0 --&gt; P9
+  P0 --&gt; P10
+  click P1 &quot;../dependencies/analyzer_plugin.html&quot;
+  click P2 &quot;../dependencies/build_runner.html&quot;
+  click P3 &quot;../dependencies/analyzer.html&quot;
+  click P4 &quot;../dependencies/args.html&quot;
+  click P5 &quot;../dependencies/collection.html&quot;
+  click P6 &quot;../dependencies/package_config.html&quot;
+  click P7 &quot;../dependencies/path.html&quot;
+  click P8 &quot;../dependencies/pub_semver.html&quot;
+  click P9 &quot;../dependencies/source_span.html&quot;
+  click P10 &quot;../dependencies/yaml.html&quot;
+  style P0 stroke-width:3px
+</code></pre></div><h2 id="needs">Depends on</h2><ul class="list"><li><a href="../dependencies/analyzer.html">analyzer</a> <code>&gt;=13.1.0 &lt;15.0.0</code></li><li><a href="../dependencies/args.html">args</a> <code>^2.5.0</code></li><li><a href="../dependencies/collection.html">collection</a> <code>^1.19.0</code></li><li><a href="../dependencies/package_config.html">package_config</a> <code>&gt;=2.1.0 &lt;4.0.0</code></li><li><a href="../dependencies/path.html">path</a> <code>^1.9.0</code></li><li><a href="../dependencies/pub_semver.html">pub_semver</a> <code>^2.1.4</code></li><li><a href="../dependencies/source_span.html">source_span</a> <code>^1.8.0</code></li><li><a href="../dependencies/yaml.html">yaml</a> <code>^3.1.2</code></li></ul><h2 id="needed-by">Needed by</h2><ul class="list"><li><a href="../dependencies/analyzer_plugin.html">analyzer_plugin</a> <code>^3.0.0</code></li><li><a href="../dependencies/build_runner.html">build_runner</a> <code>&gt;=3.1.0 &lt;4.0.0</code></li></ul>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#about">About</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#graph">Graph</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#needs">Depends on (8)</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#needed-by">Needed by (2)</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

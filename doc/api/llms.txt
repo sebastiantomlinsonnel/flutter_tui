@@ -1,0 +1,17 @@
+# flutter_tui
+
+> Pure dart Flutter implementation for building complex TUI applications in a familiar way
+
+Generated API reference. `llms-full.txt` has every declaration, its signature and its docs in one file.
+
+## Libraries
+
+- [flutter_tui](flutter_tui/index.html): Build terminal apps the way you build Flutter apps.
+- [terminal](terminal/index.html): The low-level terminal layer: raw keys, mouse and paste input, an off-screen Screen that only redraws changed rows, text measuring, and a Document with undo.
+- [testing](testing/index.html): Testing tui apps without a terminal, like fluttertest.
+
+## Optional
+
+- [Changelog](changelog.html)
+- [Examples](examples.html)
+- [Everything in one file](llms-full.txt)

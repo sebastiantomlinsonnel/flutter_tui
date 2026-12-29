@@ -6,6 +6,12 @@ import 'package:flutter_tui/src/painting/decoration.dart';
 import 'package:flutter_tui/src/painting/text_style.dart';
 import 'package:flutter_tui/src/widgets/framework.dart';
 
+/// Extensions to make working with the theme easier
+extension GetTheme on BuildContext {
+  /// Returns the Theme of the current context
+  ThemeData get theme => Theme.of(this);
+}
+
 /// The colours and styles every built-in widget uses. The defaults match
 /// the look of `run`'s existing full-screen apps.
 class ThemeData {

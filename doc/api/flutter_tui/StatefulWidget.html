@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatefulWidget class – flutter_tui</title>
+<meta name="description" content="A widget with a State that lasts between rebuilds.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams data-library="flutter_tui">
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html">Dependencies</a></li></ul><div id="nav" data-current="flutter_tui"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> › <a href="index.html">flutter_tui</a></div><div class="title-row"><h1>StatefulWidget</h1><span class="badge kind">widget</span><span class="badge kind">abstract</span></div><div class="decl"><span class="k">abstract</span> <span class="k">class</span> <span class="name">StatefulWidget</span>
+    <span class="k">extends</span> <a class="t" href="../flutter_tui/Widget.html">Widget</a></div><div class="doc"><p>A widget with a <a href="../flutter_tui/State.html"><code>State</code></a> that lasts between rebuilds.</p>
+</div><div class="meta"><span>Library: <a href="index.html">flutter_tui</a></span><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L59" target="_blank" rel="noopener">View source</a></div><h2 id="usage">Usage</h2><div class="code-block" data-lang="dart"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="t">StatefulWidget</span>()</code></pre></div><h2 id="hierarchy">Hierarchy</h2><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph BT
+  nStatefulWidget[&quot;StatefulWidget&quot;]
+  nWidget[&quot;Widget&quot;]
+  nStatefulWidget --&gt; nWidget
+  nCircularProgressIndicator[&quot;CircularProgressIndicator&quot;]
+  nCircularProgressIndicator --&gt; nStatefulWidget
+  click nCircularProgressIndicator &quot;../flutter_tui/CircularProgressIndicator.html&quot;
+  nDefaultTabController[&quot;DefaultTabController&quot;]
+  nDefaultTabController --&gt; nStatefulWidget
+  click nDefaultTabController &quot;../flutter_tui/DefaultTabController.html&quot;
+  nFocus[&quot;Focus&quot;]
+  nFocus --&gt; nStatefulWidget
+  click nFocus &quot;../flutter_tui/Focus.html&quot;
+  nFutureBuilder[&quot;FutureBuilder&quot;]
+  nFutureBuilder --&gt; nStatefulWidget
+  click nFutureBuilder &quot;../flutter_tui/FutureBuilder.html&quot;
+  nGestureDetector[&quot;GestureDetector&quot;]
+  nGestureDetector --&gt; nStatefulWidget
+  click nGestureDetector &quot;../flutter_tui/GestureDetector.html&quot;
+  nLinearProgressIndicator[&quot;LinearProgressIndicator&quot;]
+  nLinearProgressIndicator --&gt; nStatefulWidget
+  click nLinearProgressIndicator &quot;../flutter_tui/LinearProgressIndicator.html&quot;
+  nListenableBuilder[&quot;ListenableBuilder&quot;]
+  nListenableBuilder --&gt; nStatefulWidget
+  click nListenableBuilder &quot;../flutter_tui/ListenableBuilder.html&quot;
+  nMenuBar[&quot;MenuBar&quot;]
+  nMenuBar --&gt; nStatefulWidget
+  click nMenuBar &quot;../flutter_tui/MenuBar.html&quot;
+  nNavigator[&quot;Navigator&quot;]
+  nNavigator --&gt; nStatefulWidget
+  click nNavigator &quot;../flutter_tui/Navigator.html&quot;
+  nOverlay[&quot;Overlay&quot;]
+  nOverlay --&gt; nStatefulWidget
+  click nOverlay &quot;../flutter_tui/Overlay.html&quot;
+  nPressable[&quot;Pressable&quot;]
+  nPressable --&gt; nStatefulWidget
+  click nPressable &quot;../flutter_tui/Pressable.html&quot;
+  nScaffoldMessenger[&quot;ScaffoldMessenger&quot;]
+  nScaffoldMessenger --&gt; nStatefulWidget
+  click nScaffoldMessenger &quot;../flutter_tui/ScaffoldMessenger.html&quot;
+  style nStatefulWidget stroke-width:3px
+</code></pre></div><p><code><span class="t">Object</span></code> › <code><a class="t" href="../flutter_tui/Widget.html">Widget</a></code> › <code><strong>StatefulWidget</strong></code></p><h3>Subtypes</h3><div class="cards"><a class="card" href="../flutter_tui/CircularProgressIndicator.html"><span class="card-name">CircularProgressIndicator</span><div class="card-doc">A spinning character, for &quot;working on it&quot;.</div></a><a class="card" href="../flutter_tui/DefaultTabController.html"><span class="card-name">DefaultTabController</span><div class="card-doc">Makes a TabController for the TabBar and TabBarView below it.</div></a><a class="card" href="../flutter_tui/Focus.html"><span class="card-name">Focus</span><div class="card-doc">Gives child a FocusNode, so it (or something inside it) can take keyboard focus and react to keys.</div></a><a class="card" href="../flutter_tui/FutureBuilder.html"><span class="card-name">FutureBuilder</span><div class="card-doc">Builds from the latest state of a Future.</div></a><a class="card" href="../flutter_tui/GestureDetector.html"><span class="card-name">GestureDetector</span><div class="card-doc">Reacts to clicks and drags on its child.</div></a><a class="card" href="../flutter_tui/LinearProgressIndicator.html"><span class="card-name">LinearProgressIndicator</span><div class="card-doc">A bar filled to value (0 to 1), or a moving block when value is null (still working, amount unknown).</div></a><a class="card" href="../flutter_tui/ListenableBuilder.html"><span class="card-name">ListenableBuilder</span><div class="card-doc">Rebuilds whenever listenable changes.</div></a><a class="card" href="../flutter_tui/MenuBar.html"><span class="card-name">MenuBar</span><div class="card-doc">A row of menus, usually at the top of a page.</div></a><a class="card" href="../flutter_tui/Navigator.html"><span class="card-name">Navigator</span><div class="card-doc">A stack of routes (pages, dialogs, popups); the top one gets the keys.</div></a><a class="card" href="../flutter_tui/Overlay.html"><span class="card-name">Overlay</span><div class="card-doc">A layer on top of child for OverlayEntrys.</div></a><a class="card" href="../flutter_tui/Pressable.html"><span class="card-name">Pressable</span><div class="card-doc">Something that can be focused with Tab and pressed with Enter, Space or a click.</div></a><a class="card" href="../flutter_tui/ScaffoldMessenger.html"><span class="card-name">ScaffoldMessenger</span><div class="card-doc">Shows SnackBars in the Scaffolds below it.</div></a><a class="card" href="../flutter_tui/SelectionList.html"><span class="card-name">SelectionList</span><div class="card-doc">A list of one-row items with one picked row, moved with ↑/↓, PgUp/PgDn, Home/End, the wheel or a click.</div></a><a class="card" href="../flutter_tui/SingleChildScrollView.html"><span class="card-name">SingleChildScrollView</span><div class="card-doc">Makes one child scrollable.</div></a><a class="card" href="../flutter_tui/Slider.html"><span class="card-name">Slider</span><div class="card-doc">Picks a value between min and max: ←/→ step, PgUp/PgDn take big steps, Home/End go to the ends, and a click or drag sets it.</div></a><a class="card" href="../flutter_tui/SplitView.html"><span class="card-name">SplitView</span><div class="card-doc">Shows first and second next to each other along axis, split at fraction of the room (the share first gets).</div></a><a class="card" href="../flutter_tui/StatefulBuilder.html"><span class="card-name">StatefulBuilder</span><div class="card-doc">A builder with its own setState, for a little state without a class.</div></a><a class="card" href="../flutter_tui/StreamBuilder.html"><span class="card-name">StreamBuilder</span><div class="card-doc">Builds from the latest value of a Stream.</div></a><a class="card" href="../flutter_tui/TextField.html"><span class="card-name">TextField</span><div class="card-doc">A text box.</div></a></div><h2 id="constructors">Constructors</h2><section class="member" id="new"><div class="sig"><code><span class="k">const</span> <span class="name">StatefulWidget</span>({<a class="t" href="../flutter_tui/Key.html">Key</a>? <span class="pn">key</span>})</code><a class="anchor" href="#new" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Lets subclasses be <code>const</code>.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L61" target="_blank" rel="noopener">View source</a></div></section><h2 id="methods">Methods</h2><section class="member" id="createElement"><div class="sig"><code><a class="t" href="../flutter_tui/StatefulElement.html">StatefulElement</a> <span class="name">createElement</span>()</code><a class="anchor" href="#createElement" aria-label="Link to this">#</a></div><div class="badges"><span class="badge">override</span><span class="badge">inherited docs</span></div><div class="doc"><p>Makes the element that holds this widget's place in the tree.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L64" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="createState"><div class="sig"><code><a class="t" href="../flutter_tui/State.html">State</a>&lt;<a class="t" href="../flutter_tui/StatefulWidget.html">StatefulWidget</a>&gt; <span class="name">createState</span>()</code><a class="anchor" href="#createState" aria-label="Link to this">#</a></div><div class="badges"><span class="badge">abstract</span></div><div class="doc"><p>Makes the state object.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L67" target="_blank" rel="noopener">View source</a></div></section><details class="inherited" id="inherited"><summary>2 inherited members</summary><div class="from">From <code><a class="t" href="../flutter_tui/Widget.html">Widget</a></code>: <a href="../flutter_tui/Widget.html#key"><code>key</code></a> <a href="../flutter_tui/Widget.html#toString"><code>toString</code></a></div></details><h2 id="used-in">Used in</h2><ul class="list"><li><a href="../flutter_tui/StatefulElement.html#state"><code>StatefulElement.state</code></a> <span class="muted">holds one</span></li><li><a href="../flutter_tui/StatefulElement.html#update"><code>StatefulElement.update</code></a> <span class="muted">takes one</span></li></ul>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#usage">Usage</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#hierarchy">Hierarchy</a></div></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Constructors"></button><a href="#constructors">Constructors</a><span class="count">1</span></div><ul class="toc-items"><li><a href="#new">StatefulWidget</a></li></ul></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Methods"></button><a href="#methods">Methods</a><span class="count">2</span></div><ul class="toc-items"><li><a href="#createElement">createElement</a></li><li><a href="#createState">createState</a></li></ul></li><li class="toc-sec"><div class="toc-row"><a href="#inherited">Inherited</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#used-in">Used in</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

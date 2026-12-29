@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples – flutter_tui</title>
+<meta name="description" content="">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="" data-diagrams>
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="index.html">Overview</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="examples.html" class="current">Examples</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="graph.html">Library graph</a></li><li><a href="dependencies.html">Dependencies</a></li></ul><div id="nav"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="index.html">flutter_tui</a></div><h1 class="plain">Examples</h1><h2 id="example-0"><code>example/example.dart</code></h2><div class="code-block" data-lang="dart" data-run="project" data-snippet="-5c2f92bf882" data-src="import &#39;package:flutter_tui/flutter_tui.dart&#39;;
+
+// The Flutter counter app, in the terminal.
+//
+//   dart run example/example.dart
+//
+// Tab moves between buttons, Enter/Space or a click presses them,
+// Ctrl+C quits.
+
+Future&lt;void&gt; main() =&gt; runApp(const CounterApp());
+
+class CounterApp extends StatelessWidget {
+  const CounterApp({super.key});
+
+  @override
+  Widget build(BuildContext context) =&gt;
+      const TuiApp(title: &#39;Counter&#39;, home: CounterPage());
+}
+
+class CounterPage extends StatefulWidget {
+  const CounterPage({super.key});
+
+  @override
+  State&lt;CounterPage&gt; createState() =&gt; _CounterPageState();
+}
+
+class _CounterPageState extends State&lt;CounterPage&gt; {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: const AppBar(title: Text(&#39;Counter&#39;)),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 1,
+          children: [
+            const Text(&#39;You have pushed the button this many times:&#39;),
+            Text(
+              &#39;$_count&#39;,
+              style: TextStyle(
+                color: theme.heading,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 2,
+              children: [
+                ElevatedButton(
+                  onPressed: () =&gt; setState(() =&gt; _count--),
+                  child: const Text(&#39;-&#39;),
+                ),
+                ElevatedButton(
+                  autofocus: true,
+                  onPressed: () =&gt; setState(() =&gt; _count++),
+                  child: const Text(&#39;+&#39;),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      bottomBar: StatusBar(
+        children: const [KeyHint(&#39;Tab&#39;, &#39;Next&#39;), KeyHint(&#39;Enter&#39;, &#39;Press&#39;)],
+        trailing: [
+          TextButton(onPressed: SystemNavigator.pop, child: const Text(&#39;Quit&#39;)),
+        ],
+      ),
+    );
+  }
+}
+"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="c">// The Flutter counter app, in the terminal.</span>
+<span class="c">//</span>
+<span class="c">//   dart run example/example.dart</span>
+<span class="c">//</span>
+<span class="c">// Tab moves between buttons, Enter/Space or a click presses them,</span>
+<span class="c">// Ctrl+C quits.</span>
+<span class="k">import</span> <span class="s">&#39;package:flutter_tui/flutter_tui.dart&#39;</span>;
+
+<span class="t">Future</span>&lt;<span class="k">void</span>&gt; main() =&gt; runApp(<span class="k">const</span> <span class="t">CounterApp</span>());
+
+<span class="k">class</span> <span class="t">CounterApp</span> <span class="k">extends</span> <span class="t">StatelessWidget</span> {
+  <span class="k">const</span> <span class="t">CounterApp</span>({<span class="k">super</span>.key});
+
+  <span class="a">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) =&gt;
+      <span class="k">const</span> <span class="t">TuiApp</span>(title: <span class="s">&#39;Counter&#39;</span>, home: <span class="t">CounterPage</span>());
+}
+
+<span class="k">class</span> <span class="t">CounterPage</span> <span class="k">extends</span> <span class="t">StatefulWidget</span> {
+  <span class="k">const</span> <span class="t">CounterPage</span>({<span class="k">super</span>.key});
+
+  <span class="a">@override</span>
+  <span class="t">State</span>&lt;<span class="t">CounterPage</span>&gt; createState() =&gt; <span class="t">_CounterPageState</span>();
+}
+
+<span class="k">class</span> <span class="t">_CounterPageState</span> <span class="k">extends</span> <span class="t">State</span>&lt;<span class="t">CounterPage</span>&gt; {
+  <span class="t">int</span> _count = <span class="n">0</span>;
+
+  <span class="a">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">final</span> theme = <span class="t">Theme</span>.<span class="k">of</span>(context);
+
+    <span class="k">return</span> <span class="t">Scaffold</span>(
+      appBar: <span class="k">const</span> <span class="t">AppBar</span>(title: <span class="t">Text</span>(<span class="s">&#39;Counter&#39;</span>)),
+      body: <span class="t">Center</span>(
+        child: <span class="t">Column</span>(
+          mainAxisSize: <span class="t">MainAxisSize</span>.min,
+          spacing: <span class="n">1</span>,
+          children: [
+            <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;You have pushed the button this many times:&#39;</span>),
+            <span class="t">Text</span>(
+              <span class="s">&#39;$_count&#39;</span>,
+              style: <span class="t">TextStyle</span>(
+                color: theme.heading,
+                fontWeight: <span class="t">FontWeight</span>.bold,
+              ),
+            ),
+            <span class="t">Row</span>(
+              mainAxisSize: <span class="t">MainAxisSize</span>.min,
+              spacing: <span class="n">2</span>,
+              children: [
+                <span class="t">ElevatedButton</span>(
+                  onPressed: () =&gt; setState(() =&gt; _count--),
+                  child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;-&#39;</span>),
+                ),
+                <span class="t">ElevatedButton</span>(
+                  autofocus: <span class="k">true</span>,
+                  onPressed: () =&gt; setState(() =&gt; _count++),
+                  child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;+&#39;</span>),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      bottomBar: <span class="t">StatusBar</span>(
+        children: <span class="k">const</span> [<span class="t">KeyHint</span>(<span class="s">&#39;Tab&#39;</span>, <span class="s">&#39;Next&#39;</span>), <span class="t">KeyHint</span>(<span class="s">&#39;Enter&#39;</span>, <span class="s">&#39;Press&#39;</span>)],
+        trailing: [
+          <span class="t">TextButton</span>(onPressed: <span class="t">SystemNavigator</span>.pop, child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Quit&#39;</span>)),
+        ],
+      ),
+    );
+  }
+}
+</code></pre></div><h2 id="example-1"><code>example/dashboard.dart</code></h2><div class="code-block" data-lang="dart" data-run="project" data-snippet="-4ff336dbc2f" data-src="import &#39;package:flutter_tui/flutter_tui.dart&#39;;
+
+// A deploy dashboard: a resizable split view, a keyboard-driven list,
+// progress bars, switches, a slider and tabs.
+//
+//   dart run example/dashboard.dart
+//
+// ↑/↓ picks a service, Tab moves between controls, drag the divider to
+// resize, Ctrl+C quits.
+
+Future&lt;void&gt; main() =&gt;
+    runApp(const TuiApp(title: &#39;Deploy&#39;, home: DashboardPage()));
+
+enum Health { healthy, deploying, queued, degraded }
+
+class Service {
+  final String name;
+  final String region;
+  final String version;
+  final double progress;
+  final Health health;
+
+  const Service(
+    this.name,
+    this.region,
+    this.version,
+    this.progress,
+    this.health,
+  );
+}
+
+const List&lt;Service&gt; services = [
+  Service(&#39;api-gateway&#39;, &#39;eu-west-1&#39;, &#39;v2.14.0&#39;, 1, Health.healthy),
+  Service(&#39;auth&#39;, &#39;eu-west-1&#39;, &#39;v1.9.3&#39;, 1, Health.healthy),
+  Service(&#39;billing&#39;, &#39;us-east-1&#39;, &#39;v3.2.0&#39;, 0.64, Health.deploying),
+  Service(&#39;search&#39;, &#39;us-east-1&#39;, &#39;v0.8.1&#39;, 0.21, Health.deploying),
+  Service(&#39;notifications&#39;, &#39;ap-south-1&#39;, &#39;v1.0.0&#39;, 0, Health.queued),
+  Service(&#39;media-worker&#39;, &#39;ap-south-1&#39;, &#39;v4.1.2&#39;, 1, Health.degraded),
+  Service(&#39;analytics&#39;, &#39;eu-central-1&#39;, &#39;v2.0.7&#39;, 1, Health.healthy),
+];
+
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
+
+  @override
+  State&lt;DashboardPage&gt; createState() =&gt; _DashboardPageState();
+}
+
+class _DashboardPageState extends State&lt;DashboardPage&gt; {
+  int _picked = 2;
+  double _split = 0.36;
+  double _replicas = 6;
+  bool _autoScale = true;
+  bool _canary = false;
+
+  Color _healthColor(Health health) =&gt; switch (health) {
+    Health.healthy =&gt; Colors.green,
+    Health.deploying =&gt; Colors.cyan,
+    Health.queued =&gt; Colors.grey,
+    Health.degraded =&gt; Colors.amber,
+  };
+
+  Widget _list(ThemeData theme) =&gt; DecoratedBox(
+    decoration: BoxDecoration(
+      border: theme.defaultBorder,
+      title: &#39; Services &#39;,
+      titleStyle: TextStyle(color: theme.heading),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(1),
+      child: SelectionList(
+        autofocus: true,
+        itemCount: services.length,
+        selected: _picked,
+        onSelect: (i) =&gt; setState(() =&gt; _picked = i),
+        itemBuilder: (context, i, selected, focused) {
+          final service = services[i];
+          final back = selected
+              ? (focused ? theme.primary : theme.selectionInactive)
+              : null;
+
+          return Container(
+            color: back,
+            child: Row(
+              children: [
+                Text(
+                  &#39; ● &#39;,
+                  style: TextStyle(
+                    color: _healthColor(service.health),
+                    backgroundColor: back,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    service.name,
+                    style: TextStyle(backgroundColor: back),
+                  ),
+                ),
+                Text(
+                  &#39;${service.version} &#39;,
+                  style: TextStyle(
+                    color: selected ? null : theme.muted,
+                    backgroundColor: back,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+
+  Widget _details(ThemeData theme) {
+    final service = services[_picked];
+    final percent = (service.progress * 100).round();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 1,
+        children: [
+          Row(
+            spacing: 2,
+            children: [
+              Text(
+                service.name,
+                style: TextStyle(
+                  color: theme.heading,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                service.health.name,
+                style: TextStyle(color: _healthColor(service.health)),
+              ),
+              const Spacer(),
+              Text(service.region, style: TextStyle(color: theme.muted)),
+            ],
+          ),
+          Row(
+            spacing: 2,
+            children: [
+              const SizedBox(width: 9, child: Text(&#39;Rollout&#39;)),
+              Expanded(
+                child: LinearProgressIndicator(value: service.progress),
+              ),
+              SizedBox(width: 4, child: Text(&#39;$percent%&#39;)),
+            ],
+          ),
+          Row(
+            spacing: 2,
+            children: [
+              const SizedBox(width: 9, child: Text(&#39;Replicas&#39;)),
+              Expanded(
+                child: Slider(
+                  value: _replicas,
+                  min: 1,
+                  max: 12,
+                  divisions: 11,
+                  onChanged: (v) =&gt; setState(() =&gt; _replicas = v),
+                ),
+              ),
+              SizedBox(width: 4, child: Text(&#39;${_replicas.round()}&#39;)),
+            ],
+          ),
+          SwitchListTile(
+            title: const Text(&#39;Auto-scale&#39;),
+            subtitle: const Text(&#39;Add replicas under load&#39;),
+            value: _autoScale,
+            onChanged: (v) =&gt; setState(() =&gt; _autoScale = v),
+          ),
+          CheckboxListTile(
+            title: const Text(&#39;Canary release (5% of traffic)&#39;),
+            value: _canary,
+            onChanged: (v) =&gt; setState(() =&gt; _canary = v),
+          ),
+          const Divider(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            spacing: 1,
+            children: [
+              TextButton(onPressed: () {}, child: const Text(&#39;Roll back&#39;)),
+              ElevatedButton(onPressed: () {}, child: const Text(&#39;Deploy&#39;)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: const AppBar(title: Text(&#39;Deploy dashboard&#39;)),
+      body: SplitView(
+        axis: Axis.horizontal,
+        fraction: _split,
+        minFirst: 24,
+        minSecond: 40,
+        onChanged: (f) =&gt; setState(() =&gt; _split = f),
+        first: _list(theme),
+        second: _details(theme),
+      ),
+      bottomBar: const StatusBar(
+        children: [
+          KeyHint(&#39;↑↓&#39;, &#39;Service&#39;),
+          KeyHint(&#39;Tab&#39;, &#39;Next&#39;),
+          KeyHint(&#39;Space&#39;, &#39;Toggle&#39;),
+          KeyHint(&#39;Ctrl+C&#39;, &#39;Quit&#39;),
+        ],
+        trailing: [Text(&#39;7 services · 2 deploying&#39;)],
+      ),
+    );
+  }
+}
+"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="c">// A deploy dashboard: a resizable split view, a keyboard-driven list,</span>
+<span class="c">// progress bars, switches, a slider and tabs.</span>
+<span class="c">//</span>
+<span class="c">//   dart run example/dashboard.dart</span>
+<span class="c">//</span>
+<span class="c">// ↑/↓ picks a service, Tab moves between controls, drag the divider to</span>
+<span class="c">// resize, Ctrl+C quits.</span>
+<span class="k">import</span> <span class="s">&#39;package:flutter_tui/flutter_tui.dart&#39;</span>;
+
+<span class="t">Future</span>&lt;<span class="k">void</span>&gt; main() =&gt;
+    runApp(<span class="k">const</span> <span class="t">TuiApp</span>(title: <span class="s">&#39;Deploy&#39;</span>, home: <span class="t">DashboardPage</span>()));
+
+<span class="k">enum</span> <span class="t">Health</span> { healthy, deploying, queued, degraded }
+
+<span class="k">class</span> <span class="t">Service</span> {
+  <span class="k">final</span> <span class="t">String</span> name;
+  <span class="k">final</span> <span class="t">String</span> region;
+  <span class="k">final</span> <span class="t">String</span> version;
+  <span class="k">final</span> <span class="t">double</span> progress;
+  <span class="k">final</span> <span class="t">Health</span> health;
+
+  <span class="k">const</span> <span class="t">Service</span>(
+    <span class="k">this</span>.name,
+    <span class="k">this</span>.region,
+    <span class="k">this</span>.version,
+    <span class="k">this</span>.progress,
+    <span class="k">this</span>.health,
+  );
+}
+
+<span class="k">const</span> <span class="t">List</span>&lt;<span class="t">Service</span>&gt; services = [
+  <span class="t">Service</span>(<span class="s">&#39;api-gateway&#39;</span>, <span class="s">&#39;eu-west-1&#39;</span>, <span class="s">&#39;v2.14.0&#39;</span>, <span class="n">1</span>, <span class="t">Health</span>.healthy),
+  <span class="t">Service</span>(<span class="s">&#39;auth&#39;</span>, <span class="s">&#39;eu-west-1&#39;</span>, <span class="s">&#39;v1.9.3&#39;</span>, <span class="n">1</span>, <span class="t">Health</span>.healthy),
+  <span class="t">Service</span>(<span class="s">&#39;billing&#39;</span>, <span class="s">&#39;us-east-1&#39;</span>, <span class="s">&#39;v3.2.0&#39;</span>, <span class="n">0.64</span>, <span class="t">Health</span>.deploying),
+  <span class="t">Service</span>(<span class="s">&#39;search&#39;</span>, <span class="s">&#39;us-east-1&#39;</span>, <span class="s">&#39;v0.8.1&#39;</span>, <span class="n">0.21</span>, <span class="t">Health</span>.deploying),
+  <span class="t">Service</span>(<span class="s">&#39;notifications&#39;</span>, <span class="s">&#39;ap-south-1&#39;</span>, <span class="s">&#39;v1.0.0&#39;</span>, <span class="n">0</span>, <span class="t">Health</span>.queued),
+  <span class="t">Service</span>(<span class="s">&#39;media-worker&#39;</span>, <span class="s">&#39;ap-south-1&#39;</span>, <span class="s">&#39;v4.1.2&#39;</span>, <span class="n">1</span>, <span class="t">Health</span>.degraded),
+  <span class="t">Service</span>(<span class="s">&#39;analytics&#39;</span>, <span class="s">&#39;eu-central-1&#39;</span>, <span class="s">&#39;v2.0.7&#39;</span>, <span class="n">1</span>, <span class="t">Health</span>.healthy),
+];
+
+<span class="k">class</span> <span class="t">DashboardPage</span> <span class="k">extends</span> <span class="t">StatefulWidget</span> {
+  <span class="k">const</span> <span class="t">DashboardPage</span>({<span class="k">super</span>.key});
+
+  <span class="a">@override</span>
+  <span class="t">State</span>&lt;<span class="t">DashboardPage</span>&gt; createState() =&gt; <span class="t">_DashboardPageState</span>();
+}
+
+<span class="k">class</span> <span class="t">_DashboardPageState</span> <span class="k">extends</span> <span class="t">State</span>&lt;<span class="t">DashboardPage</span>&gt; {
+  <span class="t">int</span> _picked = <span class="n">2</span>;
+  <span class="t">double</span> _split = <span class="n">0.36</span>;
+  <span class="t">double</span> _replicas = <span class="n">6</span>;
+  <span class="t">bool</span> _autoScale = <span class="k">true</span>;
+  <span class="t">bool</span> _canary = <span class="k">false</span>;
+
+  <span class="t">Color</span> _healthColor(<span class="t">Health</span> health) =&gt; <span class="k">switch</span> (health) {
+    <span class="t">Health</span>.healthy =&gt; <span class="t">Colors</span>.green,
+    <span class="t">Health</span>.deploying =&gt; <span class="t">Colors</span>.cyan,
+    <span class="t">Health</span>.queued =&gt; <span class="t">Colors</span>.grey,
+    <span class="t">Health</span>.degraded =&gt; <span class="t">Colors</span>.amber,
+  };
+
+  <span class="t">Widget</span> _list(<span class="t">ThemeData</span> theme) =&gt; <span class="t">DecoratedBox</span>(
+    decoration: <span class="t">BoxDecoration</span>(
+      border: theme.defaultBorder,
+      title: <span class="s">&#39; Services &#39;</span>,
+      titleStyle: <span class="t">TextStyle</span>(color: theme.heading),
+    ),
+    child: <span class="t">Padding</span>(
+      padding: <span class="k">const</span> <span class="t">EdgeInsets</span>.all(<span class="n">1</span>),
+      child: <span class="t">SelectionList</span>(
+        autofocus: <span class="k">true</span>,
+        itemCount: services.length,
+        selected: _picked,
+        onSelect: (i) =&gt; setState(() =&gt; _picked = i),
+        itemBuilder: (context, i, selected, focused) {
+          <span class="k">final</span> service = services[i];
+          <span class="k">final</span> back = selected
+              ? (focused ? theme.primary : theme.selectionInactive)
+              : <span class="k">null</span>;
+
+          <span class="k">return</span> <span class="t">Container</span>(
+            color: back,
+            child: <span class="t">Row</span>(
+              children: [
+                <span class="t">Text</span>(
+                  <span class="s">&#39; ● &#39;</span>,
+                  style: <span class="t">TextStyle</span>(
+                    color: _healthColor(service.health),
+                    backgroundColor: back,
+                  ),
+                ),
+                <span class="t">Expanded</span>(
+                  child: <span class="t">Text</span>(
+                    service.name,
+                    style: <span class="t">TextStyle</span>(backgroundColor: back),
+                  ),
+                ),
+                <span class="t">Text</span>(
+                  <span class="s">&#39;${service.version} &#39;</span>,
+                  style: <span class="t">TextStyle</span>(
+                    color: selected ? <span class="k">null</span> : theme.muted,
+                    backgroundColor: back,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+
+  <span class="t">Widget</span> _details(<span class="t">ThemeData</span> theme) {
+    <span class="k">final</span> service = services[_picked];
+    <span class="k">final</span> percent = (service.progress * <span class="n">100</span>).round();
+
+    <span class="k">return</span> <span class="t">Padding</span>(
+      padding: <span class="k">const</span> <span class="t">EdgeInsets</span>.symmetric(horizontal: <span class="n">2</span>, vertical: <span class="n">1</span>),
+      child: <span class="t">Column</span>(
+        crossAxisAlignment: <span class="t">CrossAxisAlignment</span>.stretch,
+        spacing: <span class="n">1</span>,
+        children: [
+          <span class="t">Row</span>(
+            spacing: <span class="n">2</span>,
+            children: [
+              <span class="t">Text</span>(
+                service.name,
+                style: <span class="t">TextStyle</span>(
+                  color: theme.heading,
+                  fontWeight: <span class="t">FontWeight</span>.bold,
+                ),
+              ),
+              <span class="t">Text</span>(
+                service.health.name,
+                style: <span class="t">TextStyle</span>(color: _healthColor(service.health)),
+              ),
+              <span class="k">const</span> <span class="t">Spacer</span>(),
+              <span class="t">Text</span>(service.region, style: <span class="t">TextStyle</span>(color: theme.muted)),
+            ],
+          ),
+          <span class="t">Row</span>(
+            spacing: <span class="n">2</span>,
+            children: [
+              <span class="k">const</span> <span class="t">SizedBox</span>(width: <span class="n">9</span>, child: <span class="t">Text</span>(<span class="s">&#39;Rollout&#39;</span>)),
+              <span class="t">Expanded</span>(
+                child: <span class="t">LinearProgressIndicator</span>(value: service.progress),
+              ),
+              <span class="t">SizedBox</span>(width: <span class="n">4</span>, child: <span class="t">Text</span>(<span class="s">&#39;$percent%&#39;</span>)),
+            ],
+          ),
+          <span class="t">Row</span>(
+            spacing: <span class="n">2</span>,
+            children: [
+              <span class="k">const</span> <span class="t">SizedBox</span>(width: <span class="n">9</span>, child: <span class="t">Text</span>(<span class="s">&#39;Replicas&#39;</span>)),
+              <span class="t">Expanded</span>(
+                child: <span class="t">Slider</span>(
+                  value: _replicas,
+                  min: <span class="n">1</span>,
+                  max: <span class="n">12</span>,
+                  divisions: <span class="n">11</span>,
+                  onChanged: (v) =&gt; setState(() =&gt; _replicas = v),
+                ),
+              ),
+              <span class="t">SizedBox</span>(width: <span class="n">4</span>, child: <span class="t">Text</span>(<span class="s">&#39;${_replicas.round()}&#39;</span>)),
+            ],
+          ),
+          <span class="t">SwitchListTile</span>(
+            title: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Auto-scale&#39;</span>),
+            subtitle: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Add replicas under load&#39;</span>),
+            value: _autoScale,
+            onChanged: (v) =&gt; setState(() =&gt; _autoScale = v),
+          ),
+          <span class="t">CheckboxListTile</span>(
+            title: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Canary release (5% of traffic)&#39;</span>),
+            value: _canary,
+            onChanged: (v) =&gt; setState(() =&gt; _canary = v),
+          ),
+          <span class="k">const</span> <span class="t">Divider</span>(),
+          <span class="t">Row</span>(
+            mainAxisAlignment: <span class="t">MainAxisAlignment</span>.end,
+            spacing: <span class="n">1</span>,
+            children: [
+              <span class="t">TextButton</span>(onPressed: () {}, child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Roll back&#39;</span>)),
+              <span class="t">ElevatedButton</span>(onPressed: () {}, child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Deploy&#39;</span>)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  <span class="a">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">final</span> theme = <span class="t">Theme</span>.<span class="k">of</span>(context);
+
+    <span class="k">return</span> <span class="t">Scaffold</span>(
+      appBar: <span class="k">const</span> <span class="t">AppBar</span>(title: <span class="t">Text</span>(<span class="s">&#39;Deploy dashboard&#39;</span>)),
+      body: <span class="t">SplitView</span>(
+        axis: <span class="t">Axis</span>.horizontal,
+        fraction: _split,
+        minFirst: <span class="n">24</span>,
+        minSecond: <span class="n">40</span>,
+        onChanged: (f) =&gt; setState(() =&gt; _split = f),
+        first: _list(theme),
+        second: _details(theme),
+      ),
+      bottomBar: <span class="k">const</span> <span class="t">StatusBar</span>(
+        children: [
+          <span class="t">KeyHint</span>(<span class="s">&#39;↑↓&#39;</span>, <span class="s">&#39;Service&#39;</span>),
+          <span class="t">KeyHint</span>(<span class="s">&#39;Tab&#39;</span>, <span class="s">&#39;Next&#39;</span>),
+          <span class="t">KeyHint</span>(<span class="s">&#39;Space&#39;</span>, <span class="s">&#39;Toggle&#39;</span>),
+          <span class="t">KeyHint</span>(<span class="s">&#39;Ctrl+C&#39;</span>, <span class="s">&#39;Quit&#39;</span>),
+        ],
+        trailing: [<span class="t">Text</span>(<span class="s">&#39;7 services · 2 deploying&#39;</span>)],
+      ),
+    );
+  }
+}
+</code></pre></div><h2 id="example-2"><code>example/editor.dart</code></h2><div class="code-block" data-lang="dart" data-run="project" data-snippet="37f893087c09" data-src="import &#39;dart:io&#39;;
+import &#39;package:flutter_tui/flutter_tui.dart&#39;;
+
+// A small script editor: menu bar, tabs, a code editor with line numbers
+// and syntax colours, and a status bar — like the Scripter.
+//
+//   dart run example/editor.dart [file.dart]
+
+Future&lt;void&gt; main(List&lt;String&gt; args) {
+  final path = args.isEmpty ? &#39;untitled.dart&#39; : args.first;
+  final file = File(path);
+  final text = file.existsSync() ? file.readAsStringSync() : _sample;
+
+  return runApp(
+    TuiApp(
+      title: &#39;Editor&#39;,
+      home: EditorPage(path: path, text: text),
+    ),
+  );
+}
+
+const String _sample = &#39;&#39;&#39;
+// Press F10 for the menu, Ctrl+S to save, Ctrl+Q to quit.
+void main() {
+  final names = [&#39;tui&#39;, &#39;flutter&#39;];
+  for (final name in names) {
+    print(&#39;Hello, \$name!&#39;);
+  }
+}
+&#39;&#39;&#39;;
+
+/// Colours Dart keywords, strings and comments.
+class DartController extends TextEditingController {
+  DartController({super.text});
+
+  static final RegExp _token = RegExp(
+    r&quot;(//.*$)|(&#39;[^&#39;]*&#39;?)|\b(void|final|var|const|for|in|if|else|return|class|import|new|true|false|null)\b&quot;,
+  );
+
+  @override
+  TextSpan buildLineSpan(
+    BuildContext context,
+    int line,
+    String text,
+    TextStyle style,
+  ) {
+    final theme = Theme.of(context);
+    final spans = &lt;TextSpan&gt;[];
+    var at = 0;
+    for (final match in _token.allMatches(text)) {
+      if (match.start &gt; at)
+        spans.add(TextSpan(text: text.substring(at, match.start)));
+      final color = match.group(1) != null
+          ? theme.muted
+          : match.group(2) != null
+          ? Colors.green
+          : Colors.magenta;
+      spans.add(
+        TextSpan(
+          text: match[0],
+          style: TextStyle(color: color),
+        ),
+      );
+      at = match.end;
+    }
+    if (at &lt; text.length) spans.add(TextSpan(text: text.substring(at)));
+
+    return TextSpan(style: style, children: spans);
+  }
+}
+
+class EditorPage extends StatefulWidget {
+  final String path;
+  final String text;
+
+  const EditorPage({super.key, required this.path, required this.text});
+
+  @override
+  State&lt;EditorPage&gt; createState() =&gt; _EditorPageState();
+}
+
+class _EditorPageState extends State&lt;EditorPage&gt; {
+  late final DartController _code = DartController(text: widget.text);
+  final TextEditingController _notes = TextEditingController(
+    text: &#39;Notes go here.&#39;,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _code.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    _code
+      ..removeListener(_changed)
+      ..dispose();
+    _notes.dispose();
+    super.dispose();
+  }
+
+  void _changed() =&gt; setState(() {});
+
+  void _save() {
+    File(widget.path).writeAsStringSync(_code.text);
+    _code.markSaved();
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(&#39;Saved ${widget.path}&#39;)));
+  }
+
+  Future&lt;void&gt; _quit() async {
+    if (_code.isModified &amp;&amp;
+        !await showConfirm(
+          context,
+          title: &#39;Unsaved changes&#39;,
+          message: &#39;Quit without saving?&#39;,
+          yes: &#39;Quit&#39;,
+          no: &#39;Cancel&#39;,
+        )) {
+      return;
+    }
+    await SystemNavigator.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const save = SingleActivator(LogicalKeyboardKey.keyS, control: true);
+    const quit = SingleActivator(LogicalKeyboardKey.keyQ, control: true);
+    final cursor = _code.cursor;
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            MenuBar(
+              children: [
+                SubmenuButton(
+                  child: const Text(&#39;File&#39;),
+                  menuChildren: [
+                    MenuItemButton(
+                      shortcut: save,
+                      onPressed: _save,
+                      child: const Text(&#39;Save&#39;),
+                    ),
+                    const MenuDivider(),
+                    MenuItemButton(
+                      shortcut: quit,
+                      onPressed: _quit,
+                      child: const Text(&#39;Quit&#39;),
+                    ),
+                  ],
+                ),
+                SubmenuButton(
+                  child: const Text(&#39;Edit&#39;),
+                  menuChildren: [
+                    MenuItemButton(
+                      shortcut: const SingleActivator(
+                        LogicalKeyboardKey.keyZ,
+                        control: true,
+                      ),
+                      onPressed: _code.undo,
+                      child: const Text(&#39;Undo&#39;),
+                    ),
+                    MenuItemButton(
+                      shortcut: const SingleActivator(
+                        LogicalKeyboardKey.keyY,
+                        control: true,
+                      ),
+                      onPressed: _code.redo,
+                      child: const Text(&#39;Redo&#39;),
+                    ),
+                    MenuItemButton(
+                      onPressed: _code.selectAll,
+                      child: const Text(&#39;Select all&#39;),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            TabBar(
+              tabs: [
+                Tab(text: &#39;${_code.isModified ? &#39;● &#39; : &#39;&#39;}${widget.path}&#39;),
+                const Tab(text: &#39;notes&#39;),
+              ],
+            ),
+          ],
+        ),
+        body: TabBarView(
+          children: [
+            TextField(
+              controller: _code,
+              autofocus: true,
+              maxLines: null,
+              showLineNumbers: true,
+              tabText: &#39;  &#39;,
+            ),
+            TextField(controller: _notes, maxLines: null),
+          ],
+        ),
+        bottomBar: StatusBar(
+          children: const [
+            KeyHint(&#39;F10&#39;, &#39;Menu&#39;),
+            KeyHint(&#39;Ctrl+S&#39;, &#39;Save&#39;),
+            KeyHint(&#39;Ctrl+Q&#39;, &#39;Quit&#39;),
+          ],
+          trailing: [Text(&#39;Ln ${cursor.line + 1}, Col ${cursor.column + 1}&#39;)],
+        ),
+      ),
+    );
+  }
+}
+"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="c">// A small script editor: menu bar, tabs, a code editor with line numbers</span>
+<span class="c">// and syntax colours, and a status bar — like the Scripter.</span>
+<span class="c">//</span>
+<span class="c">//   dart run example/editor.dart [file.dart]</span>
+<span class="k">import</span> <span class="s">&#39;dart:io&#39;</span>;
+
+<span class="k">import</span> <span class="s">&#39;package:flutter_tui/flutter_tui.dart&#39;</span>;
+
+<span class="t">Future</span>&lt;<span class="k">void</span>&gt; main(<span class="t">List</span>&lt;<span class="t">String</span>&gt; args) {
+  <span class="k">final</span> path = args.isEmpty ? <span class="s">&#39;untitled.dart&#39;</span> : args.first;
+  <span class="k">final</span> file = <span class="t">File</span>(path);
+  <span class="k">final</span> text = file.existsSync() ? file.readAsStringSync() : _sample;
+
+  <span class="k">return</span> runApp(
+    <span class="t">TuiApp</span>(
+      title: <span class="s">&#39;Editor&#39;</span>,
+      home: <span class="t">EditorPage</span>(path: path, text: text),
+    ),
+  );
+}
+
+<span class="k">const</span> <span class="t">String</span> _sample = <span class="s">&#39;&#39;&#39;
+// Press F10 for the menu, Ctrl+S to save, Ctrl+Q to quit.
+void main() {
+  final names = [&#39;tui&#39;, &#39;flutter&#39;];
+  for (final name in names) {
+    print(&#39;Hello, \$name!&#39;);
+  }
+}
+&#39;&#39;&#39;</span>;
+
+<span class="c">/// Colours Dart keywords, strings and comments.</span>
+<span class="k">class</span> <span class="t">DartController</span> <span class="k">extends</span> <span class="t">TextEditingController</span> {
+  <span class="t">DartController</span>({<span class="k">super</span>.text});
+
+  <span class="k">static</span> <span class="k">final</span> <span class="t">RegExp</span> _token = <span class="t">RegExp</span>(
+    <span class="s">r&quot;(//.*$)|(&#39;[^&#39;]*&#39;?)|\b(void|final|var|const|for|in|if|else|return|class|import|new|true|false|null)\b&quot;</span>,
+  );
+
+  <span class="a">@override</span>
+  <span class="t">TextSpan</span> buildLineSpan(
+    <span class="t">BuildContext</span> context,
+    <span class="t">int</span> line,
+    <span class="t">String</span> text,
+    <span class="t">TextStyle</span> style,
+  ) {
+    <span class="k">final</span> theme = <span class="t">Theme</span>.<span class="k">of</span>(context);
+    <span class="k">final</span> spans = &lt;<span class="t">TextSpan</span>&gt;[];
+    <span class="k">var</span> at = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">final</span> match <span class="k">in</span> _token.allMatches(text)) {
+      <span class="k">if</span> (match.start &gt; at)
+        spans.add(<span class="t">TextSpan</span>(text: text.substring(at, match.start)));
+      <span class="k">final</span> color = match.group(<span class="n">1</span>) != <span class="k">null</span>
+          ? theme.muted
+          : match.group(<span class="n">2</span>) != <span class="k">null</span>
+          ? <span class="t">Colors</span>.green
+          : <span class="t">Colors</span>.magenta;
+      spans.add(
+        <span class="t">TextSpan</span>(
+          text: match[<span class="n">0</span>],
+          style: <span class="t">TextStyle</span>(color: color),
+        ),
+      );
+      at = match.end;
+    }
+    <span class="k">if</span> (at &lt; text.length) spans.add(<span class="t">TextSpan</span>(text: text.substring(at)));
+
+    <span class="k">return</span> <span class="t">TextSpan</span>(style: style, children: spans);
+  }
+}
+
+<span class="k">class</span> <span class="t">EditorPage</span> <span class="k">extends</span> <span class="t">StatefulWidget</span> {
+  <span class="k">final</span> <span class="t">String</span> path;
+  <span class="k">final</span> <span class="t">String</span> text;
+
+  <span class="k">const</span> <span class="t">EditorPage</span>({<span class="k">super</span>.key, <span class="k">required</span> <span class="k">this</span>.path, <span class="k">required</span> <span class="k">this</span>.text});
+
+  <span class="a">@override</span>
+  <span class="t">State</span>&lt;<span class="t">EditorPage</span>&gt; createState() =&gt; <span class="t">_EditorPageState</span>();
+}
+
+<span class="k">class</span> <span class="t">_EditorPageState</span> <span class="k">extends</span> <span class="t">State</span>&lt;<span class="t">EditorPage</span>&gt; {
+  <span class="k">late</span> <span class="k">final</span> <span class="t">DartController</span> _code = <span class="t">DartController</span>(text: widget.text);
+  <span class="k">final</span> <span class="t">TextEditingController</span> _notes = <span class="t">TextEditingController</span>(
+    text: <span class="s">&#39;Notes go here.&#39;</span>,
+  );
+
+  <span class="a">@override</span>
+  <span class="k">void</span> initState() {
+    <span class="k">super</span>.initState();
+    _code.addListener(_changed);
+  }
+
+  <span class="a">@override</span>
+  <span class="k">void</span> dispose() {
+    _code
+      ..removeListener(_changed)
+      ..dispose();
+    _notes.dispose();
+    <span class="k">super</span>.dispose();
+  }
+
+  <span class="k">void</span> _changed() =&gt; setState(() {});
+
+  <span class="k">void</span> _save() {
+    <span class="t">File</span>(widget.path).writeAsStringSync(_code.text);
+    _code.markSaved();
+    <span class="t">ScaffoldMessenger</span>.<span class="k">of</span>(context)
+        .showSnackBar(<span class="t">SnackBar</span>(content: <span class="t">Text</span>(<span class="s">&#39;Saved ${widget.path}&#39;</span>)));
+  }
+
+  <span class="t">Future</span>&lt;<span class="k">void</span>&gt; _quit() <span class="k">async</span> {
+    <span class="k">if</span> (_code.isModified &amp;&amp;
+        !<span class="k">await</span> showConfirm(
+          context,
+          title: <span class="s">&#39;Unsaved changes&#39;</span>,
+          message: <span class="s">&#39;Quit without saving?&#39;</span>,
+          yes: <span class="s">&#39;Quit&#39;</span>,
+          no: <span class="s">&#39;Cancel&#39;</span>,
+        )) {
+      <span class="k">return</span>;
+    }
+    <span class="k">await</span> <span class="t">SystemNavigator</span>.pop();
+  }
+
+  <span class="a">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">const</span> save = <span class="t">SingleActivator</span>(<span class="t">LogicalKeyboardKey</span>.keyS, control: <span class="k">true</span>);
+    <span class="k">const</span> quit = <span class="t">SingleActivator</span>(<span class="t">LogicalKeyboardKey</span>.keyQ, control: <span class="k">true</span>);
+    <span class="k">final</span> cursor = _code.cursor;
+
+    <span class="k">return</span> <span class="t">DefaultTabController</span>(
+      length: <span class="n">2</span>,
+      child: <span class="t">Scaffold</span>(
+        appBar: <span class="t">Column</span>(
+          crossAxisAlignment: <span class="t">CrossAxisAlignment</span>.stretch,
+          children: [
+            <span class="t">MenuBar</span>(
+              children: [
+                <span class="t">SubmenuButton</span>(
+                  child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;File&#39;</span>),
+                  menuChildren: [
+                    <span class="t">MenuItemButton</span>(
+                      shortcut: save,
+                      onPressed: _save,
+                      child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Save&#39;</span>),
+                    ),
+                    <span class="k">const</span> <span class="t">MenuDivider</span>(),
+                    <span class="t">MenuItemButton</span>(
+                      shortcut: quit,
+                      onPressed: _quit,
+                      child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Quit&#39;</span>),
+                    ),
+                  ],
+                ),
+                <span class="t">SubmenuButton</span>(
+                  child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Edit&#39;</span>),
+                  menuChildren: [
+                    <span class="t">MenuItemButton</span>(
+                      shortcut: <span class="k">const</span> <span class="t">SingleActivator</span>(
+                        <span class="t">LogicalKeyboardKey</span>.keyZ,
+                        control: <span class="k">true</span>,
+                      ),
+                      onPressed: _code.undo,
+                      child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Undo&#39;</span>),
+                    ),
+                    <span class="t">MenuItemButton</span>(
+                      shortcut: <span class="k">const</span> <span class="t">SingleActivator</span>(
+                        <span class="t">LogicalKeyboardKey</span>.keyY,
+                        control: <span class="k">true</span>,
+                      ),
+                      onPressed: _code.redo,
+                      child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Redo&#39;</span>),
+                    ),
+                    <span class="t">MenuItemButton</span>(
+                      onPressed: _code.selectAll,
+                      child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Select all&#39;</span>),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            <span class="t">TabBar</span>(
+              tabs: [
+                <span class="t">Tab</span>(text: <span class="s">&#39;${_code.isModified ? &#39;</span>● <span class="s">&#39; : &#39;</span><span class="s">&#39;}${widget.path}&#39;</span>),
+                <span class="k">const</span> <span class="t">Tab</span>(text: <span class="s">&#39;notes&#39;</span>),
+              ],
+            ),
+          ],
+        ),
+        body: <span class="t">TabBarView</span>(
+          children: [
+            <span class="t">TextField</span>(
+              controller: _code,
+              autofocus: <span class="k">true</span>,
+              maxLines: <span class="k">null</span>,
+              showLineNumbers: <span class="k">true</span>,
+              tabText: <span class="s">&#39;  &#39;</span>,
+            ),
+            <span class="t">TextField</span>(controller: _notes, maxLines: <span class="k">null</span>),
+          ],
+        ),
+        bottomBar: <span class="t">StatusBar</span>(
+          children: <span class="k">const</span> [
+            <span class="t">KeyHint</span>(<span class="s">&#39;F10&#39;</span>, <span class="s">&#39;Menu&#39;</span>),
+            <span class="t">KeyHint</span>(<span class="s">&#39;Ctrl+S&#39;</span>, <span class="s">&#39;Save&#39;</span>),
+            <span class="t">KeyHint</span>(<span class="s">&#39;Ctrl+Q&#39;</span>, <span class="s">&#39;Quit&#39;</span>),
+          ],
+          trailing: [<span class="t">Text</span>(<span class="s">&#39;Ln ${cursor.line + 1}, Col ${cursor.column + 1}&#39;</span>)],
+        ),
+      ),
+    );
+  }
+}
+</code></pre></div><h2 id="example-3"><code>example/form.dart</code></h2><div class="code-block" data-lang="dart" data-run="project" data-snippet="5c9793e6c556" data-src="import &#39;package:flutter_tui/flutter_tui.dart&#39;;
+
+// A small config maker: a form of fields, switches and choices that
+// builds a command line, like the yt and Inno builders.
+//
+//   dart run example/form.dart
+
+Future&lt;void&gt; main() =&gt;
+    runApp(const TuiApp(title: &#39;Download options&#39;, home: OptionsPage()));
+
+class OptionsPage extends StatefulWidget {
+  const OptionsPage({super.key});
+
+  @override
+  State&lt;OptionsPage&gt; createState() =&gt; _OptionsPageState();
+}
+
+class _OptionsPageState extends State&lt;OptionsPage&gt; {
+  final _url = TextEditingController();
+  final _folder = TextEditingController(text: &#39;~/Downloads&#39;);
+  String _format = &#39;mp4&#39;;
+  String _quality = &#39;best&#39;;
+  bool _subtitles = false;
+  bool _audioOnly = false;
+
+  @override
+  void dispose() {
+    _url.dispose();
+    _folder.dispose();
+    super.dispose();
+  }
+
+  String get _command =&gt; [
+    &#39;yt-dlp&#39;,
+    if (_audioOnly) &#39;-x&#39; else &#39;-f $_quality&#39;,
+    if (!_audioOnly) &#39;--merge-output-format $_format&#39;,
+    if (_subtitles) &#39;--write-subs&#39;,
+    &#39;-P &quot;${_folder.text}&quot;&#39;,
+    if (_url.text.isNotEmpty) _url.text,
+  ].join(&#39; &#39;);
+
+  Future&lt;void&gt; _save() async {
+    final ok = await showConfirm(
+      context,
+      title: &#39;Save preset&#39;,
+      message: &#39;Save these options as your default preset?&#39;,
+    );
+    if (!mounted || !ok) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text(&#39;Preset saved&#39;)));
+  }
+
+  Widget _row(String label, Widget field) =&gt; Row(
+    children: [
+      SizedBox(width: 14, child: Text(label)),
+      Expanded(child: field),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyS, control: true): _save,
+      },
+      child: Scaffold(
+        appBar: const AppBar(title: Text(&#39;Download options&#39;)),
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 1,
+            children: [
+              TextField(
+                controller: _url,
+                autofocus: true,
+                decoration: const InputDecoration(
+                  labelText: &#39;Link&#39;,
+                  labelWidth: 14,
+                  hintText: &#39;https://…&#39;,
+                ),
+                onChanged: (_) =&gt; setState(() {}),
+              ),
+              TextField(
+                controller: _folder,
+                decoration: const InputDecoration(
+                  labelText: &#39;Save to&#39;,
+                  labelWidth: 14,
+                ),
+                onChanged: (_) =&gt; setState(() {}),
+              ),
+              _row(
+                &#39;Quality&#39;,
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: DropdownButton&lt;String&gt;(
+                    value: _quality,
+                    items: [
+                      for (final q in [&#39;best&#39;, &#39;1080p&#39;, &#39;720p&#39;, &#39;480p&#39;])
+                        DropdownMenuItem(value: q, child: Text(q)),
+                    ],
+                    onChanged: (q) =&gt; setState(() =&gt; _quality = q!),
+                  ),
+                ),
+              ),
+              _row(
+                &#39;Format&#39;,
+                Row(
+                  spacing: 2,
+                  children: [
+                    for (final f in [&#39;mp4&#39;, &#39;mkv&#39;, &#39;webm&#39;])
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Radio&lt;String&gt;(
+                            value: f,
+                            groupValue: _format,
+                            onChanged: (v) =&gt; setState(() =&gt; _format = v!),
+                          ),
+                          Text(&#39; $f&#39;),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+              SwitchListTile(
+                title: const Text(&#39;Audio only&#39;),
+                subtitle: const Text(&#39;Extract the sound track&#39;),
+                value: _audioOnly,
+                onChanged: (v) =&gt; setState(() =&gt; _audioOnly = v),
+              ),
+              CheckboxListTile(
+                title: const Text(&#39;Download subtitles&#39;),
+                value: _subtitles,
+                onChanged: (v) =&gt; setState(() =&gt; _subtitles = v),
+              ),
+              const Divider(),
+              Text(&#39;Command&#39;, style: TextStyle(color: theme.heading)),
+              Text(_command, style: TextStyle(color: theme.muted)),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                spacing: 1,
+                children: [
+                  TextButton(
+                    onPressed: SystemNavigator.pop,
+                    child: const Text(&#39;Quit&#39;),
+                  ),
+                  ElevatedButton(onPressed: _save, child: const Text(&#39;Save&#39;)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        bottomBar: const StatusBar(
+          children: [
+            KeyHint(&#39;Tab&#39;, &#39;Next field&#39;),
+            KeyHint(&#39;Space&#39;, &#39;Toggle&#39;),
+            KeyHint(&#39;Ctrl+S&#39;, &#39;Save&#39;),
+            KeyHint(&#39;Ctrl+C&#39;, &#39;Quit&#39;),
+          ],
+        ),
+      ),
+    );
+  }
+}
+"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="c">// A small config maker: a form of fields, switches and choices that</span>
+<span class="c">// builds a command line, like the yt and Inno builders.</span>
+<span class="c">//</span>
+<span class="c">//   dart run example/form.dart</span>
+<span class="k">import</span> <span class="s">&#39;package:flutter_tui/flutter_tui.dart&#39;</span>;
+
+<span class="t">Future</span>&lt;<span class="k">void</span>&gt; main() =&gt;
+    runApp(<span class="k">const</span> <span class="t">TuiApp</span>(title: <span class="s">&#39;Download options&#39;</span>, home: <span class="t">OptionsPage</span>()));
+
+<span class="k">class</span> <span class="t">OptionsPage</span> <span class="k">extends</span> <span class="t">StatefulWidget</span> {
+  <span class="k">const</span> <span class="t">OptionsPage</span>({<span class="k">super</span>.key});
+
+  <span class="a">@override</span>
+  <span class="t">State</span>&lt;<span class="t">OptionsPage</span>&gt; createState() =&gt; <span class="t">_OptionsPageState</span>();
+}
+
+<span class="k">class</span> <span class="t">_OptionsPageState</span> <span class="k">extends</span> <span class="t">State</span>&lt;<span class="t">OptionsPage</span>&gt; {
+  <span class="k">final</span> _url = <span class="t">TextEditingController</span>();
+  <span class="k">final</span> _folder = <span class="t">TextEditingController</span>(text: <span class="s">&#39;~/Downloads&#39;</span>);
+  <span class="t">String</span> _format = <span class="s">&#39;mp4&#39;</span>;
+  <span class="t">String</span> _quality = <span class="s">&#39;best&#39;</span>;
+  <span class="t">bool</span> _subtitles = <span class="k">false</span>;
+  <span class="t">bool</span> _audioOnly = <span class="k">false</span>;
+
+  <span class="a">@override</span>
+  <span class="k">void</span> dispose() {
+    _url.dispose();
+    _folder.dispose();
+    <span class="k">super</span>.dispose();
+  }
+
+  <span class="t">String</span> <span class="k">get</span> _command =&gt; [
+    <span class="s">&#39;yt-dlp&#39;</span>,
+    <span class="k">if</span> (_audioOnly) <span class="s">&#39;-x&#39;</span> <span class="k">else</span> <span class="s">&#39;-f $_quality&#39;</span>,
+    <span class="k">if</span> (!_audioOnly) <span class="s">&#39;--merge-output-format $_format&#39;</span>,
+    <span class="k">if</span> (_subtitles) <span class="s">&#39;--write-subs&#39;</span>,
+    <span class="s">&#39;-P &quot;${_folder.text}&quot;&#39;</span>,
+    <span class="k">if</span> (_url.text.isNotEmpty) _url.text,
+  ].join(<span class="s">&#39; &#39;</span>);
+
+  <span class="t">Future</span>&lt;<span class="k">void</span>&gt; _save() <span class="k">async</span> {
+    <span class="k">final</span> ok = <span class="k">await</span> showConfirm(
+      context,
+      title: <span class="s">&#39;Save preset&#39;</span>,
+      message: <span class="s">&#39;Save these options as your default preset?&#39;</span>,
+    );
+    <span class="k">if</span> (!mounted || !ok) <span class="k">return</span>;
+    <span class="t">ScaffoldMessenger</span>.<span class="k">of</span>(context)
+        .showSnackBar(<span class="k">const</span> <span class="t">SnackBar</span>(content: <span class="t">Text</span>(<span class="s">&#39;Preset saved&#39;</span>)));
+  }
+
+  <span class="t">Widget</span> _row(<span class="t">String</span> label, <span class="t">Widget</span> field) =&gt; <span class="t">Row</span>(
+    children: [
+      <span class="t">SizedBox</span>(width: <span class="n">14</span>, child: <span class="t">Text</span>(label)),
+      <span class="t">Expanded</span>(child: field),
+    ],
+  );
+
+  <span class="a">@override</span>
+  <span class="t">Widget</span> build(<span class="t">BuildContext</span> context) {
+    <span class="k">final</span> theme = <span class="t">Theme</span>.<span class="k">of</span>(context);
+
+    <span class="k">return</span> <span class="t">CallbackShortcuts</span>(
+      bindings: {
+        <span class="k">const</span> <span class="t">SingleActivator</span>(<span class="t">LogicalKeyboardKey</span>.keyS, control: <span class="k">true</span>): _save,
+      },
+      child: <span class="t">Scaffold</span>(
+        appBar: <span class="k">const</span> <span class="t">AppBar</span>(title: <span class="t">Text</span>(<span class="s">&#39;Download options&#39;</span>)),
+        body: <span class="t">Padding</span>(
+          padding: <span class="k">const</span> <span class="t">EdgeInsets</span>.symmetric(horizontal: <span class="n">2</span>, vertical: <span class="n">1</span>),
+          child: <span class="t">Column</span>(
+            crossAxisAlignment: <span class="t">CrossAxisAlignment</span>.stretch,
+            spacing: <span class="n">1</span>,
+            children: [
+              <span class="t">TextField</span>(
+                controller: _url,
+                autofocus: <span class="k">true</span>,
+                decoration: <span class="k">const</span> <span class="t">InputDecoration</span>(
+                  labelText: <span class="s">&#39;Link&#39;</span>,
+                  labelWidth: <span class="n">14</span>,
+                  hintText: <span class="s">&#39;https://…&#39;</span>,
+                ),
+                onChanged: (_) =&gt; setState(() {}),
+              ),
+              <span class="t">TextField</span>(
+                controller: _folder,
+                decoration: <span class="k">const</span> <span class="t">InputDecoration</span>(
+                  labelText: <span class="s">&#39;Save to&#39;</span>,
+                  labelWidth: <span class="n">14</span>,
+                ),
+                onChanged: (_) =&gt; setState(() {}),
+              ),
+              _row(
+                <span class="s">&#39;Quality&#39;</span>,
+                <span class="t">Align</span>(
+                  alignment: <span class="t">Alignment</span>.centerLeft,
+                  child: <span class="t">DropdownButton</span>&lt;<span class="t">String</span>&gt;(
+                    value: _quality,
+                    items: [
+                      <span class="k">for</span> (<span class="k">final</span> q <span class="k">in</span> [<span class="s">&#39;best&#39;</span>, <span class="s">&#39;1080p&#39;</span>, <span class="s">&#39;720p&#39;</span>, <span class="s">&#39;480p&#39;</span>])
+                        <span class="t">DropdownMenuItem</span>(value: q, child: <span class="t">Text</span>(q)),
+                    ],
+                    onChanged: (q) =&gt; setState(() =&gt; _quality = q!),
+                  ),
+                ),
+              ),
+              _row(
+                <span class="s">&#39;Format&#39;</span>,
+                <span class="t">Row</span>(
+                  spacing: <span class="n">2</span>,
+                  children: [
+                    <span class="k">for</span> (<span class="k">final</span> f <span class="k">in</span> [<span class="s">&#39;mp4&#39;</span>, <span class="s">&#39;mkv&#39;</span>, <span class="s">&#39;webm&#39;</span>])
+                      <span class="t">Row</span>(
+                        mainAxisSize: <span class="t">MainAxisSize</span>.min,
+                        children: [
+                          <span class="t">Radio</span>&lt;<span class="t">String</span>&gt;(
+                            value: f,
+                            groupValue: _format,
+                            onChanged: (v) =&gt; setState(() =&gt; _format = v!),
+                          ),
+                          <span class="t">Text</span>(<span class="s">&#39; $f&#39;</span>),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+              <span class="t">SwitchListTile</span>(
+                title: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Audio only&#39;</span>),
+                subtitle: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Extract the sound track&#39;</span>),
+                value: _audioOnly,
+                onChanged: (v) =&gt; setState(() =&gt; _audioOnly = v),
+              ),
+              <span class="t">CheckboxListTile</span>(
+                title: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Download subtitles&#39;</span>),
+                value: _subtitles,
+                onChanged: (v) =&gt; setState(() =&gt; _subtitles = v),
+              ),
+              <span class="k">const</span> <span class="t">Divider</span>(),
+              <span class="t">Text</span>(<span class="s">&#39;Command&#39;</span>, style: <span class="t">TextStyle</span>(color: theme.heading)),
+              <span class="t">Text</span>(_command, style: <span class="t">TextStyle</span>(color: theme.muted)),
+              <span class="k">const</span> <span class="t">Spacer</span>(),
+              <span class="t">Row</span>(
+                mainAxisAlignment: <span class="t">MainAxisAlignment</span>.end,
+                spacing: <span class="n">1</span>,
+                children: [
+                  <span class="t">TextButton</span>(
+                    onPressed: <span class="t">SystemNavigator</span>.pop,
+                    child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Quit&#39;</span>),
+                  ),
+                  <span class="t">ElevatedButton</span>(onPressed: _save, child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;Save&#39;</span>)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        bottomBar: <span class="k">const</span> <span class="t">StatusBar</span>(
+          children: [
+            <span class="t">KeyHint</span>(<span class="s">&#39;Tab&#39;</span>, <span class="s">&#39;Next field&#39;</span>),
+            <span class="t">KeyHint</span>(<span class="s">&#39;Space&#39;</span>, <span class="s">&#39;Toggle&#39;</span>),
+            <span class="t">KeyHint</span>(<span class="s">&#39;Ctrl+S&#39;</span>, <span class="s">&#39;Save&#39;</span>),
+            <span class="t">KeyHint</span>(<span class="s">&#39;Ctrl+C&#39;</span>, <span class="s">&#39;Quit&#39;</span>),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre></div>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#example-0">example/example.dart</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#example-1">example/dashboard.dart</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#example-2">example/editor.dart</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#example-3">example/form.dart</a></div></li></ul></aside>
+</div>
+<script src="nav.js"></script>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

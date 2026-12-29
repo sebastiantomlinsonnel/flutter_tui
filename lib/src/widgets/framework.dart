@@ -2,10 +2,7 @@
 /// working the way Flutter's do.
 library;
 
-import 'package:flutter_tui/src/foundation/change_notifier.dart';
-import 'package:flutter_tui/src/foundation/geometry.dart';
-import 'package:flutter_tui/src/foundation/key.dart';
-import 'package:flutter_tui/src/rendering/object.dart';
+import 'package:flutter_tui/flutter_tui.dart';
 
 /// Builds a widget.
 typedef WidgetBuilder = Widget Function(BuildContext context);

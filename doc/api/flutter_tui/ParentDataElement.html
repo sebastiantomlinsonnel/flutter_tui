@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParentDataElement class – flutter_tui</title>
+<meta name="description" content="The element for a ParentDataWidget.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams data-library="flutter_tui">
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html">Dependencies</a></li></ul><div id="nav" data-current="flutter_tui"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> › <a href="index.html">flutter_tui</a></div><div class="title-row"><h1>ParentDataElement</h1><span class="badge kind">class</span></div><div class="decl"><span class="k">class</span> <span class="name">ParentDataElement</span>
+    <span class="k">extends</span> <a class="t" href="../flutter_tui/ProxyElement.html">ProxyElement</a></div><div class="doc"><p>The element for a <a href="../flutter_tui/ParentDataWidget.html"><code>ParentDataWidget</code></a>.</p>
+</div><div class="meta"><span>Library: <a href="index.html">flutter_tui</a></span><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L716" target="_blank" rel="noopener">View source</a></div><h2 id="hierarchy">Hierarchy</h2><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph BT
+  nParentDataElement[&quot;ParentDataElement&quot;]
+  nProxyElement[&quot;ProxyElement&quot;]
+  nParentDataElement --&gt; nProxyElement
+  nComponentElement[&quot;ComponentElement&quot;]
+  nProxyElement --&gt; nComponentElement
+  nElement[&quot;Element&quot;]
+  nComponentElement --&gt; nElement
+  style nParentDataElement stroke-width:3px
+</code></pre></div><p><code><span class="t">Object</span></code> › <code><a class="t" href="../flutter_tui/Element.html">Element</a></code> › <code><a class="t" href="../flutter_tui/ComponentElement.html">ComponentElement</a></code> › <code><a class="t" href="../flutter_tui/ProxyElement.html">ProxyElement</a></code> › <code><strong>ParentDataElement</strong></code></p><h2 id="constructors">Constructors</h2><section class="member" id="new"><div class="sig"><code><span class="name">ParentDataElement</span>(<a class="t" href="../flutter_tui/ParentDataWidget.html">ParentDataWidget</a> <span class="pn">widget</span>)</code><a class="anchor" href="#new" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Creates the element.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L718" target="_blank" rel="noopener">View source</a></div></section><details class="inherited" id="inherited"><summary>32 inherited members</summary><div class="from">From <code><a class="t" href="../flutter_tui/ProxyElement.html">ProxyElement</a></code>: <a href="../flutter_tui/ProxyElement.html#build"><code>build</code></a> <a href="../flutter_tui/ProxyElement.html#update"><code>update</code></a> <a href="../flutter_tui/ProxyElement.html#updated"><code>updated</code></a></div><div class="from">From <code><a class="t" href="../flutter_tui/ComponentElement.html">ComponentElement</a></code>: <a href="../flutter_tui/ComponentElement.html#child"><code>child</code></a> <a href="../flutter_tui/ComponentElement.html#firstBuild"><code>firstBuild</code></a> <a href="../flutter_tui/ComponentElement.html#mount"><code>mount</code></a> <a href="../flutter_tui/ComponentElement.html#performRebuild"><code>performRebuild</code></a> <a href="../flutter_tui/ComponentElement.html#renderObject"><code>renderObject</code></a> <a href="../flutter_tui/ComponentElement.html#visitChildren"><code>visitChildren</code></a></div><div class="from">From <code><a class="t" href="../flutter_tui/Element.html">Element</a></code>: <a href="../flutter_tui/Element.html#dependOnInheritedWidgetOfExactType"><code>dependOnInheritedWidgetOfExactType</code></a> <a href="../flutter_tui/Element.html#depth"><code>depth</code></a> <a href="../flutter_tui/Element.html#didChangeDependencies"><code>didChangeDependencies</code></a> <a href="../flutter_tui/Element.html#dirty"><code>dirty</code></a> <a href="../flutter_tui/Element.html#findAncestorStateOfType"><code>findAncestorStateOfType</code></a> <a href="../flutter_tui/Element.html#findAncestorWidgetOfExactType"><code>findAncestorWidgetOfExactType</code></a> <a href="../flutter_tui/Element.html#findRenderObject"><code>findRenderObject</code></a> <a href="../flutter_tui/Element.html#findRootAncestorStateOfType"><code>findRootAncestorStateOfType</code></a> <a href="../flutter_tui/Element.html#getInheritedWidgetOfExactType"><code>getInheritedWidgetOfExactType</code></a> <a href="../flutter_tui/Element.html#inflateWidget"><code>inflateWidget</code></a> <a href="../flutter_tui/Element.html#markNeedsBuild"><code>markNeedsBuild</code></a> <a href="../flutter_tui/Element.html#mounted"><code>mounted</code></a> <a href="../flutter_tui/Element.html#owner"><code>owner</code></a> <a href="../flutter_tui/Element.html#parentElement"><code>parentElement</code></a> <a href="../flutter_tui/Element.html#rebuild"><code>rebuild</code></a> <a href="../flutter_tui/Element.html#size"><code>size</code></a> <a href="../flutter_tui/Element.html#toString"><code>toString</code></a> <a href="../flutter_tui/Element.html#unmount"><code>unmount</code></a> <a href="../flutter_tui/Element.html#updateChild"><code>updateChild</code></a> <a href="../flutter_tui/Element.html#updateChildren"><code>updateChildren</code></a> <a href="../flutter_tui/Element.html#visitAncestorElements"><code>visitAncestorElements</code></a> <a href="../flutter_tui/Element.html#visitChildElements"><code>visitChildElements</code></a> <a href="../flutter_tui/Element.html#widget"><code>widget</code></a></div></details><h2 id="used-in">Used in</h2><ul class="list"><li><a href="../flutter_tui/ParentDataWidget.html#createElement"><code>ParentDataWidget.createElement</code></a> <span class="muted">returns it</span></li></ul>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#hierarchy">Hierarchy</a></div></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Constructors"></button><a href="#constructors">Constructors</a><span class="count">1</span></div><ul class="toc-items"><li><a href="#new">ParentDataElement</a></li></ul></li><li class="toc-sec"><div class="toc-row"><a href="#inherited">Inherited</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#used-in">Used in</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

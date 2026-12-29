@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenuBar class – flutter_tui</title>
+<meta name="description" content="A row of menus, usually at the top of a page.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams data-library="flutter_tui">
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html">Dependencies</a></li></ul><div id="nav" data-current="flutter_tui"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> › <a href="index.html">flutter_tui</a></div><div class="title-row"><h1>MenuBar</h1><span class="badge kind">widget</span></div><div class="decl"><span class="k">class</span> <span class="name">MenuBar</span>
+    <span class="k">extends</span> <a class="t" href="../flutter_tui/StatefulWidget.html">StatefulWidget</a></div><div class="doc"><p>A row of menus, usually at the top of a page. F10 opens the first;
+Alt plus a menu's <code>&amp;</code> letter opens that one; ←/→ move between open
+menus; Esc closes. <a href="#trailing"><code>trailing</code></a> shows at the right end.</p>
+<div class="code-block" data-lang="dart"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="t">MenuBar</span>(children: [
+  <span class="t">SubmenuButton</span>(child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;&amp;File&#39;</span>), menuChildren: [
+    <span class="t">MenuItemButton</span>(
+      shortcut: <span class="k">const</span> <span class="t">SingleActivator</span>(<span class="t">LogicalKeyboardKey</span>.keyS, control: <span class="k">true</span>),
+      onPressed: save,
+      child: <span class="k">const</span> <span class="t">Text</span>(<span class="s">&#39;&amp;Save&#39;</span>),
+    ),
+  ]),
+])
+</code></pre></div>
+</div><div class="meta"><span>Library: <a href="index.html">flutter_tui</a></span><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/material/menus.dart#L357" target="_blank" rel="noopener">View source</a></div><h2 id="usage">Usage</h2><div class="code-block" data-lang="dart"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="t">MenuBar</span>(children: [])</code></pre></div><h2 id="parameters">Parameters</h2><table class="props"><thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>children</code> <span class="badge required">required</span></td><td><code><a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="../flutter_tui/SubmenuButton.html">SubmenuButton</a>&gt;</code></td><td></td><td><div class="doc"><p>The menus.</p>
+</div></td></tr><tr><td><code>trailing</code></td><td><code><a class="t" href="../flutter_tui/Widget.html">Widget</a>?</code></td><td></td><td><div class="doc"><p>Shown at the right end of the bar, like the file name.</p>
+</div></td></tr></tbody></table><h2 id="hierarchy">Hierarchy</h2><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph BT
+  nMenuBar[&quot;MenuBar&quot;]
+  nStatefulWidget[&quot;StatefulWidget&quot;]
+  nMenuBar --&gt; nStatefulWidget
+  nWidget[&quot;Widget&quot;]
+  nStatefulWidget --&gt; nWidget
+  style nMenuBar stroke-width:3px
+</code></pre></div><p><code><span class="t">Object</span></code> › <code><a class="t" href="../flutter_tui/Widget.html">Widget</a></code> › <code><a class="t" href="../flutter_tui/StatefulWidget.html">StatefulWidget</a></code> › <code><strong>MenuBar</strong></code></p><h2 id="constructors">Constructors</h2><section class="member" id="new"><div class="sig"><code><span class="k">const</span> <span class="name">MenuBar</span>({<a class="t" href="../flutter_tui/Key.html">Key</a>? <span class="pn">key</span>, <span class="k">required</span> <a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="../flutter_tui/SubmenuButton.html">SubmenuButton</a>&gt; <span class="pn">children</span>, <a class="t" href="../flutter_tui/Widget.html">Widget</a>? <span class="pn">trailing</span>})</code><a class="anchor" href="#new" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Creates a menu bar.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/material/menus.dart#L365" target="_blank" rel="noopener">View source</a></div></section><h2 id="properties">Properties</h2><section class="member" id="children"><div class="sig"><code><span class="k">final</span> <a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="../flutter_tui/SubmenuButton.html">SubmenuButton</a>&gt; <span class="name">children</span></code><a class="anchor" href="#children" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The menus.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/material/menus.dart#L359" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="trailing"><div class="sig"><code><span class="k">final</span> <a class="t" href="../flutter_tui/Widget.html">Widget</a>? <span class="name">trailing</span></code><a class="anchor" href="#trailing" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Shown at the right end of the bar, like the file name.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/material/menus.dart#L362" target="_blank" rel="noopener">View source</a></div></section><h2 id="methods">Methods</h2><section class="member" id="createState"><div class="sig"><code><a class="t" href="../flutter_tui/State.html">State</a>&lt;<a class="t" href="../flutter_tui/MenuBar.html">MenuBar</a>&gt; <span class="name">createState</span>()</code><a class="anchor" href="#createState" aria-label="Link to this">#</a></div><div class="badges"><span class="badge">override</span><span class="badge">inherited docs</span></div><div class="doc"><p>Makes the state object.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/material/menus.dart#L368" target="_blank" rel="noopener">View source</a></div></section><details class="inherited" id="inherited"><summary>3 inherited members</summary><div class="from">From <code><a class="t" href="../flutter_tui/StatefulWidget.html">StatefulWidget</a></code>: <a href="../flutter_tui/StatefulWidget.html#createElement"><code>createElement</code></a></div><div class="from">From <code><a class="t" href="../flutter_tui/Widget.html">Widget</a></code>: <a href="../flutter_tui/Widget.html#key"><code>key</code></a> <a href="../flutter_tui/Widget.html#toString"><code>toString</code></a></div></details>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#usage">Usage</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#parameters">Parameters</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#hierarchy">Hierarchy</a></div></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Constructors"></button><a href="#constructors">Constructors</a><span class="count">1</span></div><ul class="toc-items"><li><a href="#new">MenuBar</a></li></ul></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Properties"></button><a href="#properties">Properties</a><span class="count">2</span></div><ul class="toc-items"><li><a href="#children">children</a></li><li><a href="#trailing">trailing</a></li></ul></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Methods"></button><a href="#methods">Methods</a><span class="count">1</span></div><ul class="toc-items"><li><a href="#createState">createState</a></li></ul></li><li class="toc-sec"><div class="toc-row"><a href="#inherited">Inherited</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

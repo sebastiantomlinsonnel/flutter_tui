@@ -1,570 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme-default="auto">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
-  <meta name="description" content="terminal library API docs, for the Dart programming language.">
-  <title>terminal library - Dart API</title>
-
-
-  
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
-  
-  <link rel="stylesheet" href="../static-assets/github.css?v1">
-  <link rel="stylesheet" href="../static-assets/styles.css?v1">
-  <link rel="icon" href="../static-assets/favicon.png?v1">
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>terminal library – flutter_tui</title>
+<meta name="description" content="The low-level terminal layer: raw keys, mouse and paste input, an off-screen Screen that only redraws changed rows, text measuring, and a Document with undo.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
 </head>
-
-<body data-base-href="../" data-using-base-href="false" class="light-theme">
-<div id="overlay-under-drawer"></div>
-<header id="title">
-  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
-  <ol class="breadcrumbs gt-separated dark hidden-xs">
-    <li><a href="../index.html">flutter_tui</a></li>
-    <li class="self-crumb">terminal.dart</li>
-  </ol>
-  <div class="self-name">terminal</div>
-  <form class="search navbar-right" role="search">
-    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
-  </form>
-  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
-    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
-      dark_mode
-    </span>
-    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
-      light_mode
-    </span>
-  </button>
+<body data-root="../" data-diagrams data-library="terminal">
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
 </header>
-<main>
-<div
-    id="dartdoc-main-content"
-    class="main-content"
-    data-above-sidebar=""
-    data-below-sidebar="terminal&#47;terminal-library-sidebar.html">
-  
-    <div>
-      
-
-      <h1>
-        <span class="kind-library">terminal</span>
-        library 
- 
-
-      </h1>
-    </div>
-
-    
-<section class="desc markdown">
-  <p>The low-level terminal layer: raw keys, mouse and paste input, an
-off-screen <a href="../terminal/Screen-class.html">Screen</a> that only redraws changed rows, text measuring, and a
-<a href="../flutter_tui/Document-class.html">Document</a> with undo.</p>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html">Dependencies</a></li></ul><div id="nav" data-current="terminal"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a></div><div class="title-row"><h1>terminal</h1><span class="badge kind">library</span></div><div class="install"><code><span class="k">import</span> <span class="s">&#39;package:flutter_tui/terminal.dart&#39;</span>;</code><button class="copy icon-btn" type="button" data-copy="import &#39;package:flutter_tui/terminal.dart&#39;;">Copy</button></div><div class="doc"><p>The low-level terminal layer: raw keys, mouse and paste input, an
+off-screen <a href="../terminal/Screen.html"><code>Screen</code></a> that only redraws changed rows, text measuring, and a
+<a href="../flutter_tui/Document.html"><code>Document</code></a> with undo.</p>
 <p>This is what <code>package:flutter_tui/tui.dart</code> is built on. Use it directly only for
 hand-drawn, imperative apps; new apps should use the widgets in
 <code>package:flutter_tui/tui.dart</code> instead. The two libraries share some names (like
 <code>Key</code> and <code>KeyEvent</code>), so import only one of them in a file.</p>
-</section>
-
-
-    <section class="summary offset-anchor" id="classes">
-      <h2>Classes</h2>
-      <dl>
-          <dt id="Clipboard">
-  <span class="name "><a href="../flutter_tui/Clipboard-class.html">Clipboard</a></span> 
-
-</dt>
-<dd>
-  Copies by sending the text to the terminal, and pastes by asking
-PowerShell (Windows) or <code>wl-paste</code>/<code>xclip</code> (Linux). If that doesn't work,
-the last copied text is pasted.
-</dd>
-
-          <dt id="ConsoleInputTranslator">
-  <span class="name "><a href="../terminal/ConsoleInputTranslator-class.html">ConsoleInputTranslator</a></span> 
-
-</dt>
-<dd>
-  Turns console records into VT bytes.
-</dd>
-
-          <dt id="DecodedText">
-  <span class="name "><a href="../flutter_tui/DecodedText-class.html">DecodedText</a></span> 
-
-</dt>
-<dd>
-  A file's text, with its line ending and encoding worked out.
-</dd>
-
-          <dt id="Document">
-  <span class="name "><a href="../flutter_tui/Document-class.html">Document</a></span> 
-
-</dt>
-<dd>
-  The lines of text, kept without line endings, plus the undo history.
-</dd>
-
-          <dt id="InputEvent">
-  <span class="name "><a href="../terminal/InputEvent-class.html">InputEvent</a></span> 
-
-</dt>
-<dd>
-  Something the user did.
-</dd>
-
-          <dt id="InputParser">
-  <span class="name "><a href="../terminal/InputParser-class.html">InputParser</a></span> 
-
-</dt>
-<dd>
-  Reads VT input as sent by Windows Terminal, conhost (with virtual
-terminal input on) and xterm-style terminals.
-</dd>
-
-          <dt id="KeyEvent">
-  <span class="name "><a href="../terminal/KeyEvent-class.html">KeyEvent</a></span> 
-
-</dt>
-<dd>
-  A key press. For <a href="../terminal/Key.html">Key.char</a>, <a href="../terminal/KeyEvent/char.html">char</a> holds the character typed.
-</dd>
-
-          <dt id="MouseEvent">
-  <span class="name "><a href="../terminal/MouseEvent-class.html">MouseEvent</a></span> 
-
-</dt>
-<dd>
-  A mouse event. <a href="../terminal/MouseEvent/x.html">x</a> and <a href="../terminal/MouseEvent/y.html">y</a> count from 0 at the top left.
-</dd>
-
-          <dt id="PasteEvent">
-  <span class="name "><a href="../terminal/PasteEvent-class.html">PasteEvent</a></span> 
-
-</dt>
-<dd>
-  Text pasted into the terminal (bracketed paste).
-</dd>
-
-          <dt id="Pos">
-  <span class="name "><a href="../flutter_tui/Pos-class.html">Pos</a></span> 
-
-</dt>
-<dd>
-  A place in the text: a line and an offset (UTF-16 code units) in it.
-</dd>
-
-          <dt id="RawWindowsConsole">
-  <span class="name "><a href="../terminal/RawWindowsConsole-class.html">RawWindowsConsole</a></span> 
-
-</dt>
-<dd>
-  Reads the console's keys and mouse, and sets its modes.
-</dd>
-
-          <dt id="Screen">
-  <span class="name "><a href="../terminal/Screen-class.html">Screen</a></span> 
-
-</dt>
-<dd>
-  An off-screen grid of cells, drawn to the terminal one changed row at a
-time so the app never flickers.
-</dd>
-
-          <dt id="Selection">
-  <span class="name "><a href="../flutter_tui/Selection-class.html">Selection</a></span> 
-
-</dt>
-<dd>
-  A selection: <a href="../flutter_tui/Selection/anchor.html">anchor</a> is where it started, <a href="../flutter_tui/Selection/cursor.html">cursor</a> where it ends.
-</dd>
-
-          <dt id="Span">
-  <span class="name "><a href="../flutter_tui/Span-class.html">Span</a></span> 
-
-</dt>
-<dd>
-  A stretch of text from <a href="../flutter_tui/Span/start.html">start</a> up to <a href="../flutter_tui/Span/end.html">end</a>.
-</dd>
-
-          <dt id="Terminal">
-  <span class="name "><a href="../terminal/Terminal-class.html">Terminal</a></span> 
-
-</dt>
-<dd>
-  The real terminal.
-</dd>
-
-      </dl>
-    </section>
-
-    <section class="summary offset-anchor" id="enums">
-      <h2>Enums</h2>
-      <dl>
-          <dt id="Key">
-  <span class="name "><a href="../terminal/Key.html">Key</a></span> 
-
-</dt>
-<dd>
-  A key that isn't plain text.
-</dd>
-
-          <dt id="LineEnding">
-  <span class="name "><a href="../flutter_tui/LineEnding.html">LineEnding</a></span> 
-
-</dt>
-<dd>
-  How lines end in the saved file.
-</dd>
-
-          <dt id="MouseAction">
-  <span class="name "><a href="../terminal/MouseAction.html">MouseAction</a></span> 
-
-</dt>
-<dd>
-  What the mouse did.
-</dd>
-
-          <dt id="TextEncoding">
-  <span class="name "><a href="../flutter_tui/TextEncoding.html">TextEncoding</a></span> 
-
-</dt>
-<dd>
-  How characters are stored in the saved file.
-</dd>
-
-      </dl>
-    </section>
-
-
-
-
-    <section class="summary offset-anchor" id="constants">
-      <h2>Constants</h2>
-      <dl class="properties">
-          <dt id="BACKSPACE_KEY" class="constant">
-    <span class="name "><a href="../flutter_tui/BACKSPACE_KEY-constant.html">BACKSPACE_KEY</a></span>
-  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd>
-  The merge key for Backspace.
-  
-
-</dd>
-
-          <dt id="DELETE_KEY" class="constant">
-    <span class="name "><a href="../flutter_tui/DELETE_KEY-constant.html">DELETE_KEY</a></span>
-  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd>
-  The merge key for Delete.
-  
-
-</dd>
-
-          <dt id="inputRecordSize" class="constant">
-    <span class="name "><a href="../terminal/inputRecordSize-constant.html">inputRecordSize</a></span>
-  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  
-
-</dt>
-<dd>
-  Windows console input, turned into the same bytes other terminals send.
-  
-
-</dd>
-
-          <dt id="TAB_SIZE" class="constant">
-    <span class="name "><a href="../flutter_tui/TAB_SIZE-constant.html">TAB_SIZE</a></span>
-  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  
-
-</dt>
-<dd>
-  How many columns a tab reaches to, unless the caller says otherwise.
-  
-
-</dd>
-
-          <dt id="TYPING_KEY" class="constant">
-    <span class="name "><a href="../flutter_tui/TYPING_KEY-constant.html">TYPING_KEY</a></span>
-  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  
-
-</dt>
-<dd>
-  The merge key for typing text.
-  
-
-</dd>
-
-      </dl>
-    </section>
-
-
-    <section class="summary offset-anchor" id="functions">
-      <h2>Functions</h2>
-      <dl class="callables">
-          <dt id="clustersOf" class="callable">
-  <span class="name"><a href="../flutter_tui/clustersOf.html">clustersOf</a></span><span class="signature">(<wbr><span class="parameter" id="clustersOf-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Each cluster of <code>text</code> in order.
-  
-
-</dd>
-
-          <dt id="clusterStarts" class="callable">
-  <span class="name"><a href="../terminal/clusterStarts.html">clusterStarts</a></span><span class="signature">(<wbr><span class="parameter" id="clusterStarts-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Where each cluster of <code>text</code> starts, followed by <code>text.length</code>.
-  
-
-</dd>
-
-          <dt id="clusterWidth" class="callable">
-  <span class="name"><a href="../flutter_tui/clusterWidth.html">clusterWidth</a></span><span class="signature">(<wbr><span class="parameter" id="clusterWidth-param-cluster"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cluster</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  How many columns one cluster takes: 1, or 2 for wide characters.
-  
-
-</dd>
-
-          <dt id="clusterWidthAt" class="callable">
-  <span class="name"><a href="../terminal/clusterWidthAt.html">clusterWidthAt</a></span><span class="signature">(<wbr><span class="parameter" id="clusterWidthAt-param-cluster"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cluster</span>, </span><span class="parameter" id="clusterWidthAt-param-x"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">x</span>, {</span><span class="parameter" id="clusterWidthAt-param-tabSize"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">tabSize</span> = <span class="default-value">TAB_SIZE</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  How many columns <code>cluster</code> takes when drawn at column <code>x</code>. A tab reaches
-to the next tab stop, every <code>tabSize</code> columns.
-  
-
-</dd>
-
-          <dt id="decodeBytes" class="callable">
-  <span class="name"><a href="../flutter_tui/decodeBytes.html">decodeBytes</a></span><span class="signature">(<wbr><span class="parameter" id="decodeBytes-param-bytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">bytes</span></span>)
-    <span class="returntype parameter">&#8594; <a href="../flutter_tui/DecodedText-class.html">DecodedText</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Reads <code>bytes</code> like Notepad does: a byte order mark wins, then UTF-8,
-and anything that isn't valid UTF-8 is read as ANSI (Windows-1252).
-  
-
-</dd>
-
-          <dt id="detectLineEnding" class="callable">
-  <span class="name"><a href="../flutter_tui/detectLineEnding.html">detectLineEnding</a></span><span class="signature">(<wbr><span class="parameter" id="detectLineEnding-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
-    <span class="returntype parameter">&#8594; <a href="../flutter_tui/LineEnding.html">LineEnding</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  The first kind of line ending in <code>text</code>, or CRLF when there are none.
-  
-
-</dd>
-
-          <dt id="displayGlyph" class="callable">
-  <span class="name"><a href="../terminal/displayGlyph.html">displayGlyph</a></span><span class="signature">(<wbr><span class="parameter" id="displayGlyph-param-cluster"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cluster</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  What to draw for a cluster: control characters become a visible picture.
-  
-
-</dd>
-
-          <dt id="encodeText" class="callable">
-  <span class="name"><a href="../flutter_tui/encodeText.html">encodeText</a></span><span class="signature">(<wbr><span class="parameter" id="encodeText-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="encodeText-param-ending"><span class="type-annotation"><a href="../flutter_tui/LineEnding.html">LineEnding</a></span> <span class="parameter-name">ending</span>, </span><span class="parameter" id="encodeText-param-encoding"><span class="type-annotation"><a href="../flutter_tui/TextEncoding.html">TextEncoding</a></span> <span class="parameter-name">encoding</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a>?</span>
-  </span>
-  
-
-</dt>
-<dd>
-  <code>text</code> (lines split by <code>\n</code>) as file bytes.
-  
-
-</dd>
-
-          <dt id="fitText" class="callable">
-  <span class="name"><a href="../flutter_tui/fitText.html">fitText</a></span><span class="signature">(<wbr><span class="parameter" id="fitText-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="fitText-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span>, {</span><span class="parameter" id="fitText-param-keepEnd"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">keepEnd</span> = <span class="default-value">false</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  <code>text</code> cut to <code>width</code> columns, ending in "…" when it was longer. With
-<code>keepEnd</code> the end is kept instead, which suits folder paths.dart.
-  
-
-</dd>
-
-          <dt id="lowerBound" class="callable">
-  <span class="name"><a href="../terminal/lowerBound.html">lowerBound</a></span><span class="signature">(<wbr><span class="parameter" id="lowerBound-param-list"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">list</span>, </span><span class="parameter" id="lowerBound-param-value"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">value</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  The first index in the sorted <code>list</code> whose value is at least <code>value</code>.
-  
-
-</dd>
-
-          <dt id="nextBoundary" class="callable">
-  <span class="name"><a href="../terminal/nextBoundary.html">nextBoundary</a></span><span class="signature">(<wbr><span class="parameter" id="nextBoundary-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="nextBoundary-param-column"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">column</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  The cluster boundary after <code>column</code>.
-  
-
-</dd>
-
-          <dt id="normalizeNewlines" class="callable">
-  <span class="name"><a href="../flutter_tui/normalizeNewlines.html">normalizeNewlines</a></span><span class="signature">(<wbr><span class="parameter" id="normalizeNewlines-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  <code>text</code> with every CR LF and lone CR turned into LF.
-  
-
-</dd>
-
-          <dt id="prevBoundary" class="callable">
-  <span class="name"><a href="../terminal/prevBoundary.html">prevBoundary</a></span><span class="signature">(<wbr><span class="parameter" id="prevBoundary-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="prevBoundary-param-column"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">column</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  The cluster boundary before <code>column</code>.
-  
-
-</dd>
-
-          <dt id="textWidth" class="callable">
-  <span class="name"><a href="../flutter_tui/textWidth.html">textWidth</a></span><span class="signature">(<wbr><span class="parameter" id="textWidth-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  The width of <code>text</code> in columns, with tabs expanded from column 0.
-  
-
-</dd>
-
-          <dt id="wrapWords" class="callable">
-  <span class="name"><a href="../flutter_tui/wrapWords.html">wrapWords</a></span><span class="signature">(<wbr><span class="parameter" id="wrapWords-param-text"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="wrapWords-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">width</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Splits <code>text</code> into lines of at most <code>width</code> columns at spaces.
-  
-
-</dd>
-
-          <dt id="writeSafely" class="callable">
-  <span class="name"><a href="../flutter_tui/writeSafely.html">writeSafely</a></span><span class="signature">(<wbr><span class="parameter" id="writeSafely-param-path"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">path</span>, </span><span class="parameter" id="writeSafely-param-bytes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span> <span class="parameter-name">bytes</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
-  
-
-</dt>
-<dd>
-  Saves <code>bytes</code> as <code>path</code> by writing a temporary file first, so a crash
-never leaves half a script behind.
-  
-
-</dd>
-
-      </dl>
-    </section>
-
-
-  </div> <!-- /.main-content -->
-  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
-    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
-<header id="header-search-sidebar" class="hidden-l">
-  <form class="search-sidebar" role="search">
-    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
-  </form>
-</header>
-<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
-    <li><a href="../index.html">flutter_tui</a></li>
-    <li class="self-crumb">terminal.dart</li>
-</ol>
-
-    <h5><span class="package-name">flutter_tui</span> <span class="package-kind">package</span></h5>
-    <ol>
-      <li class="section-title">Libraries</li>
-      <li><a href="../flutter_tui/">flutter_tui</a></li>
-      <li><a href="../terminal/">terminal</a></li>
-      <li><a href="../testing/">testing</a></li>
-</ol>
-
-  </div>
-  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
-    <h5>terminal library</h5>
-  </div><!--/sidebar-offcanvas-right-->
+</div><div class="meta"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/terminal.dart#L9" target="_blank" rel="noopener">View source</a></div><h2 id="group-terminal">Terminal</h2><div class="cards"><a class="card" href="../flutter_tui/Clipboard.html"><span class="card-name">Clipboard</span><div class="card-doc">Copies by sending the text to the terminal, and pastes by asking PowerShell (Windows) or wl-paste/xclip (Linux).</div></a><a class="card" href="../terminal/ConsoleInputTranslator.html"><span class="card-name">ConsoleInputTranslator</span><div class="card-doc">Turns console records into VT bytes.</div></a><a class="card" href="../terminal/InputEvent.html"><span class="card-name">InputEvent</span><div class="card-doc">Something the user did.</div></a><a class="card" href="../terminal/InputParser.html"><span class="card-name">InputParser</span><div class="card-doc">Reads VT input as sent by Windows Terminal, conhost (with virtual terminal input on) and xterm-style terminals.</div></a><a class="card" href="../terminal/Key.html"><span class="card-name">Key</span><span class="badge kind">enum</span><div class="card-doc">A key that isn&#39;t plain text.</div></a><a class="card" href="../terminal/KeyEvent.html"><span class="card-name">KeyEvent</span><div class="card-doc">A key press.</div></a><a class="card" href="../terminal/MouseAction.html"><span class="card-name">MouseAction</span><span class="badge kind">enum</span><div class="card-doc">What the mouse did.</div></a><a class="card" href="../terminal/MouseEvent.html"><span class="card-name">MouseEvent</span><div class="card-doc">A mouse event.</div></a><a class="card" href="../terminal/PasteEvent.html"><span class="card-name">PasteEvent</span><div class="card-doc">Text pasted into the terminal (bracketed paste).</div></a><a class="card" href="../terminal/RawWindowsConsole.html"><span class="card-name">RawWindowsConsole</span><div class="card-doc">Reads the console&#39;s keys and mouse, and sets its modes.</div></a><a class="card" href="../terminal/Screen.html"><span class="card-name">Screen</span><div class="card-doc">An off-screen grid of cells, drawn to the terminal one changed row at a time so the app never flickers.</div></a><a class="card" href="../terminal/Terminal.html"><span class="card-name">Terminal</span><div class="card-doc">The real terminal.</div></a></div><h2 id="group-text">Text</h2><div class="cards"><a class="card" href="../flutter_tui/DecodedText.html"><span class="card-name">DecodedText</span><div class="card-doc">A file&#39;s text, with its line ending and encoding worked out.</div></a><a class="card" href="../flutter_tui/Document.html"><span class="card-name">Document</span><div class="card-doc">The lines of text, kept without line endings, plus the undo history.</div></a><a class="card" href="../flutter_tui/LineEnding.html"><span class="card-name">LineEnding</span><span class="badge kind">enum</span><div class="card-doc">How lines end in the saved file.</div></a><a class="card" href="../flutter_tui/Pos.html"><span class="card-name">Pos</span><div class="card-doc">A place in the text: a line and an offset (UTF-16 code units) in it.</div></a><a class="card" href="../flutter_tui/Selection.html"><span class="card-name">Selection</span><div class="card-doc">A selection: anchor is where it started, cursor where it ends.</div></a><a class="card" href="../flutter_tui/Span.html"><span class="card-name">Span</span><div class="card-doc">A stretch of text from start up to end.</div></a><a class="card" href="../flutter_tui/TextEncoding.html"><span class="card-name">TextEncoding</span><span class="badge kind">enum</span><div class="card-doc">How characters are stored in the saved file.</div></a></div><h2 id="functions">Functions</h2><section class="member" id="clusterStarts"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a>&gt; <span class="name">clusterStarts</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>)</code><a class="anchor" href="#clusterStarts" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Where each cluster of <code>text</code> starts, followed by <code>text.length</code>.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L27" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="clusterWidth"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">clusterWidth</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">cluster</span>)</code><a class="anchor" href="#clusterWidth" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>How many columns one cluster takes: 1, or 2 for wide characters.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L93" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="clusterWidthAt"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">clusterWidthAt</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">cluster</span>, <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">x</span>, {<a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">tabSize</span> = TAB_SIZE})</code><a class="anchor" href="#clusterWidthAt" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>How many columns <code>cluster</code> takes when drawn at column <code>x</code>. A tab reaches
+to the next tab stop, every <code>tabSize</code> columns.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L103" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="clustersOf"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/Iterable-class.html" target="_blank" rel="noopener">Iterable</a>&lt;<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a>&gt; <span class="name">clustersOf</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>)</code><a class="anchor" href="#clustersOf" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Each cluster of <code>text</code> in order.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L85" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="decodeBytes"><div class="sig"><code><a class="t" href="../flutter_tui/DecodedText.html">DecodedText</a> <span class="name">decodeBytes</span>(<a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a>&gt; <span class="pn">bytes</span>)</code><a class="anchor" href="#decodeBytes" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Reads <code>bytes</code> like Notepad does: a byte order mark wins, then UTF-8,
+and anything that isn't valid UTF-8 is read as ANSI (Windows-1252).</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/file_io.dart#L79" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="detectLineEnding"><div class="sig"><code><a class="t" href="../flutter_tui/LineEnding.html">LineEnding</a> <span class="name">detectLineEnding</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>)</code><a class="anchor" href="#detectLineEnding" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The first kind of line ending in <code>text</code>, or CRLF when there are none.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/file_io.dart#L111" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="displayGlyph"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="name">displayGlyph</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">cluster</span>)</code><a class="anchor" href="#displayGlyph" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>What to draw for a cluster: control characters become a visible picture.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L110" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="encodeText"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-typed_data/Uint8List-class.html" target="_blank" rel="noopener">Uint8List</a>? <span class="name">encodeText</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>, <a class="t" href="../flutter_tui/LineEnding.html">LineEnding</a> <span class="pn">ending</span>, <a class="t" href="../flutter_tui/TextEncoding.html">TextEncoding</a> <span class="pn">encoding</span>)</code><a class="anchor" href="#encodeText" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p><code>text</code> (lines split by <code>\n</code>) as file bytes.</p>
+<p>Gives back null when <code>encoding</code> is ANSI and the text has characters ANSI
+can't hold.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/file_io.dart#L125" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="fitText"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="name">fitText</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>, <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">width</span>, {<a class="t" href="https://api.dart.dev/dart-core/bool-class.html" target="_blank" rel="noopener">bool</a> <span class="pn">keepEnd</span> = <span class="k">false</span>})</code><a class="anchor" href="#fitText" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p><code>text</code> cut to <code>width</code> columns, ending in &quot;…&quot; when it was longer. With
+<code>keepEnd</code> the end is kept instead, which suits folder paths.dart.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L134" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="lowerBound"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">lowerBound</span>(<a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a>&gt; <span class="pn">list</span>, <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">value</span>)</code><a class="anchor" href="#lowerBound" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The first index in the sorted <code>list</code> whose value is at least <code>value</code>.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L53" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="nextBoundary"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">nextBoundary</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>, <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">column</span>)</code><a class="anchor" href="#nextBoundary" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The cluster boundary after <code>column</code>.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L69" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="normalizeNewlines"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="name">normalizeNewlines</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>)</code><a class="anchor" href="#normalizeNewlines" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p><code>text</code> with every CR LF and lone CR turned into LF.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/document.dart#L273" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="prevBoundary"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">prevBoundary</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>, <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">column</span>)</code><a class="anchor" href="#prevBoundary" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The cluster boundary before <code>column</code>.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L77" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="textWidth"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">textWidth</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>)</code><a class="anchor" href="#textWidth" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The width of <code>text</code> in columns, with tabs expanded from column 0.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L123" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="wrapWords"><div class="sig"><code><a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a>&gt; <span class="name">wrapWords</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">text</span>, <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="pn">width</span>)</code><a class="anchor" href="#wrapWords" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Splits <code>text</code> into lines of at most <code>width</code> columns at spaces.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L151" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="writeSafely"><div class="sig"><code><span class="k">void</span> <span class="name">writeSafely</span>(<a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="pn">path</span>, <a class="t" href="https://api.dart.dev/dart-core/List-class.html" target="_blank" rel="noopener">List</a>&lt;<a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a>&gt; <span class="pn">bytes</span>)</code><a class="anchor" href="#writeSafely" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Saves <code>bytes</code> as <code>path</code> by writing a temporary file first, so a crash
+never leaves half a script behind.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/file_io.dart#L213" target="_blank" rel="noopener">View source</a></div></section><h2 id="constants">Constants</h2><section class="member" id="BACKSPACE_KEY"><div class="sig"><code><span class="k">const</span> <a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="name">BACKSPACE_KEY</span></code><a class="anchor" href="#BACKSPACE_KEY" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The merge key for Backspace.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/document.dart#L16" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="DELETE_KEY"><div class="sig"><code><span class="k">const</span> <a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="name">DELETE_KEY</span></code><a class="anchor" href="#DELETE_KEY" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The merge key for Delete.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/document.dart#L19" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="TAB_SIZE"><div class="sig"><code><span class="k">const</span> <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">TAB_SIZE</span></code><a class="anchor" href="#TAB_SIZE" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>How many columns a tab reaches to, unless the caller says otherwise.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/text_width.dart#L11" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="TYPING_KEY"><div class="sig"><code><span class="k">const</span> <a class="t" href="https://api.dart.dev/dart-core/String-class.html" target="_blank" rel="noopener">String</a> <span class="name">TYPING_KEY</span></code><a class="anchor" href="#TYPING_KEY" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>The merge key for typing text.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/text/document.dart#L13" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="inputRecordSize"><div class="sig"><code><span class="k">const</span> <a class="t" href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int</a> <span class="name">inputRecordSize</span></code><a class="anchor" href="#inputRecordSize" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Windows console input, turned into the same bytes other terminals send.</p>
+<p>On Windows the app reads the keyboard and mouse as &quot;input records&quot; (see
+<code>terminal.dart</code> for why). Each record is a small block of bytes laid
+out like Windows' INPUT_RECORD struct. <a href="../terminal/ConsoleInputTranslator.html"><code>ConsoleInputTranslator</code></a> reads
+them and writes out the matching VT text, like <code>ESC [ A</code> for Up, so
+<a href="../terminal/InputParser.html"><code>InputParser</code></a> can treat every terminal the same.
+The size of one INPUT_RECORD in bytes.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/terminal/console_input.dart#L16" target="_blank" rel="noopener">View source</a></div></section>
+<div class="footer">Generated by doc_gen</div>
 </main>
-<footer>
-  <span class="no-break">
-    flutter_tui
-      1.0.0
-  </span>
-  
-</footer>
-
-
-<script src="../static-assets/highlight.pack.js?v1"></script>
-<script src="../static-assets/docs.dart.js"></script>
-
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><input class="toc-filter" type="search" placeholder="Filter this page" aria-label="Filter this page" autocomplete="off" spellcheck="false"><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#group-terminal">Terminal</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#group-text">Text</a></div></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Functions"></button><a href="#functions">Functions</a><span class="count">16</span></div><ul class="toc-items"><li><a href="#clusterStarts">clusterStarts</a></li><li><a href="#clusterWidth">clusterWidth</a></li><li><a href="#clusterWidthAt">clusterWidthAt</a></li><li><a href="#clustersOf">clustersOf</a></li><li><a href="#decodeBytes">decodeBytes</a></li><li><a href="#detectLineEnding">detectLineEnding</a></li><li><a href="#displayGlyph">displayGlyph</a></li><li><a href="#encodeText">encodeText</a></li><li><a href="#fitText">fitText</a></li><li><a href="#lowerBound">lowerBound</a></li><li><a href="#nextBoundary">nextBoundary</a></li><li><a href="#normalizeNewlines">normalizeNewlines</a></li><li><a href="#prevBoundary">prevBoundary</a></li><li><a href="#textWidth">textWidth</a></li><li><a href="#wrapWords">wrapWords</a></li><li><a href="#writeSafely">writeSafely</a></li></ul></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Constants"></button><a href="#constants">Constants</a><span class="count">5</span></div><ul class="toc-items"><li><a href="#BACKSPACE_KEY">BACKSPACE_KEY</a></li><li><a href="#DELETE_KEY">DELETE_KEY</a></li><li><a href="#TAB_SIZE">TAB_SIZE</a></li><li><a href="#TYPING_KEY">TYPING_KEY</a></li><li><a href="#inputRecordSize">inputRecordSize</a></li></ul></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
 </body>
 </html>
-

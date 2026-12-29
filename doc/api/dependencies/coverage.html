@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coverage – flutter_tui</title>
+<meta name="description" content="Coverage data manipulation and formatting">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams>
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html" class="current">Dependencies</a></li></ul><div id="nav"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> / <a href="../dependencies.html">Dependencies</a></div><h1>coverage <span class="badge kind">Transitive</span></h1><p class="lead">Coverage data manipulation and formatting</p><h2 id="about">About</h2><table class="props"><tbody><tr><th>Version</th><td>1.16.2</td></tr><tr><th>Source</th><td><a href="https://pub.dev/packages/coverage" target="_blank" rel="noopener">pub.dev</a></td></tr><tr><th>API docs</th><td><a href="https://pub.dev/documentation/coverage/1.16.2/" target="_blank" rel="noopener">https://pub.dev/documentation/coverage/1.16.2/</a></td></tr><tr><th>Repository</th><td><a href="https://github.com/dart-lang/tools/tree/main/pkgs/coverage" target="_blank" rel="noopener">https://github.com/dart-lang/tools/tree/main/pkgs/coverage</a></td></tr><tr><th>License</th><td>BSD-3-Clause</td></tr><tr><th>Dart SDK</th><td><code>^3.9.0</code></td></tr><tr><th>Why it's here</th><td>flutter_tui → <a href="../dependencies/test.html">test</a> → <a href="../dependencies/coverage.html">coverage</a></td></tr></tbody></table><h2 id="graph">Graph</h2><p class="muted">What needs coverage, and what it needs.</p><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph LR
+  P0[&quot;coverage&quot;]
+  P1[&quot;test&quot;]
+  P2[&quot;test_core&quot;]
+  P3[&quot;args&quot;]
+  P4[&quot;cli_config&quot;]
+  P5[&quot;cli_util&quot;]
+  P6[&quot;glob&quot;]
+  P7[&quot;logging&quot;]
+  P8[&quot;meta&quot;]
+  P9[&quot;package_config&quot;]
+  P10[&quot;path&quot;]
+  P11[&quot;source_maps&quot;]
+  P12[&quot;stack_trace&quot;]
+  P13[&quot;vm_service&quot;]
+  P14[&quot;yaml&quot;]
+  P1 --&gt; P0
+  P2 --&gt; P0
+  P0 --&gt; P3
+  P0 --&gt; P4
+  P0 --&gt; P5
+  P0 --&gt; P6
+  P0 --&gt; P7
+  P0 --&gt; P8
+  P0 --&gt; P9
+  P0 --&gt; P10
+  P0 --&gt; P11
+  P0 --&gt; P12
+  P0 --&gt; P13
+  P0 --&gt; P14
+  click P1 &quot;../dependencies/test.html&quot;
+  click P2 &quot;../dependencies/test_core.html&quot;
+  click P3 &quot;../dependencies/args.html&quot;
+  click P4 &quot;../dependencies/cli_config.html&quot;
+  click P5 &quot;../dependencies/cli_util.html&quot;
+  click P6 &quot;../dependencies/glob.html&quot;
+  click P7 &quot;../dependencies/logging.html&quot;
+  click P8 &quot;../dependencies/meta.html&quot;
+  click P9 &quot;../dependencies/package_config.html&quot;
+  click P10 &quot;../dependencies/path.html&quot;
+  click P11 &quot;../dependencies/source_maps.html&quot;
+  click P12 &quot;../dependencies/stack_trace.html&quot;
+  click P13 &quot;../dependencies/vm_service.html&quot;
+  click P14 &quot;../dependencies/yaml.html&quot;
+  style P0 stroke-width:3px
+</code></pre></div><h2 id="needs">Depends on</h2><ul class="list"><li><a href="../dependencies/args.html">args</a> <code>^2.5.0</code></li><li><a href="../dependencies/cli_config.html">cli_config</a> <code>^0.2.0</code></li><li><a href="../dependencies/cli_util.html">cli_util</a> <code>^0.6.0</code></li><li><a href="../dependencies/glob.html">glob</a> <code>^2.1.2</code></li><li><a href="../dependencies/logging.html">logging</a> <code>^1.0.0</code></li><li><a href="../dependencies/meta.html">meta</a> <code>^1.0.2</code></li><li><a href="../dependencies/package_config.html">package_config</a> <code>&gt;=2.0.0 &lt;4.0.0</code></li><li><a href="../dependencies/path.html">path</a> <code>^1.8.0</code></li><li><a href="../dependencies/source_maps.html">source_maps</a> <code>^0.10.10</code></li><li><a href="../dependencies/stack_trace.html">stack_trace</a> <code>^1.10.0</code></li><li><a href="../dependencies/vm_service.html">vm_service</a> <code>&gt;=14.2.2 &lt;16.0.0</code></li><li><a href="../dependencies/yaml.html">yaml</a> <code>^3.1.3</code></li></ul><h2 id="needed-by">Needed by</h2><ul class="list"><li><a href="../dependencies/test.html">test</a> <code>^1.15.0</code></li><li><a href="../dependencies/test_core.html">test_core</a> <code>^1.15.0</code></li></ul>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#about">About</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#graph">Graph</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#needs">Depends on (12)</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#needed-by">Needed by (2)</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

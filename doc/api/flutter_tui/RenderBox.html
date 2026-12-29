@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenderBox class – flutter_tui</title>
+<meta name="description" content="The usual kind of render object: a rectangle.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams data-library="flutter_tui">
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html">Dependencies</a></li></ul><div id="nav" data-current="flutter_tui"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> › <a href="index.html">flutter_tui</a></div><div class="title-row"><h1>RenderBox</h1><span class="badge kind">class</span><span class="badge kind">abstract</span></div><div class="decl"><span class="k">abstract</span> <span class="k">class</span> <span class="name">RenderBox</span>
+    <span class="k">extends</span> <a class="t" href="../flutter_tui/RenderObject.html">RenderObject</a></div><div class="doc"><p>The usual kind of render object: a rectangle. (In this toolkit every
+render object is a box; the name matches Flutter.)</p>
+</div><div class="meta"><span>Library: <a href="index.html">flutter_tui</a></span><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/rendering/object.dart#L181" target="_blank" rel="noopener">View source</a></div><h2 id="hierarchy">Hierarchy</h2><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph BT
+  nRenderBox[&quot;RenderBox&quot;]
+  nRenderObject[&quot;RenderObject&quot;]
+  nRenderBox --&gt; nRenderObject
+  nRenderConstrainedBox[&quot;RenderConstrainedBox&quot;]
+  nRenderConstrainedBox --&gt; nRenderBox
+  click nRenderConstrainedBox &quot;../flutter_tui/RenderConstrainedBox.html&quot;
+  nRenderDecoratedBox[&quot;RenderDecoratedBox&quot;]
+  nRenderDecoratedBox --&gt; nRenderBox
+  click nRenderDecoratedBox &quot;../flutter_tui/RenderDecoratedBox.html&quot;
+  nRenderFixedExtentList[&quot;RenderFixedExtentList&quot;]
+  nRenderFixedExtentList --&gt; nRenderBox
+  click nRenderFixedExtentList &quot;../flutter_tui/RenderFixedExtentList.html&quot;
+  nRenderFlex[&quot;RenderFlex&quot;]
+  nRenderFlex --&gt; nRenderBox
+  click nRenderFlex &quot;../flutter_tui/RenderFlex.html&quot;
+  nRenderIntrinsicWidth[&quot;RenderIntrinsicWidth&quot;]
+  nRenderIntrinsicWidth --&gt; nRenderBox
+  click nRenderIntrinsicWidth &quot;../flutter_tui/RenderIntrinsicWidth.html&quot;
+  nRenderPadding[&quot;RenderPadding&quot;]
+  nRenderPadding --&gt; nRenderBox
+  click nRenderPadding &quot;../flutter_tui/RenderPadding.html&quot;
+  nRenderParagraph[&quot;RenderParagraph&quot;]
+  nRenderParagraph --&gt; nRenderBox
+  click nRenderParagraph &quot;../flutter_tui/RenderParagraph.html&quot;
+  nRenderPositionedBox[&quot;RenderPositionedBox&quot;]
+  nRenderPositionedBox --&gt; nRenderBox
+  click nRenderPositionedBox &quot;../flutter_tui/RenderPositionedBox.html&quot;
+  nRenderProxyBox[&quot;RenderProxyBox&quot;]
+  nRenderProxyBox --&gt; nRenderBox
+  click nRenderProxyBox &quot;../flutter_tui/RenderProxyBox.html&quot;
+  nRenderStack[&quot;RenderStack&quot;]
+  nRenderStack --&gt; nRenderBox
+  click nRenderStack &quot;../flutter_tui/RenderStack.html&quot;
+  nRenderView[&quot;RenderView&quot;]
+  nRenderView --&gt; nRenderBox
+  click nRenderView &quot;../flutter_tui/RenderView.html&quot;
+  nRenderViewport[&quot;RenderViewport&quot;]
+  nRenderViewport --&gt; nRenderBox
+  click nRenderViewport &quot;../flutter_tui/RenderViewport.html&quot;
+  style nRenderBox stroke-width:3px
+</code></pre></div><p><code><span class="t">Object</span></code> › <code><a class="t" href="../flutter_tui/RenderObject.html">RenderObject</a></code> › <code><strong>RenderBox</strong></code></p><h3>Subtypes</h3><div class="cards"><a class="card" href="../flutter_tui/RenderConstrainedBox.html"><span class="card-name">RenderConstrainedBox</span><div class="card-doc">Adds extra limits to the constraints given to its child.</div></a><a class="card" href="../flutter_tui/RenderDecoratedBox.html"><span class="card-name">RenderDecoratedBox</span><div class="card-doc">Paints a BoxDecoration (background, border and title) and lays the child out inside the border.</div></a><a class="card" href="../flutter_tui/RenderFixedExtentList.html"><span class="card-name">RenderFixedExtentList</span><div class="card-doc">Lays out children of a fixed height one under another, for lazy lists: it is as tall as itemCount items, but only has children for the items from firstIndex on.</div></a><a class="card" href="../flutter_tui/RenderFlex.html"><span class="card-name">RenderFlex</span><div class="card-doc">Lays children out in a row or column, sharing spare room between the flexible ones (the engine behind Row and Column).</div></a><a class="card" href="../flutter_tui/RenderIntrinsicWidth.html"><span class="card-name">RenderIntrinsicWidth</span><div class="card-doc">Lets its child size itself freely, then makes it as wide as that (so a column with stretch can be as wide as its widest child).</div></a><a class="card" href="../flutter_tui/RenderPadding.html"><span class="card-name">RenderPadding</span><div class="card-doc">Space around a child.</div></a><a class="card" href="../flutter_tui/RenderParagraph.html"><span class="card-name">RenderParagraph</span><div class="card-doc">Lays out and paints styled text, wrapping at spaces.</div></a><a class="card" href="../flutter_tui/RenderPositionedBox.html"><span class="card-name">RenderPositionedBox</span><div class="card-doc">Places its child inside itself by an Alignment.</div></a><a class="card" href="../flutter_tui/RenderProxyBox.html"><span class="card-name">RenderProxyBox</span><div class="card-doc">Lays out its child with the same constraints and takes its size.</div></a><a class="card" href="../flutter_tui/RenderStack.html"><span class="card-name">RenderStack</span><div class="card-doc">Paints children on top of each other (the engine behind Stack).</div></a><a class="card" href="../flutter_tui/RenderView.html"><span class="card-name">RenderView</span><div class="card-doc">The root of the render tree: exactly the screen&#39;s size.</div></a><a class="card" href="../flutter_tui/RenderViewport.html"><span class="card-name">RenderViewport</span><div class="card-doc">Shows part of a child that may be bigger than itself, scrolled by a ScrollController.</div></a></div><details class="inherited" id="inherited"><summary>20 inherited members</summary><div class="from">From <code><a class="t" href="../flutter_tui/RenderObject.html">RenderObject</a></code>: <a href="../flutter_tui/RenderObject.html#adoptChild"><code>adoptChild</code></a> <a href="../flutter_tui/RenderObject.html#constraints"><code>constraints</code></a> <a href="../flutter_tui/RenderObject.html#globalToLocal"><code>globalToLocal</code></a> <a href="../flutter_tui/RenderObject.html#handleEvent"><code>handleEvent</code></a> <a href="../flutter_tui/RenderObject.html#hitTest"><code>hitTest</code></a> <a href="../flutter_tui/RenderObject.html#layout"><code>layout</code></a> <a href="../flutter_tui/RenderObject.html#localToGlobal"><code>localToGlobal</code></a> <a href="../flutter_tui/RenderObject.html#markNeedsLayout"><code>markNeedsLayout</code></a> <a href="../flutter_tui/RenderObject.html#markNeedsPaint"><code>markNeedsPaint</code></a> <a href="../flutter_tui/RenderObject.html#paint"><code>paint</code></a> <a href="../flutter_tui/RenderObject.html#paintAt"><code>paintAt</code></a> <a href="../flutter_tui/RenderObject.html#paintBounds"><code>paintBounds</code></a> <a href="../flutter_tui/RenderObject.html#parent"><code>parent</code></a> <a href="../flutter_tui/RenderObject.html#parentData"><code>parentData</code></a> <a href="../flutter_tui/RenderObject.html#performLayout"><code>performLayout</code></a> <a href="../flutter_tui/RenderObject.html#setupParentData"><code>setupParentData</code></a> <a href="../flutter_tui/RenderObject.html#showOnScreen"><code>showOnScreen</code></a> <a href="../flutter_tui/RenderObject.html#size"><code>size</code></a> <a href="../flutter_tui/RenderObject.html#visitChildren"><code>visitChildren</code></a> <a href="../flutter_tui/RenderObject.html#wasPainted"><code>wasPainted</code></a></div></details>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#hierarchy">Hierarchy</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#inherited">Inherited</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

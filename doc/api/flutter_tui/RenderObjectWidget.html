@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenderObjectWidget class – flutter_tui</title>
+<meta name="description" content="A widget with its own render object, which does the layout and painting.">
+<meta name="generator" content="doc_gen">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('doc-gen-theme')}catch(e){}t=t||d.getAttribute('data-theme-default');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-diagrams data-library="flutter_tui">
+<header class="topbar">
+<button class="icon-btn menu-toggle" type="button" aria-label="Menu">&#9776;</button>
+<a class="brand" href="../index.html">flutter_tui</a><span class="version">1.0.0</span>
+<div class="search"><input id="search" type="search" placeholder="Search   /  or  Ctrl K" autocomplete="off" spellcheck="false" aria-label="Search"><div id="search-results" hidden></div></div>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light and dark">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="sidebar"><ul><li><a href="../index.html">Overview</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../examples.html">Examples</a></li><li><a href="../coverage.html">Coverage</a></li><li><a href="../graph.html">Library graph</a></li><li><a href="../dependencies.html">Dependencies</a></li></ul><div id="nav" data-current="flutter_tui"></div><noscript><p class="muted">Turn on JavaScript for the library list, or go to the <a href="../index.html#api">overview</a>.</p></noscript></nav>
+<main class="content">
+<div class="crumbs"><a href="../index.html">flutter_tui</a> › <a href="index.html">flutter_tui</a></div><div class="title-row"><h1>RenderObjectWidget</h1><span class="badge kind">widget</span><span class="badge kind">abstract</span></div><div class="decl"><span class="k">abstract</span> <span class="k">class</span> <span class="name">RenderObjectWidget</span>
+    <span class="k">extends</span> <a class="t" href="../flutter_tui/Widget.html">Widget</a></div><div class="doc"><p>A widget with its own render object, which does the layout and
+painting.</p>
+</div><div class="meta"><span>Library: <a href="index.html">flutter_tui</a></span><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L148" target="_blank" rel="noopener">View source</a></div><h2 id="usage">Usage</h2><div class="code-block" data-lang="dart"><button class="copy" type="button" title="Copy">Copy</button><pre><code><span class="t">RenderObjectWidget</span>()</code></pre></div><h2 id="hierarchy">Hierarchy</h2><div class="code-block" data-lang="mermaid"><button class="copy" type="button" title="Copy">Copy</button><pre><code>graph BT
+  nRenderObjectWidget[&quot;RenderObjectWidget&quot;]
+  nWidget[&quot;Widget&quot;]
+  nRenderObjectWidget --&gt; nWidget
+  nLayoutBuilder[&quot;LayoutBuilder&quot;]
+  nLayoutBuilder --&gt; nRenderObjectWidget
+  click nLayoutBuilder &quot;../flutter_tui/LayoutBuilder.html&quot;
+  nLeafRenderObjectWidget[&quot;LeafRenderObjectWidget&quot;]
+  nLeafRenderObjectWidget --&gt; nRenderObjectWidget
+  click nLeafRenderObjectWidget &quot;../flutter_tui/LeafRenderObjectWidget.html&quot;
+  nMultiChildRenderObjectWidget[&quot;MultiChildRenderObjectWidget&quot;]
+  nMultiChildRenderObjectWidget --&gt; nRenderObjectWidget
+  click nMultiChildRenderObjectWidget &quot;../flutter_tui/MultiChildRenderObjectWidget.html&quot;
+  nSingleChildRenderObjectWidget[&quot;SingleChildRenderObjectWidget&quot;]
+  nSingleChildRenderObjectWidget --&gt; nRenderObjectWidget
+  click nSingleChildRenderObjectWidget &quot;../flutter_tui/SingleChildRenderObjectWidget.html&quot;
+  style nRenderObjectWidget stroke-width:3px
+</code></pre></div><p><code><span class="t">Object</span></code> › <code><a class="t" href="../flutter_tui/Widget.html">Widget</a></code> › <code><strong>RenderObjectWidget</strong></code></p><h3>Subtypes</h3><div class="cards"><a class="card" href="../flutter_tui/LayoutBuilder.html"><span class="card-name">LayoutBuilder</span><div class="card-doc">Builds its child during layout, when the parent&#39;s constraints are known.</div></a><a class="card" href="../flutter_tui/LeafRenderObjectWidget.html"><span class="card-name">LeafRenderObjectWidget</span><div class="card-doc">A RenderObjectWidget with no children.</div></a><a class="card" href="../flutter_tui/MultiChildRenderObjectWidget.html"><span class="card-name">MultiChildRenderObjectWidget</span><div class="card-doc">A RenderObjectWidget with a list of children.</div></a><a class="card" href="../flutter_tui/SingleChildRenderObjectWidget.html"><span class="card-name">SingleChildRenderObjectWidget</span><div class="card-doc">A RenderObjectWidget with one child.</div></a></div><h2 id="constructors">Constructors</h2><section class="member" id="new"><div class="sig"><code><span class="k">const</span> <span class="name">RenderObjectWidget</span>({<a class="t" href="../flutter_tui/Key.html">Key</a>? <span class="pn">key</span>})</code><a class="anchor" href="#new" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Lets subclasses be <code>const</code>.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L150" target="_blank" rel="noopener">View source</a></div></section><h2 id="methods">Methods</h2><section class="member" id="createRenderObject"><div class="sig"><code><a class="t" href="../flutter_tui/RenderObject.html">RenderObject</a> <span class="name">createRenderObject</span>(<a class="t" href="../flutter_tui/BuildContext.html">BuildContext</a> <span class="pn">context</span>)</code><a class="anchor" href="#createRenderObject" aria-label="Link to this">#</a></div><div class="badges"><span class="badge">abstract</span></div><div class="doc"><p>Makes the render object.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L153" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="didUnmountRenderObject"><div class="sig"><code><span class="k">void</span> <span class="name">didUnmountRenderObject</span>(<a class="t" href="../flutter_tui/RenderObject.html">RenderObject</a> <span class="pn">renderObject</span>)</code><a class="anchor" href="#didUnmountRenderObject" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Called when the render object leaves the tree.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L162" target="_blank" rel="noopener">View source</a></div></section><section class="member" id="updateRenderObject"><div class="sig"><code><span class="k">void</span> <span class="name">updateRenderObject</span>(<a class="t" href="../flutter_tui/BuildContext.html">BuildContext</a> <span class="pn">context</span>, <a class="t" href="../flutter_tui/RenderObject.html">RenderObject</a> <span class="pn">renderObject</span>)</code><a class="anchor" href="#updateRenderObject" aria-label="Link to this">#</a></div><div class="badges"></div><div class="doc"><p>Copies this widget's settings onto an existing render object.</p>
+</div><div class="foot"><a href="https://git.recollect.cc/sebas/flutter_tui/src/branch/master/lib/src/widgets/framework.dart#L156" target="_blank" rel="noopener">View source</a></div></section><details class="inherited" id="inherited"><summary>3 inherited members</summary><div class="from">From <code><a class="t" href="../flutter_tui/Widget.html">Widget</a></code>: <a href="../flutter_tui/Widget.html#createElement"><code>createElement</code></a> <a href="../flutter_tui/Widget.html#key"><code>key</code></a> <a href="../flutter_tui/Widget.html#toString"><code>toString</code></a></div></details><h2 id="used-in">Used in</h2><ul class="list"><li><a href="../flutter_tui/RenderObjectElement.html#update"><code>RenderObjectElement.update</code></a> <span class="muted">takes one</span></li></ul>
+<div class="footer">Generated by doc_gen</div>
+</main>
+<aside class="toc"><div class="toc-head"><span class="side-title">On this page</span><button class="toc-top" type="button" title="Back to top">Top &#8593;</button></div><ul class="toc-list"><li class="toc-sec"><div class="toc-row"><a href="#usage">Usage</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#hierarchy">Hierarchy</a></div></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Constructors"></button><a href="#constructors">Constructors</a><span class="count">1</span></div><ul class="toc-items"><li><a href="#new">RenderObjectWidget</a></li></ul></li><li class="toc-sec has-items"><div class="toc-row"><button class="toc-twist" type="button" aria-expanded="false" aria-label="Show the items in Methods"></button><a href="#methods">Methods</a><span class="count">3</span></div><ul class="toc-items"><li><a href="#createRenderObject">createRenderObject</a></li><li><a href="#didUnmountRenderObject">didUnmountRenderObject</a></li><li><a href="#updateRenderObject">updateRenderObject</a></li></ul></li><li class="toc-sec"><div class="toc-row"><a href="#inherited">Inherited</a></div></li><li class="toc-sec"><div class="toc-row"><a href="#used-in">Used in</a></div></li></ul></aside>
+</div>
+<script src="../nav.js"></script>
+<script src="../search-index.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
